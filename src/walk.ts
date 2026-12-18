@@ -8,12 +8,14 @@ const step = .205
 const radius = .22
 export type Position = { x:number, z:number, y:number }
 export const position = (i=0):Position => ({
-  x: route[i][0], z: route[i][1], y: i >= 13 ? 7.2 : i >= 4 && i <= 8 ? .08 : 0
+  x: route[i][0], z: route[i][1], y: i >= 13 ? 7.2 : i === 6 ? .19 : i >= 4 && i <= 8 ? .08 : 0
 })
 
 // Broad phase on a metre grid. Preserve overhead space below roofs and lintels.
 const cells = new Map<string, number[][]>()
-for (const b of solids) {
+// Test the continuous ground plane directly instead of indexing 327,600 cells.
+const [ground,...obstacles]=solids
+for (const b of obstacles) {
   for (let i=Math.floor(b[0]-radius); i<=b[2]+radius; i++)
     for (let j=Math.floor(b[1]-radius); j<=b[3]+radius; j++) {
       const key = i+','+j
@@ -22,9 +24,9 @@ for (const b of solids) {
     }
 }
 function tryStep(p:Position,x:number,z:number) {
-  const nearby = cells.get(Math.floor(x)+','+Math.floor(z))
-  if (!nearby) return
-  let floor = -Infinity
+  if (x<ground[0] || x>ground[2] || z<ground[1] || z>ground[3]) return
+  const nearby = cells.get(Math.floor(x)+','+Math.floor(z)) ?? []
+  let floor = ground[5]
   for (const [l,t,r,b,,top] of nearby) {
     if (x>=l && x<=r && z>=t && z<=b && top<=p.y+step) floor=Math.max(floor,top)
   }

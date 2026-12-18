@@ -23,7 +23,7 @@ header, footer, .brand, .tools, button, .zoom, .hint, .ratio, .eyebrow {
 }
 header, footer { justify-content: space-between }
 header { padding: 0 var(--gutter); height: clamp(68px, 10vh, 94px); border-bottom: 1px solid var(--edge) }
-.brand { gap: 14px; font: 540 29px/1 Newsreader, serif; letter-spacing: -1px; padding-top: 5px }
+.brand { pointer-events:auto; text-decoration:none; color:inherit; gap: 14px; font: 540 29px/1 Newsreader, serif; letter-spacing: -1px; padding-top: 5px }
 .brand img { margin-top: -5px; width: 35px }
 .tools { gap: 12px }
 header .tools { gap: 20px }

@@ -1,58 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baked brick · Mohenjo-daro</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mohenjo-daro · A morning walk</title>
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/walk.css">
 </head>
 <body>
+  <canvas id="world" tabindex="0" aria-label="First-person walk. Move with WASD or arrow keys. Drag to look around. Press H for controls."></canvas>
+  <div class="shade"></div>
   <header>
-    <div class="brand"><img src="./mark.svg" width="40" height="40" alt="">Mohenjo-daro</div>
-    <div class="tools">
-      <button id="notes"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Study notes</button>
-      <span class="line"></span>
-      <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-    </div>
+    <div class="identity"><img src="./mark.svg" alt="">Mohenjo-daro<span>c. 2500 BCE · Reconstruction</span></div>
+    <nav aria-label="Walk tools">
+      <button id="map" aria-label="Site map"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6 3V5"/></svg><span>Site map</span></button>
+      <button id="help" aria-label="Visitor guide" title="Visitor guide (H)"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6.4 3.2Q12 13 12 15M12 19v.3"/></svg></button>
+      <button id="expand" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </nav>
   </header>
   <main>
-    <canvas aria-label="3D baked brick. Drag or use arrow keys to orbit. Use plus and minus to zoom, and Home to reset." tabindex="0"></canvas>
-    <svg id="measure" aria-hidden="true"></svg>
-    <section>
-      <div class="eyebrow">Material study <span>/</span> 001</div>
-      <h1>Baked brick</h1>
-      <div class="ratio"><strong>4 : 2 : 1</strong><span class="line"></span>Length : Width : Height</div>
-    </section>
-    <p id="status" role="status">Loading brick…</p>
-    <footer>
-      <div class="tools">
-        <button class="pill" id="dimensions" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3"/></svg>Dimensions</button>
-        <button class="pill" id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 7c3 1 5 3 5 5 0 3-4.5 5.5-10 5.5S2 15 2 12s4.5-5.5 10-5.5m-3-3 3 3-3 3"/></svg>Auto-rotate</button>
-      </div>
-      <div class="hint">
-        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
-        <span>Drag to orbit</span><i></i><span>Scroll to zoom</span>
-      </div>
-      <div class="tools">
-        <div class="pill zoom">
-          <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-          <span class="line"></span>
-          <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-        </div>
-        <button class="pill" id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8"/></svg></button>
-      </div>
-    </footer>
+    <div id="load" role="status">Loading the lower town…</div>
+    <div id="stick" aria-label="Drag to walk"><i></i></div>
+    <div class="hud">
+      <div aria-live="polite"><div class="tag" id="zone">Zone 01 / 03</div><h1>Lower town lane</h1></div>
+      <div class="hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move
+        <i></i><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Drag to look</div>
+      <button id="guide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9Z"/></svg><span>Guided walk</span><time>3:35</time></button>
+    </div>
+    <div id="track" aria-label="Jump to a stop"><div id="progress"></div></div>
   </main>
-  <dialog aria-labelledby="notes-title">
-    <form method="dialog"><button aria-label="Close notes"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
-    <div class="eyebrow">Study notes</div>
-    <h2 id="notes-title">Baked brick</h2>
-    <p id="brick-evidence"></p>
-    <p>The 28 × 14 × 7 cm scale, firing colour, pores and worn edges are illustrative choices. This model was created digitally.</p>
-    <p id="brick-sources"></p>
-    <p>Drag to orbit and pinch or scroll to zoom. With the viewer focused, use the arrow keys, + and −, or Home to reset.</p>
+  <dialog id="atlas" aria-labelledby="maptitle">
+    <button class="close" aria-label="Close site map">×</button>
+    <div class="tag">Route study · Reconstruction</div>
+    <h2 id="maptitle">Site map</h2>
+    <p>A compressed walk through three parts of the city. Select a stop to travel there.</p>
+    <div id="plan"></div>
+    <div id="destinations"></div>
+    <p id="distance"></p>
   </dialog>
-  <script type="module" src="./src/main.ts"></script>
+  <dialog id="info" aria-labelledby="infotitle">
+    <button class="close" aria-label="Close visitor guide">×</button>
+    <div class="tag">Visitor guide</div><h2 id="infotitle">A morning walk</h2>
+    <p>Explore an imagined morning around 2500 BCE. This architectural study combines buildings from different areas and periods. The route, upper storeys and colours are reconstructed.</p>
+    <p>The Great Bath is empty so you can walk down either staircase. “Great Hall” is a working name for the nearby foundation. Its use remains uncertain.</p>
+    <dl>
+      <dt>Move</dt><dd>WASD, arrow keys or the touch stick</dd>
+      <dt>Look</dt><dd>Drag, swipe or use I J K L</dd>
+      <dt>Guided walk</dt><dd>Space to start or pause. Rejoins the nearest part of the route.</dd>
+      <dt>Site map</dt><dd>M to open · Esc to close</dd>
+    </dl>
+    <a href="./brick.html">Explore the baked brick study ↗</a>
+  </dialog>
+  <script type="module" src="./src/visit.ts"></script>
 </body>
 </html>

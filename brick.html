@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baked brick · Mohenjo-daro</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Return to the Mohenjo-daro walk"><img src="./mark.svg" width="40" height="40" alt="">Mohenjo-daro</a>
+    <div class="tools">
+      <button id="notes"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Study notes</button>
+      <span class="line"></span>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <canvas aria-label="3D baked brick. Drag or use arrow keys to orbit. Use plus and minus to zoom, and Home to reset." tabindex="0"></canvas>
+    <svg id="measure" aria-hidden="true"></svg>
+    <section>
+      <div class="eyebrow">Material study <span>/</span> 001</div>
+      <h1>Baked brick</h1>
+      <div class="ratio"><strong>4 : 2 : 1</strong><span class="line"></span>Length : Width : Height</div>
+    </section>
+    <p id="status" role="status">Loading brick…</p>
+    <footer>
+      <div class="tools">
+        <button class="pill" id="dimensions" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3"/></svg>Dimensions</button>
+        <button class="pill" id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 7c3 1 5 3 5 5 0 3-4.5 5.5-10 5.5S2 15 2 12s4.5-5.5 10-5.5m-3-3 3 3-3 3"/></svg>Auto-rotate</button>
+      </div>
+      <div class="hint">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+        <span>Drag to orbit</span><i></i><span>Scroll to zoom</span>
+      </div>
+      <div class="tools">
+        <div class="pill zoom">
+          <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <span class="line"></span>
+          <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <button class="pill" id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8"/></svg></button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="notes-title">
+    <form method="dialog"><button aria-label="Close notes"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+    <div class="eyebrow">Study notes</div>
+    <h2 id="notes-title">Baked brick</h2>
+    <p id="brick-evidence"></p>
+    <p>The 28 × 14 × 7 cm scale, firing colour, pores and worn edges are illustrative choices. This model was created digitally.</p>
+    <p id="brick-sources"></p>
+    <p>Drag to orbit and pinch or scroll to zoom. With the viewer focused, use the arrow keys, + and −, or Home to reset.</p>
+  </dialog>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

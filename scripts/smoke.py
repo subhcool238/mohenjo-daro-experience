@@ -22,7 +22,7 @@ def check(browser, name, width, height):
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     with page.expect_response('**/models/brick.glb') as response:
-        page.goto(URL)
+        page.goto(URL.rstrip("/") + "/brick.html")
     assert response.value.ok
     assert response.value.body() == (ROOT / 'public/models/brick.glb').read_bytes()
     try:

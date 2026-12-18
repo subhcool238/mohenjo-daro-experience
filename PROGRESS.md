@@ -34,3 +34,9 @@
 
 - Created a modular massing study in scripts/town.py. It generates assets/town.blend, public/models/town.glb and the shared navigation and plan data in src/town.json. The route compresses separate excavated examples. The entry court, house, approach and 7.2 m rise are design choices.
 - Tested the controller on the 347.92 m horizontal route at 1.62 m/s. The first checks exposed a Bath curb taller than the controller could cross together with its first step. Split the coping around both stair openings and moved the foot-of-stairs waypoint clear of a riser. All four movement tests now pass, including both directions, the upper terrace, Bath steps, wall sliding and well. Viewer and visual checks still in progress.
+
+### Phase 2 • Browser walk and verification
+
+- Added the first-person walk, a six-stop plan with a position marker, keyboard, mouse and touch input, and optional guided travel. The original brick study lives at brick.html and links back to the lane. Both entries build together.
+- Reopened the metric BLEND with 54 mesh objects. A separate Blender run produced byte-identical town.glb and town.json. The browser received the same GLB bytes as the committed model. Moved the continuous ground plane out of the spatial index to avoid allocating hundreds of thousands of redundant cells.
+- TypeScript and Vite passed with a shared 574.52 kB JS chunk warning. All five history tests, walk and brick browser checks passed. The movement suite now also checks every waypoint elevation and explores the reachable surface on a 20 cm grid. All five movement tests passed, sampling 225,886 positions. Chromium exercised desktop and touch-emulated mobile sizes. A timed browser traversal and the final spatial review record are pending.

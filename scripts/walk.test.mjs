@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {move,position,place,route,legs,stops,total,speed} from '../src/walk.ts'
+import {move,position,place,route,legs,total,speed} from '../src/walk.ts'
 
 function check(p,x,z,y) {
   assert.ok(Math.hypot(p.x-x,p.z-z)<1e-5, JSON.stringify({p,x,z}))
@@ -21,7 +21,7 @@ test('full guided route at 60Hz and in reverse, including both house doors and 4
       }
       const end=reverse?i:i+1
       check(p,...route[end])
-      if (stops.some(s=>s[1]===end)) check(p,...route[end],position(end).y)
+      check(p,...route[end],position(end).y)
     }
   }
   console.log({metres:total,seconds:total/speed,ascent})
@@ -62,4 +62,31 @@ test('well and wall block motion, wall sliding works and diagonal input cannot t
   assert.ok(q.z<1.5 && q.x<119)
   move(q,0,-20)
   assert.ok(q.z>-1.5)
+})
+
+test('sample walkable space on a 20 cm grid for leaks and disconnected levels',()=>{
+  const queue=[position()]
+  const seen=new Set()
+  const key=p=>[Math.round(p.x*5),Math.round(p.z*5),p.y].join(',')
+  seen.add(key(queue[0]))
+  const directions=[[.2,0],[-.2,0],[0,.2],[0,-.2]]
+  for(const p of queue) {
+    assert.ok(p.x<=142 && p.x>=-96 && p.z>=-30 && p.z<=65)
+    assert.ok(p.y>=.5 || p.x>=13)
+    assert.ok(p.x<=69.75 || p.z<=3)
+    for(const [dx,dz] of directions) {
+      const next={...p}
+      move(next,dx,dz)
+      if(Math.hypot(next.x-p.x,next.z-p.z)<.199) continue
+      const id=key(next)
+      if(!seen.has(id)) {
+        queue.push(next)
+        seen.add(id)
+      }
+    }
+  }
+  for (const p of [position(24),{x:-32,z:0,y:4.8},{x:76,z:-15.4,y:3.42}]) {
+    assert.ok(seen.has(key(p)),key(p))
+  }
+  console.log('sampled positions',seen.size)
 })
