@@ -1,4 +1,4 @@
-# Mohenjo-daro · Phase 0
+# Mohenjo-daro · Historical review and brick viewer
 
 An interactive, single-brick test of the cloud Blender → GLB → Three.js pipeline. The full heritage walk requires later approvals. See [the complete request](PROJECT_BRIEF.md), [development rules](AGENTS.md) and [progress](PROGRESS.md).
 
@@ -16,7 +16,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal in the same checkout run `npm test`. This uses headless Chromium with software WebGL on the local build only. It refreshes the four PNGs in reports/. Review changes before committing. For hot reload use `npm run dev` instead of preview. A WebGL 2 browser is required.
+In a second terminal in the same checkout run `npm test`. This uses headless Chromium with software WebGL on the local build only. It refreshes the six PNGs in reports/. Review changes before committing. For hot reload use `npm run dev` instead of preview. A WebGL 2 browser is required.
 
 Drag to orbit, scroll or pinch to zoom. Use the on-screen controls for dimensions, rotation and reset. Focus the canvas for arrow keys, +/− and Home. Study notes explain the assumed dimensions.
 
@@ -38,4 +38,4 @@ The build emits dist/ with relative paths. Serve its contents over HTTP, includi
 
 ## Historical review • Phase 1
 
-Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten planned objects and separate foundation entry. The viewer remains the Phase 0 specimen. The card UI belongs to Phase 5.
+Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten planned objects and separate foundation entry. The existing brick viewer uses the reviewed statements and references in Study notes. See the [desktop](reports/desktop-notes.png) and [mobile](reports/mobile-notes.png) captures. The full card UI belongs to Phase 5.

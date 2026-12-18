@@ -1,45 +1,63 @@
-# Historical review • Phase 1 in progress
+# Mohenjo-daro • Phase 1 source review
 
-**55 propositions inventoried, 0 independently verified.** The [original brief](PROJECT_BRIEF.md#original-master-scene-brief) is the source of the questions and design choices. Its confidence ratings and descriptions of earlier reading are the author's. They are not independent checks by this project.
+Reviewed on 18 December 2026. The [registry](src/history/registry.json) preserves the original propositions alongside narrower wording, source URLs, section or plate references, evidence summaries, limits and review notes. The [brief](PROJECT_BRIEF.md#original-master-scene-brief) remains unchanged.
 
-## Access log
+| Review outcome | Count | Treatment |
+| --- | ---: | --- |
+| Verified wording | 45 | Only the revised wording is supported. This includes corrections to stronger propositions in the brief. |
+| Attributed estimates and interpretations | 6 | Population estimate, projected well count, cart analogy, Bath use, timber supports and foundation function. Keep these distinct from direct observations. |
+| Withheld | 4 | Three unsupported historical assertions and an audio disclosure handled as design metadata. |
 
-The cloud proxy refused HTTPS connections with HTTP 403 before publisher pages loaded. The same restriction applied outside the command sandbox. This gives no information about whether the documents exist or whether individual publishers permit access. No content, passage, original article URL or publication date has been confirmed. No quoted evidence was inferred from titles.
+There are 48 source records. The evidence cites 46 of them, including individual captions and sections of the same publications. They are not 46 independent studies. Wikipedia served as a reference finder. The Tribune article remains unresolved. This is a source-based review, without on-site survey or independent dating.
 
-The brief lists titles and publishers without hyperlinks. The links below record **attempted destinations**. Some are candidate paths and others are host probes only. The source IDs correspond to [the registry](src/history/registry.json). A blocked host covers multiple leads.
+## How to read the proposed walk
 
-| Source IDs | Attempted destination | Work remaining |
+Use **“An imagined morning in the Mature Harappan period, around 2500 BCE”**. A 3–4 minute visitor route will compress distances and combine examples from multiple excavation areas and levels. No dated plan establishes that the chosen buildings, artefacts and paths existed together on one morning. The [site chronology](https://www.harappa.com/content/ancient-indus-valley-metropolis-1) identifies much exposed construction as late in the sequence. The [excavation history](https://www.harappa.com/content/mohenjo-daro-ancient-indus-valley-metropolis) explains the limitations of older recording.
+
+[UNESCO listing 138](https://whc.unesco.org/en/list/138/) describes the third millennium BCE. It does not supply an exact 3000 BCE construction date for the walk. Its short English introduction says unbaked brick throughout, but its own synthesis describes predominantly baked brick. [Kenoyer’s site account](https://www.harappa.com/content/ancient-indus-valley-metropolis-3) distinguishes fired buildings, mud brick and timber. The raised areas include fill and accumulated occupation debris. The Buddhist stupa is much later and will be excluded.
+
+### 1. Lower town
+
+- **Scale.** [Mackay 1938, vol. I](https://archive.org/details/in.ernet.dli.2015.70071), First Street, Intermediate III, plate XVI, records 30 ft 3 in to 32 ft (about 9.22–9.75 m) beside Blocks 3, 5 and 6. Crooked Lane opened onto it at 3 ft 1 in (about 0.94 m). These are local measurements. Keep the contrast in scale while allowing safe visitor clearance. [DK-G lanes](https://www.harappa.com/indus6/DKlane66.html) bend within a grid. An unbroken orthogonal grid would conceal this variation.
+- **Entrances.** Mackay describes a passage from Fore Lane into court V. [Marshall’s VS House 13](https://www.harappa.com/blog/large-indus-house-and-interior-room-drawing-mohenjo-daro) had three entrances facing First Street. A quiet, mostly blank frontage is plausible for the visitor lane. A citywide rule against main-street doors is untenable.
+- **Brickwork.** The [Khan and Lemmen article summary](https://www.harappa.com/content/bricks-and-urbanism-indus-valley-rise-and-decline) identifies 4:2:1 as common with exceptions. [HR platform bricks](https://www.harappa.com/indus6/mudbrickplatforms20.html) are 40 × 20 × 10 cm in mud brick. The viewer’s 28 × 14 × 7 cm fired brick is an illustrative module. Allow special shapes at drains and wells.
+- **Drainage.** [Street drains](https://www.harappa.com/blog/mohenjo-daro-street-drains) distinguishes mud mortar in joints, mud above covers, flat bricks, larger spans and sediment traps. [SD limestone blocks](https://www.harappa.com/indus6/draincovers72.html) document one large drain. Mackay also records long covering bricks at Block 6A, room 42. Avoid assigning a universal cover by width. Do not assert drainage at every street or a specific cleaning schedule.
+- **Wells.** [Kenoyer’s account of Jansen’s calculation](https://www.harappa.com/blog/mohenjo-daro-city-wells-i) extrapolates over 700 from excavated areas. [The HR public well](https://www.harappa.com/indus6/publicwell78.html) was accessible from a main street, while many wells were private. Its modern protective covering is a conservation measure. The visitor well’s position, rim, rope and bucket are choices.
+
+### 2. Courtyard house
+
+The house is a composite. Use the vestibule and open court of VS House 13 as a spatial reference, the [HR domestic stairs](https://www.harappa.com/indus6/hrpalacestairs43.html) for vertical circulation and the [DK-I washing platform](https://www.harappa.com/indus6/bathingfloor82.html) for flat-laid paving, side channel and notched outlet. [Small stairs](https://www.harappa.com/indus6/stairs67.html) need not lead to a complete upper floor. Roofs, windows, beams and furnishing remain interpretive.
+
+| Object | Evidence for later work | Limit |
 | --- | --- | --- |
-| unesco | [UNESCO listing 138](https://whc.unesco.org/en/list/138/) | Read the description, criteria and chronology in context. Record which structures the dates describe. |
-| metropolis, bricks, drains, bath, foundation, ashmolean | [Harappa homepage](https://www.harappa.com/) | Resolve the metropolis and brick articles, street drain, Bath and foundation pages and Ashmolean feature. Record authors, figure captions, site names and object numbers. |
-| wiki | [Wikipedia candidate](https://en.wikipedia.org/wiki/Mohenjo-daro) | Follow the references to primary work on wells and the platform. Use this only for discovery. |
-| natgeo | [National Geographic candidate](https://www.nationalgeographic.com/history/article/mohenjo-daro) | Locate the site description and identify the surveyed area being discussed. |
-| education | [National Geographic Education candidate](https://education.nationalgeographic.org/resource/life-ancient-cities/) | Trace the origin of the well estimate and the scope of household bathing claims. |
-| tribune | [Tribune homepage](https://tribune.com.pk/) | Locate “The simple genius of the Indus wheel” and distinguish modern analogies from archaeological objects. |
-| kenoyer | [Scientific American homepage](https://www.scientificamerican.com/) | Resolve the 2003 bibliographic reference and inspect the text on ornaments, carts and writing. |
+| Pottery and grinding stone | Mackay’s pottery types A–C and I include stemmed dishes, compact and tall jars, small cream-slipped vessels and a red-slipped vase. Plate CVIII, 31 and 34 identifies saddle querns from a court. | The [ceramics review](https://www.harappa.com/sites/default/files/pdf/ceramic-analysis.pdf), table 1, stresses regional variability. Contents, co-location and precise use remain open. |
+| Cubical weights | [Ashmolean display transcription, item 4](https://www.harappa.com/blog/ancient-indus-ashmolean-oxford) describes graduated chert weights from Mohenjo-daro. [Comparison sets](https://www.harappa.com/blog/cubical-weights) come from Harappa and Allahdino. | Five pieces together and a particular weighing transaction are illustrative. |
+| Stamp seal | [British Museum 1947,0416.1](https://www.britishmuseum.org/collection/object/A_1947-0416-1) is a 3.70 cm square steatite bull seal from Mohenjo-daro. [HR 743](https://www.harappa.com/slide/unicorn-seal-mohenjo-daro-0) is a separate 5.08 cm unicorn example. | Choose a single precedent. The [Cleveland bull seal](https://www.clevelandart.org/art/1973.160) is a regional comparison. Omit signs and explain that the script remains undeciphered. |
+| Cart | Mackay, toy wheels, plate CV 54, DK 3883, describes a clay wheel with a one-sided boss and axle hole. [Kenoyer 2004](https://www.harappa.com/sites/default/files/pdf/Kenoyer2004_Wheeled%20Vehicles%20of%20the%20Indus%20Valley%20Civilizatio.pdf), PDF pp. 10–11, cautions against generalizing wheel construction. | The Ashmolean bulls in item 5 came from Chanhu-daro. [Mackay’s local comparison](https://www.harappa.com/blog/mohenjo-daro-cart) dates to 1936. A model cannot establish full-scale engineering or continuous modern use. |
+| Ornaments and cloth | [Local terracotta bangles](https://www.harappa.com/slide/terra-cotta-bangles-mohenjo-daro) could have painted details. [Kenoyer’s textiles review](https://www.harappa.com/sites/default/files/pdf/Kenoyer2004%20IndusTextilesfinal.pdf) describes preserved cotton on a silver jar. | The [ribbed faience bangle](https://www.harappa.com/blog/faience-shell-bangle) is from Harappa. Keep wearer, room placement and textile colours conjectural. |
 
-## Evidence to seek first
+### 3. Western mound
 
-These are additional research leads, not works consulted. Start with the plans, sections, excavation contexts and plates in John Marshall (ed.), *Mohenjo-daro and the Indus Civilization* (1931), and E. J. H. Mackay, *Further Excavations at Mohenjo-daro* (1938). Check later reinterpretations separately. For artefacts, prefer museum collection records with an accession number, findspot, material and dating. A regional parallel cannot by itself place an object in a particular house.
+- **Bath.** [Marshall’s description and projection](https://www.harappa.com/blog/mohenjo-daro-great-bath-diagram), vol. I, p. 24, give about 39 × 23 ft and 8 ft down from the court. [Harappa’s metric account](https://www.harappa.com/blog/great-bath-mohenjo-daro) supports about **12 m north–south × 7 m × 2.4 m**. The depth is architectural. Water height is a choice. Use opposing north and south stairs, ledges, edge-laid floor bricks and gypsum. [Bitumen along the sides](https://www.harappa.com/indus6/greatbath27.html) does not establish a black visible pool lining.
+- **Colonnades and water.** [Three sides were recorded](https://www.harappa.com/indus6/greatbath25.html). The western line was restored by inference. [Modern replacement masonry](https://www.harappa.com/indus6/greatbathfloor28.html) limits what current photographs can tell us. The [southwest outlet](https://www.harappa.com/indus6/greatbathside29.html) connects to a larger corbelled drain to the west. Keep religious purification as a [proposed function](https://www.harappa.com/blog/great-bath-mohenjo-daro-c).
+- **Foundation.** [Kenoyer’s SD/REM caption](https://www.harappa.com/indus6/granaryandwell40.html) gives about **50 m east–west × 27 m north–south**. [Wheeler’s plan](https://www.harappa.com/slide/plan-granary-mohenjo-daro) shows the 9 by 3 core, northern sockets, additions and multiple periods. Avoid averaging incompatible extents. [Photograph 154](https://www.harappa.com/slide/mohenjo-daro-granary-and-great-bath-drain-154) shows the drain cutting the foundation. Today’s combined plan incorporates change over time.
+- **Naming.** [Kenoyer’s interpretation](https://www.harappa.com/content/ancient-indus-valley-metropolis-2) places the foundation southwest of the Bath. “Great Hall” is a suggested neutral name for an uncertain function. The [L Area Pillared Hall](https://www.harappa.com/indus6/pillariedhallLarea35.html) is a different building. Do not transfer its 20 pillars to the foundation. Mark any upright timbers as inferred.
 
-## Decisions pending evidence
+## Checks on the remaining supplied leads
 
-| Topic | How to handle the proposed reconstruction |
-| --- | --- |
-| Date and plan | Separate city history, occupation levels and the proposed morning around 2500 BCE. Do not present 3000 BCE and 2500 BCE as competing dates for one event without checking their contexts. |
-| Route | The 3–4 minute walk combines selected features. Widths, adjacency, stairs, views, distances and the chosen house are design decisions. Require a dated plan for any claim that the route follows the excavated city. |
-| Masonry and streets | The test brick uses a 7 cm unit. No excavated specimen has been matched. Check construction materials by context. Avoid blanket statements such as “every lane” or “all entrances”. |
-| Water and sanitation | The brief calls the small-drain cover both known and guessed. Check each cover type, seal, outlet and sump independently. Keep well counts, estimates and household ratios separate. |
-| Great Bath | Compare pool measurements with plan datums. Locate the bitumen layer before deciding which faces to show dark. Keep ritual use under interpretation. |
-| Adjacent foundation | Use “Great Hall” only as a working title. Check excavation area, block count and footprints before reconciling dimensions. Lack of reported grain would not establish another use. |
-| Portable objects | Verify each shape and material separately, especially the five-weight set, wheel restorations, animal motifs and the proposed ornament combinations. Omit invented signs. |
-| Daily life | Sound, lighting, water levels, furnishings and object groupings are authored. Do not infer population or ancient activities from the visitor experience. |
+- [National Geographic, John Roach](https://www.nationalgeographic.com/history/article/mohenjo-daro) describes the Bath setting, beads and a roughly 100 ha city. Kenoyer includes outlying areas and gives over 250 ha. The different extents cannot fix route distances. [National Geographic Education](https://education.nationalgeographic.org/resource/life-ancient-cities/) covers sanitation, private facilities and an estimated population around 40,000 or more. Omit a precise population or the unsupported lower bound of 35,000.
+- [Scientific American, Kenoyer 2003](https://www.scientificamerican.com/article/uncovering-the-keys-to-th/) was identified by [DOI](https://doi.org/10.1038/scientificamerican0703-66). The [article PDF](https://www.harappa.com/sites/default/files/pdf/kenoyer2003%20Scientific%20American.pdf) covers beads, undeciphered writing, carts and bangles. Much of its evidence concerns Harappa. Check each findspot.
+- [Wikipedia](https://en.wikipedia.org/wiki/Mohenjo-daro) led to Kenoyer and Mackay. Its wells section cites A. E. J. Morris, *History of Urban Form*, third edition, p. 31. A matching household denominator was not verified.
+- The brief supplies no URL for “The simple genius of the Indus wheel”. [Express Tribune search](https://tribune.com.pk/search?query=indus%20wheel) returned HTTP 403. The identity of that article remains unresolved. Mackay and Kenoyer provide direct alternatives.
+- The excavation report was consulted via [digitized text](https://archive.org/download/in.ernet.dli.2015.70071/2015.70071.Further-Excavations-At-Mohenjo-daro-Vol-i-Text_djvu.txt). OCR can corrupt numbers. Check scanned plates before detailed modelling. The plan and photographs were inspected for research only. No third-party media were imported.
 
-## Registry review procedure
+## Four withheld entries
 
-Each claim links to a line of the preserved brief, with a question to resolve and optional source leads. Empty leads indicate that targeted research is needed. The proposition field records a question under review, never approved card text.
+1. **well.density** — One well per three houses lacks verified matching counts.
+2. **house.threshold** — Mackay p. 168 discusses jambs, sockets and lintels. The entire proposed doorway assembly remains conjectural.
+3. **hall.grain** — Insufficient evidence for a granary does not prove a total absence of grain.
+4. **sound.survival** — Disclose all sound as reconstruction. This is project metadata, not an archaeological observation.
 
-1. Inspect the actual source. Record its bibliographic title, original HTTPS URL, access date and scope. Set access to `read` only when the relevant material has been inspected.
-2. Add evidence entries with `source` (source ID), `locator` (page, figure, accession or section) and `support` (a short paraphrase explaining the scope and limitations). Keep partial or conflicting findings in review notes until resolved. Split propositions if only part is supported.
-3. Write separate `wording` for the card. Mark supported observations `verified`. For interpretations and disputes use `attributed` with explicit attribution in the wording. Document alternatives. Withhold unresolved assertions.
-4. Run `npm run test:history` and `npm run build`. The [card data function](src/history/cards.ts) separates observations, interpretations, reconstruction choices and citations. An empty known list means no approved facts. Tests check data integrity, not historical truth.
+## Maintaining the registry
+
+The original proposition and brief line are audit fields. Render only reviewed wording through [cardContent](src/history/cards.ts). Each evidence entry requires a read source, HTTPS URL, locator and support summary. Keep interpretive claims attributed. Add review notes to held items. Run `npm run test:history`, `npm run build` and the browser checks in [README](README.md) after changes. Automated checks test data handling, not archaeological truth.

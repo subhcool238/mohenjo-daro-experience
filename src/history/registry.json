@@ -1,88 +1,343 @@
 {
   "sources": {
     "unesco": {
-      "title": "UNESCO World Heritage Centre · Archaeological Ruins at Moenjodaro (138)",
+      "title": "UNESCO World Heritage Centre · Archaeological Ruins at Moenjodaro, 138",
       "kind": "institution",
-      "access": "blocked",
-      "candidateUrl": "https://whc.unesco.org/en/list/138/",
-      "url": null
+      "access": "read",
+      "url": "https://whc.unesco.org/en/list/138/",
+      "accessed": "2026-12-18"
     },
     "wiki": {
       "title": "Wikipedia · Mohenjo-daro",
       "kind": "discovery",
-      "access": "blocked",
-      "candidateUrl": "https://en.wikipedia.org/wiki/Mohenjo-daro",
-      "url": null
+      "access": "read",
+      "url": "https://en.wikipedia.org/wiki/Mohenjo-daro",
+      "accessed": "2026-12-18"
     },
     "metropolis": {
-      "title": "Harappa · An Ancient Indus Valley Metropolis",
+      "title": "J. M. Kenoyer · Mohenjo-daro, An Ancient Indus Valley Metropolis · Discovery and Major Excavations",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/content/mohenjo-daro-ancient-indus-valley-metropolis",
+      "accessed": "2026-12-18"
     },
     "bricks": {
-      "title": "Harappa · Bricks and urbanism",
+      "title": "Harappa · Bricks and urbanism in the Indus Valley rise and decline",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/content/bricks-and-urbanism-indus-valley-rise-and-decline",
+      "accessed": "2026-12-18"
     },
     "drains": {
-      "title": "Harappa · street drains",
+      "title": "Harappa · Mohenjo-daro Street with Drains",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/blog/mohenjo-daro-street-drains",
+      "accessed": "2026-12-18"
     },
     "bath": {
-      "title": "Harappa · Great Bath",
+      "title": "Harappa · The Great Bath of Mohenjo-daro A",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/blog/great-bath-mohenjo-daro",
+      "accessed": "2026-12-18"
     },
     "foundation": {
-      "title": "Harappa · “Granary”",
+      "title": "J. M. Kenoyer · Granary, SD and REM area (slide 40)",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/granaryandwell40.html",
+      "accessed": "2026-12-18"
     },
     "ashmolean": {
-      "title": "Harappa · Ancient Indus at the Ashmolean",
+      "title": "Harappa · Ancient Indus @ the Ashmolean Oxford",
       "kind": "specialist",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "access": "read",
+      "url": "https://www.harappa.com/blog/ancient-indus-ashmolean-oxford",
+      "accessed": "2026-12-18"
     },
     "natgeo": {
-      "title": "National Geographic · Mohenjo Daro",
+      "title": "J. Roach · Rediscovering the lost city of Mohenjo Daro · National Geographic (2009)",
       "kind": "popular",
-      "access": "blocked",
-      "candidateUrl": "https://www.nationalgeographic.com/history/article/mohenjo-daro",
-      "url": null
+      "access": "read",
+      "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro",
+      "accessed": "2026-12-18"
     },
     "education": {
-      "title": "National Geographic Education · Life in ancient cities",
+      "title": "National Geographic Education · Life in Ancient Cities",
       "kind": "popular",
-      "access": "blocked",
-      "candidateUrl": "https://education.nationalgeographic.org/resource/life-ancient-cities/",
-      "url": null
+      "access": "read",
+      "url": "https://education.nationalgeographic.org/resource/life-ancient-cities/",
+      "accessed": "2026-12-18"
     },
     "tribune": {
       "title": "Tribune · The simple genius of the Indus wheel",
       "kind": "popular",
-      "access": "blocked",
+      "access": "unresolved",
       "candidateUrl": null,
-      "url": null
+      "url": null,
+      "note": "No URL in brief. The Express Tribune search returned HTTP 403. Publisher identity and article unresolved. Use Mackay and Kenoyer for carts."
     },
     "kenoyer": {
-      "title": "Kenoyer · Scientific American (2003)",
-      "kind": "popular",
-      "access": "blocked",
-      "candidateUrl": null,
-      "url": null
+      "title": "J. M. Kenoyer · Uncovering the Keys to the Lost Indus Cities · Scientific American (2003)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/sites/default/files/pdf/kenoyer2003%20Scientific%20American.pdf",
+      "accessed": "2026-12-18",
+      "publisherUrl": "https://www.scientificamerican.com/article/uncovering-the-keys-to-th/",
+      "doi": "10.1038/scientificamerican0703-66"
+    },
+    "e3": {
+      "title": "J. M. Kenoyer · An Ancient Indus Valley Metropolis · Site Location",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/content/ancient-indus-valley-metropolis-3",
+      "accessed": "2026-12-18"
+    },
+    "e2": {
+      "title": "J. M. Kenoyer · An Ancient Indus Valley Metropolis · Citadel Mound and Lower Town",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/content/ancient-indus-valley-metropolis-2",
+      "accessed": "2026-12-18"
+    },
+    "e1": {
+      "title": "J. M. Kenoyer · An Ancient Indus Valley Metropolis · Site Chronology",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/content/ancient-indus-valley-metropolis-1",
+      "accessed": "2026-12-18"
+    },
+    "mackay": {
+      "title": "E. J. H. Mackay · Further Excavations at Mohenjo-daro, vol. I (1938), ASI",
+      "kind": "excavation",
+      "access": "read",
+      "url": "https://archive.org/details/in.ernet.dli.2015.70071",
+      "accessed": "2026-12-18"
+    },
+    "museum": {
+      "title": "British Museum · Stamp-seal 1947,0416.1",
+      "kind": "institution",
+      "access": "read",
+      "url": "https://www.britishmuseum.org/collection/object/A_1947-0416-1",
+      "accessed": "2026-12-18"
+    },
+    "cleveland": {
+      "title": "Cleveland Museum of Art · Seal with Two-Horned Bull and Inscription, 1973.160",
+      "kind": "institution",
+      "access": "read",
+      "url": "https://www.clevelandart.org/art/1973.160",
+      "accessed": "2026-12-18"
+    },
+    "wheel": {
+      "title": "J. M. Kenoyer · Wheeled Vehicles of the Indus Valley Civilization of Pakistan and India (2004)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer2004_Wheeled%20Vehicles%20of%20the%20Indus%20Valley%20Civilizatio.pdf",
+      "accessed": "2026-12-18"
+    },
+    "textile": {
+      "title": "J. M. Kenoyer · Ancient Textiles of the Indus Valley Region (2004)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer2004%20IndusTextilesfinal.pdf",
+      "accessed": "2026-12-18"
+    },
+    "ceramic": {
+      "title": "A. Ceccarelli and C. A. Petrie · Ceramic Analysis and the Indus Civilization. A Review",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/sites/default/files/pdf/ceramic-analysis.pdf",
+      "accessed": "2026-12-18"
+    },
+    "bath3": {
+      "title": "Harappa · The Great Bath of Mohenjo-daro C",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/great-bath-mohenjo-daro-c",
+      "accessed": "2026-12-18"
+    },
+    "house": {
+      "title": "Harappa · Large Indus House and Interior Room Drawing, Mohenjo-daro",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/large-indus-house-and-interior-room-drawing-mohenjo-daro",
+      "accessed": "2026-12-18"
+    },
+    "well1": {
+      "title": "Harappa · Mohenjo-daro - City of Wells I",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/mohenjo-daro-city-wells-i",
+      "accessed": "2026-12-18"
+    },
+    "cart": {
+      "title": "Harappa · The Mohenjo-daro Cart",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/mohenjo-daro-cart",
+      "accessed": "2026-12-18"
+    },
+    "seal": {
+      "title": "Harappa · Unicorn Seal, Mohenjo-daro",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/slide/unicorn-seal-mohenjo-daro-0",
+      "accessed": "2026-12-18"
+    },
+    "bangles": {
+      "title": "Harappa · Terra cotta bangles, Mohenjo-daro",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/slide/terra-cotta-bangles-mohenjo-daro",
+      "accessed": "2026-12-18"
+    },
+    "weights": {
+      "title": "Harappa · Cubical Weights",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/cubical-weights",
+      "accessed": "2026-12-18"
+    },
+    "faience": {
+      "title": "Harappa · Faience Shell Bangle",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/faience-shell-bangle",
+      "accessed": "2026-12-18"
+    },
+    "k20": {
+      "title": "J. M. Kenoyer · Lower Town: HR Area mud brick platforms (slide 20)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/mudbrickplatforms20.html",
+      "accessed": "2026-12-18"
+    },
+    "k23": {
+      "title": "J. M. Kenoyer · Great Bath and Granary, SD Area (slide 23)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbathgranary23.html",
+      "accessed": "2026-12-18"
+    },
+    "k25": {
+      "title": "J. M. Kenoyer · Great Bath, SD Area, looking north (slide 25)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbath25.html",
+      "accessed": "2026-12-18"
+    },
+    "k27": {
+      "title": "J. M. Kenoyer · Great Bath, SD Area, looking north (slide 27)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbath27.html",
+      "accessed": "2026-12-18"
+    },
+    "k28": {
+      "title": "J. M. Kenoyer · Great Bath, SD Area, looking north (slide 28)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbathfloor28.html",
+      "accessed": "2026-12-18"
+    },
+    "k29": {
+      "title": "J. M. Kenoyer · Lower ledge and Drain outlet, Great Bath, SD Area, looking west (slide 29)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbathside29.html",
+      "accessed": "2026-12-18"
+    },
+    "k31": {
+      "title": "J. M. Kenoyer · Corbelled Drain exiting the Great Bath (slide 31)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/greatbathdrain31.html",
+      "accessed": "2026-12-18"
+    },
+    "k35": {
+      "title": "J. M. Kenoyer · Pillared Hall, L Area (slide 35)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/pillariedhallLarea35.html",
+      "accessed": "2026-12-18"
+    },
+    "k43": {
+      "title": "J. M. Kenoyer · Western Staircase, House I, HR area (slide 43)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/hrpalacestairs43.html",
+      "accessed": "2026-12-18"
+    },
+    "k51": {
+      "title": "J. M. Kenoyer · HR area, large courtyard (room 70) (slide 51)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/HRcourtyard51.html",
+      "accessed": "2026-12-18"
+    },
+    "k66": {
+      "title": "J. M. Kenoyer · Narrow Streets and Drains, DK-G (slide 66)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/DKlane66.html",
+      "accessed": "2026-12-18"
+    },
+    "k67": {
+      "title": "J. M. Kenoyer · Stairs leading to the second storey, DK-G Area (slide 67)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/stairs67.html",
+      "accessed": "2026-12-18"
+    },
+    "k72": {
+      "title": "J. M. Kenoyer · Limestone drain covers, SD Area (slide 72)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/draincovers72.html",
+      "accessed": "2026-12-18"
+    },
+    "k78": {
+      "title": "J. M. Kenoyer · Public well, HR Area (slide 78)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/publicwell78.html",
+      "accessed": "2026-12-18"
+    },
+    "k82": {
+      "title": "J. M. Kenoyer · Bathing platform, DK-I Area (slide 82)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/bathingfloor82.html",
+      "accessed": "2026-12-18"
+    },
+    "k85": {
+      "title": "J. M. Kenoyer · Bathing platform, SD Area (slide 85)",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/indus6/indusbathingdrain85.html",
+      "accessed": "2026-12-18"
+    },
+    "diagram": {
+      "title": "Harappa · Mohenjo-daro Great Bath Diagram, quoting J. Marshall, vol. I (1931), p. 24",
+      "kind": "specialist",
+      "access": "read",
+      "url": "https://www.harappa.com/blog/mohenjo-daro-great-bath-diagram",
+      "accessed": "2026-12-18"
+    },
+    "rem": {
+      "title": "M. Wheeler · Mohenjo-daro Granary and Great Bath Drain [154] · Harappa",
+      "kind": "excavation",
+      "access": "read",
+      "url": "https://www.harappa.com/slide/mohenjo-daro-granary-and-great-bath-drain-154",
+      "accessed": "2026-12-18"
+    },
+    "plan": {
+      "title": "M. Wheeler · Plan of the Granary, Mohenjo-daro (1968)",
+      "kind": "excavation",
+      "access": "read",
+      "url": "https://www.harappa.com/slide/plan-granary-mohenjo-daro",
+      "accessed": "2026-12-18"
     }
   },
   "claims": {
@@ -94,8 +349,16 @@
         "unesco"
       ],
       "check": "Check what the date refers to, including whether it is rounded.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "unesco",
+          "locator": "English description and Brief synthesis, opening",
+          "support": "The summary gives a millennium and the synthesis mentions its beginning."
+        }
+      ],
+      "wording": "UNESCO dates the city broadly to the third millennium BCE.",
+      "limit": "The brief’s exact 3000 BCE is too precise. Do not conflate foundation, peak occupation and the age of visible masonry."
     },
     "date.scene": {
       "briefLine": 279,
@@ -106,8 +369,26 @@
         "unesco"
       ],
       "check": "Check the period range and building phases separately. A scene date cannot date every structure.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "e3",
+          "locator": "Site Location, final paragraphs",
+          "support": "Kenoyer places the Indus urban centres in the span 2600–1900 BCE."
+        },
+        {
+          "source": "e1",
+          "locator": "Site Chronology, exposed levels",
+          "support": "Much exposed architecture belongs to later occupations, with mixed upper HR levels dated around 2200–1900 BCE."
+        },
+        {
+          "source": "metropolis",
+          "locator": "Discovery and Major Excavations",
+          "support": "Kenoyer describes the recording limits of early excavation and subsequent conservation."
+        }
+      ],
+      "wording": "Around 2500 BCE falls within the urban period used for this reconstruction.",
+      "limit": "The walk combines features across periods. Its morning is fictional."
     },
     "town.layout": {
       "briefLine": 283,
@@ -118,8 +399,20 @@
         "unesco"
       ],
       "check": "Compare named excavation areas on a dated plan.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "unesco",
+          "locator": "Brief synthesis, two sectors",
+          "support": "The listing puts the lower city east of the citadel."
+        },
+        {
+          "source": "e2",
+          "locator": "Lower Town",
+          "support": "Kenoyer describes several lower mounds and rejects a simple division by occupation or class."
+        }
+      ],
+      "wording": "The higher western mound lies west of several lower settlement mounds."
     },
     "town.mound": {
       "briefLine": 303,
@@ -130,8 +423,21 @@
         "unesco"
       ],
       "check": "Check core, retaining walls and facing separately before selecting materials.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "e3",
+          "locator": "Site Location, ridge and mounds",
+          "support": "The account identifies accumulated debris and platform building."
+        },
+        {
+          "source": "natgeo",
+          "locator": "Description of the watertight pool",
+          "support": "The author distinguishes earth fill and baked-brick walls."
+        }
+      ],
+      "wording": "Occupation debris and substantial mud-brick platforms contributed to the rise of the mounds.",
+      "limit": "Avoid a solid fired-brick hill. The broad visitor stair remains a design choice."
     },
     "town.grid": {
       "briefLine": 287,
@@ -142,8 +448,31 @@
         "metropolis"
       ],
       "check": "Check the irregularities and orientation in individual excavated blocks.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "unesco",
+          "locator": "Brief synthesis, lower city",
+          "support": "The listing describes intersections at right angles."
+        },
+        {
+          "source": "mackay",
+          "locator": "First Street, Intermediate III, pl. XVI",
+          "support": "The excavated stretch beside Blocks 3, 5 and 6 spans 30 ft 3 in to 32 ft. Crooked Lane opens at 3 ft 1 in."
+        },
+        {
+          "source": "k66",
+          "locator": "DK-G caption",
+          "support": "Alleys bend within an overall grid."
+        },
+        {
+          "source": "k23",
+          "locator": "Street by the Great Bath",
+          "support": "The caption identifies a north–south street and its covered drain."
+        }
+      ],
+      "wording": "Major streets met at right angles, with narrower lanes running through the blocks.",
+      "limit": "Dimensions belong to particular stretches, not a standard for every lane."
     },
     "town.population": {
       "briefLine": 298,
@@ -151,8 +480,16 @@
       "proposition": "The proposed population range is 35,000–40,000.",
       "leads": [],
       "check": "Locate an estimate with occupation area, density and period. Omit figures meanwhile.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "education",
+          "locator": "Indus discussion, opening population comparison",
+          "support": "The figure is presented as an estimate, with no census or density calculation here."
+        }
+      ],
+      "wording": "National Geographic Education estimates around 40,000 or more inhabitants.",
+      "limit": "The proposed lower bound of 35,000 was not substantiated. Omit the range."
     },
     "town.stupa": {
       "briefLine": 299,
@@ -163,8 +500,20 @@
         "metropolis"
       ],
       "check": "Verify the relative chronology and exclude it from the proposed scene.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "unesco",
+          "locator": "Brief synthesis, western sector",
+          "support": "Construction over earlier ruins is assigned to the second century CE."
+        },
+        {
+          "source": "e2",
+          "locator": "Citadel Mound, stupa paragraph",
+          "support": "The essay assigns the stupa to the Kushana period."
+        }
+      ],
+      "wording": "The Buddhist stupa postdates the Indus settlement by millennia."
     },
     "brick.fired": {
       "briefLine": 289,
@@ -175,8 +524,25 @@
         "bricks"
       ],
       "check": "Identify contexts for fired masonry.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "e3",
+          "locator": "Site Location, construction materials",
+          "support": "The site essay describes predominantly fired-brick structures."
+        },
+        {
+          "source": "drains",
+          "locator": "Opening paragraph",
+          "support": "Drain linings use closely set baked bricks."
+        },
+        {
+          "source": "k85",
+          "locator": "SD platform caption",
+          "support": "Flat or edge-laid brick pavements are described."
+        }
+      ],
+      "wording": "Builders used fired brick extensively at Mohenjo-daro, including in drains."
     },
     "brick.mud": {
       "briefLine": 289,
@@ -187,8 +553,21 @@
         "metropolis"
       ],
       "check": "Check relative prevalence by structure and occupation level.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k20",
+          "locator": "HR platform caption",
+          "support": "The documented platform example uses 40 × 20 × 10 cm mud bricks."
+        },
+        {
+          "source": "e3",
+          "locator": "Site Location, construction materials",
+          "support": "Mud brick and timber occur alongside fired masonry."
+        }
+      ],
+      "wording": "Large mud bricks formed platforms beneath some houses.",
+      "limit": "UNESCO’s short English description contradicts its own synthesis on firing. Use documented examples by context."
     },
     "brick.ratio": {
       "briefLine": 309,
@@ -198,8 +577,21 @@
         "bricks"
       ],
       "check": "Check measured examples, variation and whether the source describes this site or the wider Indus region.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "bricks",
+          "locator": "Discussion of standard dimensions in Khan and Lemmen",
+          "support": "The article describes this as common, with exceptions."
+        },
+        {
+          "source": "k20",
+          "locator": "HR platform caption",
+          "support": "The measured mud bricks exhibit the ratio on this site."
+        }
+      ],
+      "wording": "Many Indus bricks follow a 4:2:1 ratio of length to width to thickness.",
+      "limit": "The 28 × 14 × 7 cm fired specimen is illustrative. Platform measurements are not its dimensions."
     },
     "drain.network": {
       "briefLine": 287,
@@ -210,8 +602,20 @@
         "unesco"
       ],
       "check": "Check plans for the relation to streets and houses.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "drains",
+          "locator": "Opening paragraph",
+          "support": "The account connects domestic wastewater outlets to the street network."
+        },
+        {
+          "source": "k82",
+          "locator": "DK-I platform caption",
+          "support": "A side channel leads from a paved floor to the street."
+        }
+      ],
+      "wording": "Street drains carried water away from buildings."
     },
     "drain.extent": {
       "briefLine": 288,
@@ -221,8 +625,21 @@
         "drains"
       ],
       "check": "Do not extrapolate from excavated sections to every street.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "drains",
+          "locator": "Cover paragraph",
+          "support": "Most channels are described as covered."
+        },
+        {
+          "source": "education",
+          "locator": "Indus sanitation paragraph",
+          "support": "The summary identifies removable covers allowing cleaning."
+        }
+      ],
+      "wording": "Many street drains had removable covers.",
+      "limit": "The article says every street, but the excavated sample does not warrant applying that to the whole city."
     },
     "drain.brick": {
       "briefLine": 288,
@@ -232,8 +649,20 @@
         "drains"
       ],
       "check": "Identify an example with known width and surviving cover.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "drains",
+          "locator": "Cover paragraph",
+          "support": "Baked bricks span the side walls. Longer bricks could span wider drains."
+        },
+        {
+          "source": "mackay",
+          "locator": "Block 6A, room 42, pl. XLIII d",
+          "support": "The report records large covering bricks in place."
+        }
+      ],
+      "wording": "Some drains had flat bricks laid across the channel."
     },
     "drain.stone": {
       "briefLine": 288,
@@ -243,8 +672,21 @@
         "drains"
       ],
       "check": "Confirm the stone identification and span.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k72",
+          "locator": "SD drain caption",
+          "support": "Flat Rohri limestone blocks cover part of this drain."
+        },
+        {
+          "source": "k23",
+          "locator": "SD street caption",
+          "support": "The north–south street by the Bath had a stone-covered drain."
+        }
+      ],
+      "wording": "A large drain near the Great Bath had limestone covers.",
+      "limit": "Span alone does not determine the cover material."
     },
     "drain.seal": {
       "briefLine": 288,
@@ -254,8 +696,15 @@
         "drains"
       ],
       "check": "Distinguish sealing layers from mortar and later sediment.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "drains",
+          "locator": "Opening and cover paragraphs",
+          "support": "The account distinguishes the mortar between bricks from a layer above the covers."
+        }
+      ],
+      "wording": "Mud could cover the slabs, and mud mortar sealed the brick joints."
     },
     "drain.sumps": {
       "briefLine": 310,
@@ -265,8 +714,20 @@
         "drains"
       ],
       "check": "Check location and evidence for settling rather than just collection.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "drains",
+          "locator": "Settling pools and traps paragraph",
+          "support": "The article describes material settling out and periodic removal."
+        },
+        {
+          "source": "education",
+          "locator": "Indus sanitation paragraph",
+          "support": "The account also reports pits along long runs."
+        }
+      ],
+      "wording": "Small traps collected sediment along the drains."
     },
     "drain.culvert": {
       "briefLine": 288,
@@ -276,8 +737,20 @@
         "drains"
       ],
       "check": "Locate individual examples. Do not apply the form to all drains.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "Discussion of corbelled arches, p. 649",
+          "support": "Mackay identifies these uses more often than doorways."
+        },
+        {
+          "source": "k29",
+          "locator": "Southwest outlet caption",
+          "support": "The pool outlet connects to a corbelled channel."
+        }
+      ],
+      "wording": "Some wider drains and culverts used corbelled masonry."
     },
     "well.type": {
       "briefLine": 301,
@@ -288,20 +761,46 @@
         "metropolis"
       ],
       "check": "Identify a public example and distinguish access from private courtyards.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k78",
+          "locator": "HR public well caption",
+          "support": "The documented example contrasts with wells inside buildings."
+        },
+        {
+          "source": "mackay",
+          "locator": "Well chamber, pl. V d",
+          "support": "An oval well with wedge-shaped coping bricks had a broad entrance."
+        }
+      ],
+      "wording": "People could reach some wells directly from a main street.",
+      "limit": "The height and shape of the visitor’s parapet are design decisions."
     },
     "well.count": {
       "briefLine": 291,
-      "kind": "observation",
+      "kind": "interpretation",
       "proposition": "About 700 wells are described as found.",
       "leads": [
         "education",
         "wiki"
       ],
       "check": "Separate excavated counts, estimates for the city and totals across phases.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "well1",
+          "locator": "Kenoyer quotation, first two sentences",
+          "support": "The calculation extrapolates from wells in excavated areas."
+        },
+        {
+          "source": "education",
+          "locator": "Water supply paragraph",
+          "support": "The overview rounds the city supply to about 700."
+        }
+      ],
+      "wording": "Michael Jansen estimated that the city may have had over 700 wells.",
+      "limit": "Not an excavated count. Do not convert this into a household density."
     },
     "well.density": {
       "briefLine": 311,
@@ -313,7 +812,8 @@
       ],
       "check": "Check the denominator, excavation area and period independently of the city estimate.",
       "status": "unverified",
-      "evidence": []
+      "evidence": [],
+      "reviewNote": "Wikipedia cites A. E. J. Morris, History of Urban Form, 3rd ed., p. 31. No matched count of contemporary houses and wells was established here. Omit one per three."
     },
     "house.access": {
       "briefLine": 290,
@@ -323,8 +823,20 @@
         "metropolis"
       ],
       "check": "Check ground plans for the actual distribution of entrances. Avoid claiming all main streets were blank.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "Court V, passage 43, Fore Lane and pl. XXXVI b",
+          "support": "A lane doorway gave access via a passage before it was blocked."
+        },
+        {
+          "source": "house",
+          "locator": "Marshall quotation, House 13, VS Area",
+          "support": "Three neighbouring entrances fronted First Street."
+        }
+      ],
+      "wording": "Some doorways opened onto lanes. Others faced major streets."
     },
     "house.court": {
       "briefLine": 290,
@@ -334,8 +846,20 @@
         "metropolis"
       ],
       "check": "Identify a house plan and distinguish open areas from inferred roofing.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "house",
+          "locator": "VS House 13, rooms 68 and 67",
+          "support": "The published account identifies four courts, rooms and a well chamber."
+        },
+        {
+          "source": "k51",
+          "locator": "HR room 70 caption",
+          "support": "Other buildings opened onto a larger court at different levels."
+        }
+      ],
+      "wording": "At House 13, a vestibule led to an open court within a larger complex."
     },
     "house.height": {
       "briefLine": 290,
@@ -345,8 +869,20 @@
         "metropolis"
       ],
       "check": "Separate surviving stair flights from inferences about roofs or additional floors.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k43",
+          "locator": "HR House I caption",
+          "support": "The double staircase may have reached an upper court or floor."
+        },
+        {
+          "source": "k67",
+          "locator": "DK-G caption",
+          "support": "A smaller stair may instead have reached a water platform."
+        }
+      ],
+      "wording": "Staircases survive in several houses. Their upper destinations can be uncertain."
     },
     "house.size": {
       "briefLine": 302,
@@ -356,8 +892,21 @@
         "metropolis"
       ],
       "check": "Check how individual dwellings were defined.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "House V and Building VIII, Loop Lane discussion",
+          "support": "The report contrasts a small house and a more spacious neighbour."
+        },
+        {
+          "source": "house",
+          "locator": "VS House 13",
+          "support": "The building had multiple courts, stairs and smaller rooms."
+        }
+      ],
+      "wording": "Excavated houses vary in size and complexity.",
+      "limit": "The single-room extreme is regional in National Geographic Education. A surviving isolated room need not be a complete dwelling."
     },
     "house.threshold": {
       "briefLine": 301,
@@ -366,7 +915,8 @@
       "leads": [],
       "check": "Require a documented doorway before describing these as observed features.",
       "status": "unverified",
-      "evidence": []
+      "evidence": [],
+      "reviewNote": "Mackay p. 168 records sockets, jambs and a brick stop and discusses possible flat lintels. The full timber beam, raised threshold and recessed step combination is not demonstrated. Treat as a design choice."
     },
     "house.floor": {
       "briefLine": 302,
@@ -377,8 +927,21 @@
         "drains"
       ],
       "check": "Check paving, fall, position and grounds for calling the area a bathing space.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k82",
+          "locator": "DK-I platform caption",
+          "support": "Flat bricks and a channel running down one side survive."
+        },
+        {
+          "source": "mackay",
+          "locator": "Paved rooms, plates III b and d, IV e",
+          "support": "The report describes sloping paving leading to a doorway drain in a separate building."
+        }
+      ],
+      "wording": "Some paved washing areas lay next to the street and drained along one edge.",
+      "limit": "The model combines details from separate examples."
     },
     "house.outlet": {
       "briefLine": 312,
@@ -389,8 +952,20 @@
         "education"
       ],
       "check": "Trace a specific outlet to its destination.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k82",
+          "locator": "DK-I platform, outlet detail",
+          "support": "An edge-set brick with a notch screened the opening."
+        },
+        {
+          "source": "drains",
+          "locator": "House connections paragraph",
+          "support": "Bathing floor drains led toward street channels."
+        }
+      ],
+      "wording": "A notched brick at one outlet let water pass toward the street."
     },
     "pottery.forms": {
       "briefLine": 313,
@@ -398,8 +973,21 @@
       "proposition": "Some pottery shapes are described as standardized across sites.",
       "leads": [],
       "check": "Find dated vessel types and comparison assemblages. A single pot cannot establish regional uniformity.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "Pottery types A–C, plates LV, LX and CXLI",
+          "support": "The catalogue differentiates stemmed stands, Type B jars of varied proportions and small slipped Type C vessels."
+        },
+        {
+          "source": "ceramic",
+          "locator": "Typologies and regional diversity, table 1",
+          "support": "The review challenges assumptions of uniformity and lists regional traditions."
+        }
+      ],
+      "wording": "Excavators recorded squat and elongated jars, small vessels with a cream coating and stands with stems.",
+      "limit": "Do not infer that similar shapes were standardized throughout the region. Use Type I, plate LVI 3 for a red-slipped vase if needed."
     },
     "stone.grinding": {
       "briefLine": 302,
@@ -407,8 +995,16 @@
       "proposition": "A grinding stone is proposed as domestic equipment.",
       "leads": [],
       "check": "Locate a catalogued example with a find context.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "Western court discussion, p. 41, pl. CVIII 31 and 34",
+          "support": "The account places the grinding stones in a court. Its name for the building and the proposed activity are interpretations."
+        }
+      ],
+      "wording": "Excavators recorded saddle querns in a courtyard.",
+      "limit": "Moving one into our house is conjectural."
     },
     "weights.series": {
       "briefLine": 314,
@@ -418,8 +1014,20 @@
         "ashmolean"
       ],
       "check": "Check catalogue measurements, shape and series.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "ashmolean",
+          "locator": "Room 12, item 4",
+          "support": "The caption describes graduated cubical weights from Mohenjo-daro."
+        },
+        {
+          "source": "weights",
+          "locator": "Opening comparison of Allahdino and Harappa",
+          "support": "The comparison describes a mass series and graduated sizes."
+        }
+      ],
+      "wording": "Indus weights were made in graduated sets of cubes."
     },
     "weights.chert": {
       "briefLine": 314,
@@ -429,8 +1037,16 @@
         "ashmolean"
       ],
       "check": "Verify specimen-level material identifications.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "ashmolean",
+          "locator": "Room 12, item 4",
+          "support": "The transcribed museum caption names chert stone and gives the site and 2500–1900 BCE date range."
+        }
+      ],
+      "wording": "A set from Mohenjo-daro was made of chert.",
+      "limit": "The article transcribes the display label. It is not an accession record for five pieces."
     },
     "weights.range": {
       "briefLine": 314,
@@ -440,8 +1056,15 @@
         "ashmolean"
       ],
       "check": "Compare dated examples from multiple named sites.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "weights",
+          "locator": "Image caption and mass comparison",
+          "support": "Both sites are named in the comparison of graduated weights."
+        }
+      ],
+      "wording": "Similar weights are documented at Harappa and Allahdino."
     },
     "seal.material": {
       "briefLine": 315,
@@ -449,8 +1072,15 @@
       "proposition": "Stamp seals are reported in steatite.",
       "leads": [],
       "check": "Find a catalogued object with material and provenance.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "museum",
+          "locator": "1947,0416.1, Description, Findspot and Dimensions",
+          "support": "The carved seal measures 3.70 cm square and up to 1.50 cm deep."
+        }
+      ],
+      "wording": "A stamp seal from Mohenjo-daro was carved from steatite."
     },
     "seal.animals": {
       "briefLine": 315,
@@ -458,8 +1088,26 @@
       "proposition": "The brief names unicorn and zebu motifs.",
       "leads": [],
       "check": "Check separate examples and retain conventional motif names without claiming species identification.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "museum",
+          "locator": "1947,0416.1, curator’s comments",
+          "support": "The curator describes a prominently humped bull."
+        },
+        {
+          "source": "seal",
+          "locator": "HR 743, NMP 50.192, Marshall pl. CIII 8",
+          "support": "The separate square unicorn seal measures 5.08 cm across and has a perforated back."
+        },
+        {
+          "source": "cleveland",
+          "locator": "1973.160, medium, date and dimensions",
+          "support": "A separate Pakistan example is a two-horned bull on steatite, around 2000 BCE. It is a regional comparison only."
+        }
+      ],
+      "wording": "Seal motifs include a humped bull and a one-horned animal often called a unicorn.",
+      "limit": "Do not merge the dimensions, motifs or dates of separate objects."
     },
     "seal.script": {
       "briefLine": 297,
@@ -469,8 +1117,21 @@
         "kenoyer"
       ],
       "check": "Check current scholarly support. Omit signs and translations.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "museum",
+          "locator": "1947,0416.1, description and curator’s comments",
+          "support": "The record describes five signs above the bull and identifies the script as unread."
+        },
+        {
+          "source": "kenoyer",
+          "locator": "Passage on linguists and signs on seals, amulets and pottery",
+          "support": "Kenoyer notes the absence of a decipherment."
+        }
+      ],
+      "wording": "The Indus signs on seals remain undeciphered.",
+      "limit": "Omit signs in the reconstruction and explain the omission."
     },
     "cart.models": {
       "briefLine": 294,
@@ -481,8 +1142,21 @@
         "kenoyer"
       ],
       "check": "Check whether the objects were associated in their find contexts.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "cart",
+          "locator": "Mackay, The Indus Civilization (1936), p. 176, quoted passage",
+          "support": "The account reports several miniature carts, often damaged."
+        },
+        {
+          "source": "ashmolean",
+          "locator": "Room 12, item 5",
+          "support": "The pair of terracotta bulls is from Chanhu-daro. The neck holes suggest a possible attachment."
+        }
+      ],
+      "wording": "Small pottery carts were found at Mohenjo-daro.",
+      "limit": "Do not present the Chanhu-daro animals as part of a recovered Mohenjo-daro team."
     },
     "cart.wheels": {
       "briefLine": 316,
@@ -493,8 +1167,21 @@
         "ashmolean"
       ],
       "check": "Check complete and restored components in a catalogue.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "mackay",
+          "locator": "Toy wheels, pl. CV 54, DK 3883",
+          "support": "Mackay describes a wheel about 2.6 inches across with a central hole and a boss on one side."
+        },
+        {
+          "source": "wheel",
+          "locator": "PDF pp. 10–11, figures 7–8",
+          "support": "Kenoyer warns against applying a proposed solid wooden construction to all full-size wheels."
+        }
+      ],
+      "wording": "One pottery wheel has a projecting hub on one face and a hole for an axle.",
+      "limit": "A disc on a model gives no certainty about how a full-size wheel was built."
     },
     "cart.comparison": {
       "briefLine": 316,
@@ -504,8 +1191,16 @@
         "tribune"
       ],
       "check": "A resemblance alone cannot establish continuous use or full-scale dimensions.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "cart",
+          "locator": "Mackay (1936), p. 176",
+          "support": "The comparison is with villages around the site in the author’s own time."
+        }
+      ],
+      "wording": "Mackay compared the models with farm carts he saw near the site in the 1930s.",
+      "limit": "Do not claim unchanged use in present-day Sindh."
     },
     "ornaments.beads": {
       "briefLine": 317,
@@ -515,8 +1210,20 @@
         "kenoyer"
       ],
       "check": "Check separate records for each object type.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "kenoyer",
+          "locator": "Opening photograph, stone beads",
+          "support": "The caption identifies the beads as from Mohenjo Daro."
+        },
+        {
+          "source": "bangles",
+          "locator": "Object caption",
+          "support": "Kenoyer notes black or red painted designs on some terracotta examples."
+        }
+      ],
+      "wording": "Excavations at Mohenjo-daro yielded beads and terracotta bangles."
     },
     "ornaments.materials": {
       "briefLine": 317,
@@ -526,8 +1233,21 @@
         "kenoyer"
       ],
       "check": "Match each material to a specific object before assigning it.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "natgeo",
+          "locator": "Paragraph listing ivory, lapis, carnelian and gold beads",
+          "support": "Roach includes carnelian among the site’s bead materials."
+        },
+        {
+          "source": "faience",
+          "locator": "Kenoyer caption, Mound F",
+          "support": "The blue-green glazed ribbed example belongs to Harappa."
+        }
+      ],
+      "wording": "Carnelian beads are reported here. A faience bangle is known from Harappa.",
+      "limit": "Treat any use of this particular faience design at Mohenjo-daro as a regional analogy."
     },
     "bath.pool": {
       "briefLine": 292,
@@ -538,8 +1258,25 @@
         "natgeo"
       ],
       "check": "Check masonry and location against a published plan.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "e2",
+          "locator": "Citadel Mound, opening",
+          "support": "Kenoyer locates the colonnaded tank in the SD area."
+        },
+        {
+          "source": "diagram",
+          "locator": "Marshall, vol. I, p. 24",
+          "support": "The tank occupies the centre of an open quadrangle."
+        },
+        {
+          "source": "k25",
+          "locator": "Tank construction",
+          "support": "The floor uses closely fitted bricks set on edge with gypsum plaster."
+        }
+      ],
+      "wording": "The Great Bath is a brick tank in a courtyard on the western mound."
     },
     "bath.size": {
       "briefLine": 318,
@@ -550,8 +1287,21 @@
         "wiki"
       ],
       "check": "Compare measurement endpoints and depth datum. Do not imply centimetre precision from converted units.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "diagram",
+          "locator": "Marshall, vol. I, p. 24",
+          "support": "Marshall gives approximately 39 by 23 feet, about 8 feet below the courtyard paving."
+        },
+        {
+          "source": "bath",
+          "locator": "Opening description",
+          "support": "The metric account reports 12 by 7 metres and a maximum depth of 2.4 metres."
+        }
+      ],
+      "wording": "The tank measures about 12 m north to south, 7 m across and 2.4 m deep.",
+      "limit": "Use rounded values. The court-to-floor measurement is not the depth of the water."
     },
     "bath.bitumen": {
       "briefLine": 292,
@@ -562,8 +1312,21 @@
         "wiki"
       ],
       "check": "Identify the layer and whether it was visible from the pool.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k27",
+          "locator": "Side wall caption",
+          "support": "Bitumen is described along the fitted brick side walls."
+        },
+        {
+          "source": "bath3",
+          "locator": "Waterproofing paragraph",
+          "support": "The account treats an additional layer under the floor as a possibility."
+        }
+      ],
+      "wording": "Builders used bitumen along the sides to help seal the tank.",
+      "limit": "A black exposed interior does not follow from waterproofing alone."
     },
     "bath.stairs": {
       "briefLine": 318,
@@ -573,8 +1336,20 @@
         "bath"
       ],
       "check": "Check plan and surviving treads.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k25",
+          "locator": "Entry staircases",
+          "support": "The two entries face each other along the long axis."
+        },
+        {
+          "source": "diagram",
+          "locator": "Marshall, vol. I, p. 24",
+          "support": "Low platforms are noted at the feet of the stairs."
+        }
+      ],
+      "wording": "Broad staircases descend from the north and south to ledges."
     },
     "bath.court": {
       "briefLine": 292,
@@ -585,8 +1360,21 @@
         "natgeo"
       ],
       "check": "Distinguish pier bases from reconstructed pillars and roofing.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k25",
+          "locator": "Colonnade caption",
+          "support": "The missing west side was restored on an assumption."
+        },
+        {
+          "source": "k28",
+          "locator": "Conservation caption",
+          "support": "Replica bricks and reconstructed columns are present today."
+        }
+      ],
+      "wording": "Brick colonnades were recorded on the east, north and south sides.",
+      "limit": "A western colonnade or covered perimeter must be labelled inferred."
     },
     "bath.drain": {
       "briefLine": 303,
@@ -597,8 +1385,20 @@
         "drains"
       ],
       "check": "Verify the connection to the pool and location of the corbelled section.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "k29",
+          "locator": "Drain outlet caption",
+          "support": "The sloping floor feeds a small passage through the wall and then a curved drain to the west."
+        },
+        {
+          "source": "rem",
+          "locator": "Photograph 154, caption",
+          "support": "The drain cuts the edge of the neighbouring foundation."
+        }
+      ],
+      "wording": "A small outlet in the southwest corner connected to a larger corbelled drain."
     },
     "bath.purpose": {
       "briefLine": 318,
@@ -609,8 +1409,21 @@
         "natgeo"
       ],
       "check": "Attribute the hypothesis. Waterproofing cannot establish ritual intent.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "bath3",
+          "locator": "Closing discussion of religious functions",
+          "support": "The article presents purification as an interpretation."
+        },
+        {
+          "source": "natgeo",
+          "locator": "Great Bath paragraph, Possehl interpretation",
+          "support": "The author reports Possehl’s inference about cleanliness."
+        }
+      ],
+      "wording": "Some researchers suggest ritual purification. The purpose remains uncertain.",
+      "limit": "No ceremony, participants or water level can be deduced from the dimensions."
     },
     "hall.adjacency": {
       "briefLine": 303,
@@ -621,8 +1434,26 @@
         "metropolis"
       ],
       "check": "Check spatial relation and whether the selected levels were contemporary.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "e2",
+          "locator": "Citadel Mound, adjacent foundation",
+          "support": "The essay places it southwest and identifies the Assembly Hall separately."
+        },
+        {
+          "source": "k31",
+          "locator": "Drain cut and relative dating",
+          "support": "The relative date of the complete Bath depends on the dating of the drain."
+        },
+        {
+          "source": "k35",
+          "locator": "L Area caption",
+          "support": "The separate Pillared Hall is described as approximately square."
+        }
+      ],
+      "wording": "A large brick foundation lies southwest of the Great Bath.",
+      "limit": "Avoid combining the L Area hall with this platform or claiming a single construction event."
     },
     "hall.blocks": {
       "briefLine": 293,
@@ -632,8 +1463,20 @@
         "foundation"
       ],
       "check": "Check plan, counting method and surviving versus inferred blocks.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "foundation",
+          "locator": "SD and REM caption, block arrangement",
+          "support": "Two east–west and eight north–south passageways separate square and rectangular blocks."
+        },
+        {
+          "source": "plan",
+          "locator": "Wheeler plan, main rectangle and period key",
+          "support": "Nine columns by three rows in the core. The plan also shows different periods and extensions beyond the core."
+        }
+      ],
+      "wording": "Narrow passages divide the foundation into 27 blocks."
     },
     "hall.timber": {
       "briefLine": 293,
@@ -643,8 +1486,26 @@
         "foundation"
       ],
       "check": "Separate observed recesses from hypothetical posts and superstructure.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "foundation",
+          "locator": "Northern sockets",
+          "support": "The caption gives more than one possible use for horizontal supports."
+        },
+        {
+          "source": "rem",
+          "locator": "Photograph 154, caption",
+          "support": "Wheeler interpreted the blocks as supporting a wooden superstructure."
+        },
+        {
+          "source": "plan",
+          "locator": "Northern edge of plan",
+          "support": "The plan labels timber sockets along the northern strip. It does not document the height of a superstructure."
+        }
+      ],
+      "wording": "Kenoyer suggests northern sockets held beams for stairs or a wooden structure.",
+      "limit": "No complete post pattern, height or upper floor is established."
     },
     "hall.size": {
       "briefLine": 293,
@@ -655,8 +1516,16 @@
         "metropolis"
       ],
       "check": "Compare like-for-like extents. Avoid averaging different structures or building phases.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "foundation",
+          "locator": "SD and REM caption, first sentence",
+          "support": "The named measurements refer to the solid brick foundation."
+        }
+      ],
+      "wording": "Kenoyer reports a foundation about 50 m east to west and 27 m north to south.",
+      "limit": "The smaller 45 × 23 m figures in the brief have no confirmed equivalent boundary. Do not average."
     },
     "hall.grain": {
       "briefLine": 293,
@@ -669,7 +1538,8 @@
       ],
       "check": "Determine precisely what was sampled, recorded or absent. Avoid a universal negative.",
       "status": "unverified",
-      "evidence": []
+      "evidence": [],
+      "reviewNote": "Kenoyer, Citadel Mound, reports no concrete evidence for identifying a granary and notes inadequate recording. This does not establish that no grain was ever found. Withhold that assertion."
     },
     "hall.function": {
       "briefLine": 293,
@@ -681,8 +1551,21 @@
         "wiki"
       ],
       "check": "Check the attribution to Kenoyer. Avoid conflating this foundation with another pillared hall.",
-      "status": "unverified",
-      "evidence": []
+      "status": "attributed",
+      "evidence": [
+        {
+          "source": "e2",
+          "locator": "Citadel Mound, discussion of function",
+          "support": "Kenoyer notes limited contextual recording and lists several possibilities."
+        },
+        {
+          "source": "unesco",
+          "locator": "Brief synthesis, city features",
+          "support": "The listing retains the older granary designation."
+        }
+      ],
+      "wording": "Kenoyer proposes “Great Hall” in place of “Granary”. Its function is unknown.",
+      "limit": "The label does not establish that this was a meeting hall."
     },
     "cloth.survival": {
       "briefLine": 295,
@@ -690,8 +1573,21 @@
       "proposition": "Evidence for colour and cloth is described as sparse.",
       "leads": [],
       "check": "Check preservation contexts before making claims about textiles or colour.",
-      "status": "unverified",
-      "evidence": []
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "textile",
+          "locator": "Fabric samples, corroded silver jar",
+          "support": "Kenoyer reports cotton fibres and measured thread counts."
+        },
+        {
+          "source": "mackay",
+          "locator": "Textiles, opening paragraphs",
+          "support": "The report describes fabric traces on copper objects and the earlier silver vessel sample."
+        }
+      ],
+      "wording": "Fragments of cotton fabric survived in contact with metal at Mohenjo-daro.",
+      "limit": "No palette for the visitor’s household follows from these fragments. The decision to use undyed cloth is artistic."
     },
     "sound.survival": {
       "briefLine": 321,
@@ -700,7 +1596,8 @@
       "leads": [],
       "check": "Disclose the authored soundscape without implying an absence of other evidence about activities.",
       "status": "unverified",
-      "evidence": []
+      "evidence": [],
+      "reviewNote": "No archaeological audio is being used. The soundscape is an authored reconstruction. Treat that disclosure as project metadata, not an ancient observation."
     }
   },
   "cards": {
@@ -736,7 +1633,7 @@
         "well.count",
         "well.density"
       ],
-      "guess": "We chose the rim height, rope and bucket for this reconstruction."
+      "guess": "We chose the parapet height, rope and bucket. The number of households using this well is unknown."
     },
     "bathing": {
       "title": "Bathing corner",
@@ -813,7 +1710,7 @@
         "bath.drain",
         "bath.purpose"
       ],
-      "guess": "We chose the water level and the extent of the shelter around the pool."
+      "guess": "We chose the water level, shelter and form of the missing western colonnade."
     },
     "foundation": {
       "title": "Great Hall foundation",
@@ -827,7 +1724,7 @@
         "hall.grain",
         "hall.function"
       ],
-      "guess": "Great Hall is a working label. The height of the timber posts and the form of any upper structure are conjectural."
+      "guess": "Great Hall is a working label. The wooden structure and its height are conjectural."
     }
   },
   "scene": {

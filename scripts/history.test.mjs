@@ -73,3 +73,20 @@ test('synthetic review keeps disputed uses separate and rejects incomplete citat
   review.sources.fixture.access = 'blocked'
   assert.ok(cardContent('bath', review).pending.includes('bath.purpose'))
 })
+
+test('historical scope survives conversion to visitor text', () => {
+  for (const key of Object.keys(data.cards)) {
+    const card = cardContent(key)
+    assert.ok(card.known.length && card.sources.length, key)
+    for (const ref of card.sources) {
+      assert.ok(ref.url && ref.title && ref.locator)
+    }
+  }
+  const well = cardContent('well')
+  assert.ok(well.pending.includes('well.density'))
+  assert.doesNotMatch(well.known.join(' '), /700|three houses/)
+  assert.match(well.interpretations.join(' '), /estimated.*700/)
+  assert.ok(cardContent('foundation').pending.includes('hall.grain'))
+  assert.doesNotMatch(cardContent('bath').known.join(' '), /ritual|purification/i)
+  assert.match(cardContent('bath').interpretations.join(' '), /uncertain/)
+})

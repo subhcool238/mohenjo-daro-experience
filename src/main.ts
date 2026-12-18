@@ -1,3 +1,4 @@
+import { cardContent } from './history/cards'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -7,6 +8,17 @@ const status = document.querySelector('#status')!
 const overlay = document.querySelector('#measure')!
 const button = (name: string) => document.querySelector<HTMLButtonElement>('#' + name)!
 const notes = document.querySelector('dialog')!
+const brick = cardContent('brick')
+notes.querySelector('#brick-evidence')!.textContent = brick.known.join(' ')
+const references = notes.querySelector('#brick-sources')!
+for (const source of brick.sources.filter(item => item.claim === 'brick.ratio')) {
+  const link = document.createElement('a')
+  link.href = source.url
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  link.textContent = source.title
+  references.append(link)
+}
 button('notes').onclick = () => notes.showModal()
 const fullscreen = button('fullscreen')
 fullscreen.hidden = !document.fullscreenEnabled

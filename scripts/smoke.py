@@ -67,6 +67,9 @@ def check(browser, name, width, height):
     assert not ImageChops.difference(before, sample()).getbbox()
     page.locator('#notes').click()
     assert page.locator('dialog').is_visible()
+    assert '4:2:1' in page.locator('#brick-evidence').inner_text()
+    assert page.locator('#brick-sources a').count() == 2
+    page.screenshot(path=OUT / f'{name}-notes.png')
     page.keyboard.press('Escape')
     assert not page.locator('dialog').is_visible()
     assert not errors, errors

@@ -107,3 +107,4 @@ button[hidden] { display: none }
 @media(max-width: 650px) {
   #notes { font-size: 0 }
 }
+#brick-sources a { display: block; color: var(--rust); font-size: 14px; margin-top: 10px; text-underline-offset: 3px }
