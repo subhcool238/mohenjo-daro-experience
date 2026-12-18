@@ -105,3 +105,25 @@ test('sample walkable space on a 20 cm grid for leaks and disconnected levels',(
   }
   console.log('sampled positions',seen.size)
 })
+
+import {acoustics,stride} from '../src/acoustics.ts'
+test('sound follows roof spans, stair flights, paving and the pool waterline',()=>{
+  const at=(x,z,y)=>acoustics({x,z,y})
+  assert.equal(at(137,0,0).floor,'earth')
+  assert.equal(at(117,1.2,.09).floor,'brick')
+  assert.equal(at(83,-10,.08).indoors,false)
+  assert.equal(at(84,-4,.19).indoors,true)
+  assert.equal(at(74,-10,.08).indoors,true)
+  assert.equal(at(74,-10,3.42).indoors,false)
+  assert.equal(at(81,-15,1.78).floor,'stone')
+  assert.equal(at(7,37,3.6).floor,'stone')
+  assert.deepEqual(at(-32,8,7.2),{floor:'brick',indoors:false,bath:true})
+  assert.equal(at(-32,5.4,6.675).floor,'stone')
+  assert.equal(at(-32,0,4.8).floor,'water')
+})
+test('step spacing depends on distance and surface',()=>{
+  assert.equal(stride(0,'earth').step,false)
+  assert.equal(stride(.45,'earth').step,false)
+  assert.equal(stride(.45,'stone').step,true)
+  assert.ok(Math.abs(stride(.82,'earth').remainder-.085)<1e-6)
+})

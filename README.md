@@ -2,16 +2,17 @@
 
 Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-[Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-4/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+[Cards, sound and neighbourhoods](reports/phase-5.md) · [Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-5/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
 
-![Morning light in the Great Bath courtyard](reports/phase-4/bath.png)
+![Street well with its evidence, interpretation and source](reports/phase-5/detail-well.jpg)
 
 ## Explore
 
 - Move with WASD or the arrow keys. Drag to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
 - Press Space or select **Guided walk** to follow the route from the nearest segment. Manual input pauses the walk. At the last stop **Walk again** restarts it.
-- Use M for the site map or the six points on the timeline to travel to a stop. Press H for the visitor guide. Escape closes dialogs.
-- Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, drag to change angle and return with Escape or **Return to walk**. The walk pauses during inspection.
+- Use M for the site map or the six points on the timeline to travel to a stop. Choose **View from above** on the map to see the raised western neighbourhood, then drag to turn. Press H for the visitor guide. Escape closes dialogs.
+- Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, drag to change angle and return with Escape or **Return to walk**. The walk pauses during inspection. Scroll through the card to compare excavated evidence with interpretation. Expand **More sources** to see all references. Links open in a separate tab.
+- Select the speaker or press V for reconstructed sound. The walk starts silent. Headphones help with direction. Try walking past the well, stepping under the roof beside the washing area and descending into the Great Bath.
 - Visit the separate baked brick study from the guide. Drag to orbit and scroll or pinch to zoom. Study notes include measurements and references. Select the site name to return to the lane.
 
 ## Run in Codex Cloud
@@ -26,7 +27,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-4/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
+In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-5/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. With that server running on port 5173, `python3 scripts/audio.py` checks stereo direction, distance, footsteps and mute at 44.1 and 48 kHz. Set `DEV_URL` if using another port. The viewer needs WebGL 2.
 
 ## Generate or edit
 
@@ -36,11 +37,15 @@ The committed models are ready to use. Preserve manual edits before regeneration
 - `npm run town` reads assets/brick.blend and src/history/registry.json, then executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route, stops and inspection cameras. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. It also bakes two visibility maps in public/sun/ with [daylight.py](scripts/daylight.py). Regenerate and preserve these five outputs together when changing geometry or sun direction.
 - `npm run asset` executes [brick.py](scripts/brick.py) and writes assets/brick.blend and public/models/brick.glb. It creates a metric test mesh with worn edges and two packed 1024² maps. For a full rebuild run this before generating the town.
 
-[craft.py](scripts/craft.py) creates shared mesh shapes and materials. [masonry.py](scripts/masonry.py) builds architectural details. [house.py](scripts/house.py) adds domestic furnishings. [catalogue.py](scripts/catalogue.py) assigns evidence identifiers and inspection views. Blender exports linked masonry meshes with EXT_mesh_gpu_instancing. Run `npm run test:assets` to check the exported identifiers and triangle budget.
+[craft.py](scripts/craft.py) creates shared mesh shapes and materials. [masonry.py](scripts/masonry.py) builds architectural details. [quarters.py](scripts/quarters.py) lays out neighbouring compounds, terraces and broken wall ends. [house.py](scripts/house.py) adds domestic furnishings. [catalogue.py](scripts/catalogue.py) assigns evidence identifiers and inspection views. Blender exports linked masonry meshes with EXT_mesh_gpu_instancing. Run `npm run test:assets` to check the exported identifiers and triangle budget.
 
 ## Browser architecture
 
 Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and baked lighting. [water.ts](src/water.ts) animates the two exported water meshes and reuses a small planar reflection target. The operating system’s reduced-motion setting freezes the ripples. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
+
+## Sound workflow
+
+[Sound](src/sound.ts) creates one Web Audio context on request. [Timbres](src/timbres.ts) generates short mono buffers and an impulse response on the device. [Acoustics](src/acoustics.ts) selects floor and shelter from the walking position. Keep bounds and emitter positions aligned with Blender when editing a room or moving an object. Footsteps respond to distance travelled after collision checks. Jumps between stops and close-ups stay free of extra footsteps.
 
 ## Lighting workflow
 
@@ -52,4 +57,4 @@ The build emits dist/ with relative paths. Serve its contents over HTTP, includi
 
 ## Historical review • Phase 1
 
-Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten planned objects and separate foundation entry. The existing brick viewer uses the reviewed statements and references in Study notes. See the [desktop](reports/desktop-notes.png) and [mobile](reports/mobile-notes.png) captures. The full card UI belongs to Phase 5.
+Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten objects and separate foundation entry. The existing brick viewer uses the reviewed statements and references in Study notes. See the [desktop](reports/desktop-notes.png) and [mobile](reports/mobile-notes.png) captures. The [walk panels](src/exhibit.ts) group reviewed citations by URL and retain their individual locators.

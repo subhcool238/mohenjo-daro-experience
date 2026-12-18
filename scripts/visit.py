@@ -10,7 +10,7 @@ from PIL import Image, ImageStat, ImageChops
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/phase-4'
+OUT = ROOT / 'reports/phase-5'
 OUT.mkdir(parents=True, exist_ok=True)
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
 WORLD = json.loads((ROOT / 'src/town.json').read_text())
@@ -21,6 +21,25 @@ def check(browser, mobile):
     width, height = (390, 844) if mobile else (1440, 900)
     page = browser.new_page(viewport=dict(width=width, height=height),
                             has_touch=mobile, is_mobile=mobile)
+    # Tap the master bus with a passive analyser in this test page.
+    page.add_init_script("""
+      window.audioChecks = { starts: [], positions: [] }
+      const connect = AudioNode.prototype.connect
+      AudioNode.prototype.connect = function(node,...args) {
+        if(node === this.context.destination) {
+          const meter = this.context.createAnalyser()
+          connect.call(this,meter)
+          audioChecks.meter = meter
+        }
+        if(node instanceof PannerNode) audioChecks.positions.push(node.positionX.value)
+        return connect.call(this,node,...args)
+      }
+      const start = AudioBufferSourceNode.prototype.start
+      AudioBufferSourceNode.prototype.start = function(...args) {
+        audioChecks.starts.push(this.buffer.duration)
+        return start.apply(this,args)
+      }
+    """)
     errors = []
     received = set()
     page.on('response', lambda r: received.add(r.url.split('/')[-1]) if r.ok else None)
@@ -68,6 +87,16 @@ def check(browser, mobile):
     check_stop(0)
     expect(page.locator('time')).to_have_text('3:35')
     capture('mobile' if mobile else 'lane')
+    assert not page.evaluate("!!audioChecks.meter")
+    button = page.locator('#sound')
+    button.tap() if mobile else page.keyboard.press('v')
+    expect(button).to_have_attribute('aria-pressed','true')
+    page.wait_for_function("""() => {
+      const a=audioChecks.meter, samples=new Float32Array(a.fftSize)
+      a.getFloatTimeDomainData(samples)
+      return samples.some(v=>Math.abs(v)>.001)
+    }""")
+    assert page.evaluate('audioChecks.positions.includes(-32)')
     # Ray-pick the well rim in the actual loaded town at both aspect ratios.
     x, y = width*(.735 if mobile else .594), height*.52
     if mobile:
@@ -75,6 +104,9 @@ def check(browser, mobile):
     else:
         page.mouse.click(x,y)
     expect(canvas).to_have_attribute('data-subject','well')
+    page.wait_for_function("audioChecks.starts.includes(1.75)")
+    expect(page.locator('#guess')).to_contain_text('estimated')
+    expect(page.locator('#known')).not_to_contain_text('700')
     page.locator('#back').click()
     check_stop(0)
     page.locator('#objects').click()
@@ -85,7 +117,30 @@ def check(browser, mobile):
             else:
                 page.keyboard.press('ArrowRight')
         expect(canvas).to_have_attribute('data-subject',key)
-        if not mobile or key in ('well', 'bath', 'pottery'):
+        expect(page.locator('#notes h3')).to_have_text(['What we know','What we guess','Source'])
+        assert page.locator('#known').inner_text() and page.locator('#guess').inner_text()
+        assert page.locator('#primary a').get_attribute('href').startswith('https://')
+        assert page.evaluate("""() => {
+          const card = document.querySelector('#notes')
+          const frame = document.querySelector('#world').getBoundingClientRect()
+          const panel = card.getBoundingClientRect()
+          return card.scrollWidth<=card.clientWidth && card.scrollTop===0 &&
+            (frame.right<=panel.left+.5 || frame.bottom<=panel.top+.5)
+        }"""),key
+        if key=='brick':
+            expect(page.locator('#guess')).to_contain_text('sounds')
+            page.locator('#more').click()
+            expect(page.locator('#additional a').first).to_be_visible()
+            page.locator('#more').click()
+            page.locator('#notes').evaluate('el=>el.scrollTop=0')
+        if key=='pottery':
+            page.wait_for_function("audioChecks.starts.includes(.75) && audioChecks.starts.includes(2)")
+        if key=='cart':
+            page.wait_for_function("audioChecks.starts.includes(2.3)")
+        if key=='foundation':
+            expect(page.locator('#counter')).to_contain_text('Architecture')
+            expect(page.locator('#guess')).to_contain_text('Granary')
+        if not mobile or key in ('well', 'bath', 'pottery','foundation'):
             page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
             page.screenshot(path=OUT / (('mobile-' if mobile else 'detail-') + key + '.jpg'),
                             quality=91, animations='disabled')
@@ -96,6 +151,10 @@ def check(browser, mobile):
     page.keyboard.press('Escape')
     expect(page.locator('#study')).to_be_hidden()
     check_stop(0)
+    button.click()
+    expect(button).to_have_attribute('aria-pressed','false')
+    page.wait_for_function("audioChecks.meter.context.state==='suspended'")
+    print(width,'Web Audio and 11 cards passed',flush=True)
     if mobile:
         cdp = page.context.new_cdp_session(page)
 
@@ -125,6 +184,13 @@ def check(browser, mobile):
         expect(atlas).to_be_visible()
         expect(page.locator('#destinations button')).to_have_count(6)
         atlas.screenshot(path=OUT / 'plan.png')
+        page.locator('#aerial').click()
+        expect(page.locator('#overlook')).to_be_visible()
+        page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+        page.screenshot(path=OUT / 'aerial.jpg',quality=93)
+        page.locator('#land').click()
+        check_stop(0)
+        page.keyboard.press('m')
         page.locator('#destinations button').nth(1).click()
         for i in range(1, 6):
             if i > 1:

@@ -85,3 +85,15 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 - Added scripts/quarters.py, staggered roof spans around yards, 12 upper compounds, stepped terraces, 1,286 further linked units, exposed wall ends and scattered chips. Adjusted the brick colour range, short faces, rough beds, sky and shading. Fixed a ground lighting discontinuity found from above. Regenerated the town and maps with a 38.2 s CPU light bake.
 - Reopened the BLEND with 5,431 objects and 147 meshes, including 145 with Morning UVs. An independent rebuild reproduced the GLB, JSON, both lighting atlases and all six surface maps byte for byte. The model has 385,734 triangles counting 5,284 instances. The four export checks and the six existing walking checks passed, including 156,392 reachable grid positions.
 - Phase 5 visitor features and browser validation are in progress. No release or video.
+
+### Phase 5 · Educational cards and spatial audio
+
+- Connected ten object cards and one architectural interpretation to the reviewed registry through src/exhibit.ts. Linked the original publications and kept source locators. Attributed estimates, hypotheses and reconstruction choices appear separately from evidence. The scrollable panel adapts to touch screens, preserves a clear view of the object and returns to the visitor's position. Added an adjustable overhead view to the site map.
+- Implemented procedural wind, birds, cattle, water, well fittings, pottery, grinding, cart and footsteps in src/timbres.ts, src/sound.ts and src/acoustics.ts. Sound starts on request. Changed the reverb buffer to match the output sample rate after an initial startup failure. Fixed a duplicate sound handler during inspection that interfered with muting.
+- Added scripts/audio.py and extended scripts/visit.py and scripts/walk.test.mjs. The independent 44.1 and 48 kHz tests measured channel reversal and attenuation with distance, and verified four types of footstep plus suspension and resume. npm test passed all 17 Node checks and both browser suites on desktop and touch emulation. Saw nonzero audio after activation, verified all eleven cards and captured both layouts. No browser errors. The production build passed with a 625.91 kB shared chunk warning.
+- Updated README.md, SOURCES.md and ASSET_LICENSES.md. Saved the [Phase 5 review](reports/phase-5.md) with screenshots and a 28-second stereo recording. The clip uses scripted positions to sample each zone and 9 dB of extra gain for review.
+
+### Phase 5 · Review ready, awaiting Phase 6 approval
+
+- Replaced a missing font glyph on outbound links with a drawn arrow and added new-tab announcements. Rebuilt, reran all 17 Node tests and rechecked all eleven panels on desktop and touch emulation. The revised captures use reduced motion. The initial walk files total 20,401,102 bytes before HTTP compression.
+- Physical device frame rate, speaker listening, screen reader testing and a timed browser traversal of this revision remain unverified. No new services, public release, paid tools, automation or final video. Stop for owner approval before Phase 6.

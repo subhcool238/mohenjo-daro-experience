@@ -1,5 +1,6 @@
 import world from './town.json' with { type: 'json' }
-import registry from './history/registry.json' with { type: 'json' }
+import {installSound} from './sound'
+import {exhibit} from './exhibit'
 import {createView} from './render'
 import {plan} from './plan'
 import {eyeHeight, legs, move, nearest, place, position, speed, stops, total} from './walk'
@@ -9,6 +10,8 @@ const canvas=el('world') as HTMLCanvasElement
 const guide=el('guide') as HTMLButtonElement
 const atlas=el('atlas') as HTMLDialogElement
 const info=el('info') as HTMLDialogElement
+const speaker=el('sound') as HTMLButtonElement
+const listen=installSound(speaker)
 const heading=document.querySelector('h1')!
 const time=document.querySelector('time')!
 const toRadians=(d:number)=>d*Math.PI/180
@@ -22,6 +25,8 @@ let index=0, fraction=0, guided=false, dirty=true, ready=false
 let stickX=0,stickY=0,lookId=-1,stickId=-1
 const keys=new Set<string>()
 const subjects=Object.keys(world.views) as (keyof typeof world.views)[]
+let resize=()=>{}
+let aerial=false
 let study=-1, angle=0, tilt=0
 let pick:((x:number,y:number)=>string|undefined)|undefined
 function inspect(i:number) {
@@ -31,15 +36,24 @@ function inspect(i:number) {
   angle=tilt=0
   const id=subjects[study]
   canvas.dataset.subject=id
-  el('counter').textContent='Close-up '+(study+1)+' / '+subjects.length
-  el('subject').textContent=registry.cards[id].title
+  hideWalk()
+  exhibit(id,study)
+  document.body.classList.add('reading')
   el('study').hidden=false
+  resize()
+  el('notes').focus({preventScroll:true})
+}
+function hideWalk() {
   document.querySelector('main')!.hidden=true
   document.querySelector('nav')!.hidden=true
   canvas.focus()
 }
 function leave() {
   study=-1
+  aerial=false
+  document.body.classList.remove('reading')
+  el('overlook').hidden=true
+  resize()
   delete canvas.dataset.subject
   el('study').hidden=true
   document.querySelector('main')!.hidden=false
@@ -48,6 +62,15 @@ function leave() {
   dirty=true
   canvas.focus()
 }
+el('aerial').onclick=()=>{
+  atlas.close()
+  hideWalk()
+  angle=tilt=0
+  aerial=true
+  dirty=true
+  el('overlook').hidden=false
+}
+el('land').onclick=leave
 el('objects').onclick=()=>inspect(0)
 el('prev').onclick=()=>inspect(study-1)
 el('next').onclick=()=>inspect(study+1)
@@ -167,6 +190,14 @@ document.onfullscreenchange=()=>{expand.ariaLabel=document.fullscreenElement?'Ex
 const key=(...codes:string[])=>Number(codes.some(code=>keys.has(code)))
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||open()) return
+  if(e.code==='KeyV') {
+    if(!e.repeat) speaker.click()
+    return
+  }
+  if(aerial) {
+    if(e.code==='Escape') leave()
+    return
+  }
   if(study!==-1) {
     if(e.code==='Escape'||e.code==='KeyO') leave()
     if(e.code==='ArrowLeft') inspect(study-1)
@@ -198,7 +229,7 @@ canvas.onpointermove=e=>{
   if(e.pointerId!==lookId) return
   const scale=2.6/Math.max(480,Math.min(innerWidth,innerHeight))
   drag ||= Math.hypot(e.clientX-startX,e.clientY-startY)>5
-  if(study!==-1) {
+  if(study!==-1||aerial) {
     angle=clamp(angle-(e.clientX-lastX)*scale,-.46,.46)
     tilt=clamp(tilt+(e.clientY-lastY)*scale,-.20,.20)
   } else if(drag) {
@@ -209,7 +240,7 @@ canvas.onpointermove=e=>{
   dirty=true
 }
 canvas.onpointerup=e=>{
-  if(lookId!==e.pointerId || drag || study!==-1) return
+  if(lookId!==e.pointerId || drag || aerial || study!==-1) return
   const id=pick?.(e.clientX,e.clientY)
   const i=subjects.findIndex(s=>s===id)
   if(i>=0) inspect(i)
@@ -250,23 +281,37 @@ function navigate(dt:number) {
 }
 async function start() {
   const view=await createView(canvas)
+  resize=view.resize
   pick=view.pick
   function closeup() {
     const [[x,y,z],[a,b,c]]=world.views[subjects[study]]
-    const handheld=innerWidth<innerHeight
+    const handheld=canvas.clientWidth<canvas.clientHeight
     const compact=['seal','weights','ornaments','cart','brick','pottery'].includes(subjects[study])
     const r=Math.hypot(x-a,y-b,z-c)*(handheld&&compact?1.24:1)
     const heading=Math.atan2(a-x,z-c)+angle
     const pitch=clamp(Math.atan2(b-y,Math.hypot(a-x,c-z))+tilt,-1.55,1.55)
     const plane=r*Math.cos(pitch)
-    view.draw(a-plane*Math.sin(heading),b-r*Math.sin(pitch),c+plane*Math.cos(heading),heading,pitch,true)
+    const eyeX=a-plane*Math.sin(heading), eyeY=b-r*Math.sin(pitch), eyeZ=c+plane*Math.cos(heading)
+    // Listen from the inspected location at its local floor level.
+    listener={x:eyeX,y:a<0?7.2:a<94?.08:0,z:eyeZ,yaw:heading}
+    view.draw(eyeX,eyeY,eyeZ,heading,pitch,true)
   }
   window.onresize=()=>{view.resize();dirty=true}
   let last=performance.now()
+  let listener={...p,yaw}
   function frame(now:number) {
     const dt=clamp((now-last)/1000,0,.15)
     last=now
-    if(study!==-1) {
+    const oldX=p.x,oldZ=p.z
+    if(aerial) {
+      if(dirty) {
+        const yaw=-.24+angle, pitch=-1.08+tilt
+        const r=canvas.clientWidth<canvas.clientHeight?101:98
+        view.draw(6-r*Math.cos(pitch)*Math.sin(yaw),4-r*Math.sin(pitch),
+          13+r*Math.cos(pitch)*Math.cos(yaw),yaw,pitch)
+      }
+      dirty=false
+    } else if(study!==-1) {
       if(dirty||view.animate(now)) closeup()
       dirty=false
     } else if(!open() && (dirty||view.animate(now)||guided||keys.size||stickX||stickY||height!==p.y)) {
@@ -274,16 +319,19 @@ async function start() {
       else if(keys.size||stickX||stickY) navigate(dt)
       height+=(p.y-height)*(1-Math.exp(-dt*15))
       if(Math.abs(p.y-height)<.001) height=p.y
+      listener={...p,yaw}
       view.draw(p.x,height+eyeHeight,p.z,yaw,pitch)
       updateHud()
       dirty=false
     }
+    listen(listener,Math.hypot(p.x-oldX,p.z-oldZ))
     requestAnimationFrame(frame)
   }
   frame(last)
   el('load').remove()
   canvas.dataset.ready='true'
   ready=true
+  speaker.disabled=false
 }
 start().catch(err=>{
   el('load').textContent='The walk could not load. Check WebGL 2 support and reload.'

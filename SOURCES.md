@@ -81,3 +81,9 @@ The [Great Bath measurements](https://www.harappa.com/blog/great-bath-mohenjo-da
 The owner supplied excavation photographs and an illustrated map. The photographs informed the range of fired colours, deep joints, eroded corners, offset low walls and short stepped returns. The broken courses in the walk are imagined maintenance and wear. A conserved ruin has undergone thousands of years of change. The Buddhist stupa, signs and visitor barriers are outside the period. The illustrated map is a visual comparison only. Its labels and gates do not establish the ancient plan.
 
 [Encyclopaedia Britannica, Mohenjo-daro](https://www.britannica.com/place/Mohenjo-daro), read in full, paragraph on city blocks and the raised western block. The account describes straight and doglegged lanes, a western elevation of about 6–12 m built up with mud and mud brick, and the bath with its surrounding veranda. These informed the staggered compounds and layered approach. The 7.2 m rise, heights, roof spans, courtyards and their distribution are design choices on a compressed route. The article's “granary” label is an interpretation. See hall.function and the foundation discussion in the claim registry for the naming debate.
+
+## Phase 5 · Sound and cards
+
+The sounds are an interpretation of an imagined morning. The choice of animals, working rhythms, footsteps and acoustic character cannot be recovered from the site. The cart sound evokes traffic outside the house. The stone-like stair tread is a sound design decision. The visible stairs are brick.
+
+The cards use reviewed observations from the registry. Attributed estimates and hypotheses appear under “What we guess”, above the design choices. In particular, the well count is an estimate. Ritual bathing and the storage of grain remain open questions. The foundation is separate from the ten objects. The study does not invent or translate Indus signs.

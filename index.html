@@ -12,6 +12,10 @@
   <div class="shade"></div>
   <header>
     <div class="identity"><img src="./mark.svg" alt="">Mohenjo-daro<span>c. 2500 BCE · Reconstruction</span></div>
+    <button id="sound" title="Reconstructed sounds (V)" aria-label="Reconstructed sounds" aria-pressed="false" disabled>
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+      <span>Sound off</span>
+    </button>
     <nav aria-label="Walk tools">
       <button id="objects" title="Inspect objects (O)" aria-label="Inspect objects"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>Objects</span></button>
       <button id="map" aria-label="Site map"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6 3V5"/></svg><span>Site map</span></button>
@@ -20,7 +24,7 @@
     </nav>
   </header>
   <main>
-    <div id="load" role="status">Loading the lower town…</div>
+    <div id="load" role="status">Loading the lower town…<small>This reconstruction imagines the colours, daily life and sounds of a morning around 2500 BCE.</small></div>
     <div id="stick" aria-label="Drag to walk"><i></i></div>
     <div class="hud">
       <div aria-live="polite"><div class="tag" id="zone">Zone 01 / 03</div><h1>Lower town lane</h1></div>
@@ -30,14 +34,27 @@
     </div>
     <div id="track" aria-label="Jump to a stop"><div id="progress"></div></div>
   </main>
-  <section id="study" hidden aria-label="Inspect objects">
-    <div aria-live="polite"><div class="tag" id="counter"></div><h2 id="subject"></h2></div>
+  <section id="study" hidden aria-labelledby="subject">
+    <article id="notes" tabindex="0" aria-label="Object notes">
+      <div aria-live="polite" aria-atomic="true"><div class="tag" id="counter"></div><h2 id="subject"></h2></div>
+      <h3>What we know</h3>
+      <p id="known"></p>
+      <h3>What we guess</h3>
+      <p id="guess"></p>
+      <h3>Source</h3>
+      <ul id="primary"></ul>
+      <details id="references"><summary id="more"></summary><ul id="additional"></ul></details>
+    </article>
     <div class="pages">
       <button id="prev" aria-label="Previous object">←</button>
       <button id="next" aria-label="Next object">→</button>
       <button id="back">Return to walk</button>
     </div>
   </section>
+  <div id="overlook" hidden>
+    <div class="tag">Reconstructed layout</div>
+    <button id="land">Return to walk</button>
+  </div>
   <dialog id="atlas" aria-labelledby="maptitle">
     <button class="close" aria-label="Close site map">×</button>
     <div class="tag">Route study · Reconstruction</div>
@@ -46,20 +63,22 @@
     <div id="plan"></div>
     <div id="destinations"></div>
     <p id="distance"></p>
+    <button id="aerial">View from above</button>
   </dialog>
   <dialog id="info" aria-labelledby="infotitle">
     <button class="close" aria-label="Close visitor guide">×</button>
     <div class="tag">Visitor guide</div><h2 id="infotitle">A morning walk</h2>
-    <p>Explore an imagined morning around 2500 BCE. This architectural study combines buildings from different areas and periods. The route, upper storeys and colours are reconstructed.</p>
+    <p>Explore an imagined morning around 2500 BCE. This architectural study combines buildings from different areas and periods. The route, upper storeys, colours and all sounds are reconstructed.</p>
     <p>We chose the water levels in the well and Great Bath. You can wade across the pool using either staircase. “Great Hall” is a working name for the nearby foundation. Its use remains uncertain.</p>
     <dl>
       <dt>Move</dt><dd>WASD, arrow keys or the touch stick</dd>
       <dt>Look</dt><dd>Drag, swipe or use I J K L</dd>
       <dt>Guided walk</dt><dd>Space to start or pause. Rejoins the nearest part of the route.</dd>
       <dt>Inspect</dt><dd>Tap an object or press O. Use the arrows to browse, drag to turn and Esc to return.</dd>
+      <dt>Sound</dt><dd>Use the speaker or V to turn on wind, wildlife, footsteps and nearby activity. Headphones help with direction.</dd>
       <dt>Site map</dt><dd>M to open · Esc to close</dd>
     </dl>
-    <a href="./brick.html">Explore the baked brick study ↗</a>
+    <a href="./brick.html">Explore the baked brick study →</a>
   </dialog>
   <script type="module" src="./src/visit.ts"></script>
 </body>
