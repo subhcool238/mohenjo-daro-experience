@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SIZE = Vector((0.28, 0.14, 0.07))  # Illustrative scale only.
 N = 1024
 rng = np.random.default_rng(138)
+noise.seed_set(138)
 
 
 def field(cells):
