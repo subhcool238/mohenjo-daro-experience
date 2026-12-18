@@ -1,0 +1,839 @@
+{
+  "sources": {
+    "unesco": {
+      "title": "UNESCO World Heritage Centre · Archaeological Ruins at Moenjodaro (138)",
+      "kind": "institution",
+      "access": "blocked",
+      "candidateUrl": "https://whc.unesco.org/en/list/138/",
+      "url": null
+    },
+    "wiki": {
+      "title": "Wikipedia · Mohenjo-daro",
+      "kind": "discovery",
+      "access": "blocked",
+      "candidateUrl": "https://en.wikipedia.org/wiki/Mohenjo-daro",
+      "url": null
+    },
+    "metropolis": {
+      "title": "Harappa · An Ancient Indus Valley Metropolis",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "bricks": {
+      "title": "Harappa · Bricks and urbanism",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "drains": {
+      "title": "Harappa · street drains",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "bath": {
+      "title": "Harappa · Great Bath",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "foundation": {
+      "title": "Harappa · “Granary”",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "ashmolean": {
+      "title": "Harappa · Ancient Indus at the Ashmolean",
+      "kind": "specialist",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "natgeo": {
+      "title": "National Geographic · Mohenjo Daro",
+      "kind": "popular",
+      "access": "blocked",
+      "candidateUrl": "https://www.nationalgeographic.com/history/article/mohenjo-daro",
+      "url": null
+    },
+    "education": {
+      "title": "National Geographic Education · Life in ancient cities",
+      "kind": "popular",
+      "access": "blocked",
+      "candidateUrl": "https://education.nationalgeographic.org/resource/life-ancient-cities/",
+      "url": null
+    },
+    "tribune": {
+      "title": "Tribune · The simple genius of the Indus wheel",
+      "kind": "popular",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    },
+    "kenoyer": {
+      "title": "Kenoyer · Scientific American (2003)",
+      "kind": "popular",
+      "access": "blocked",
+      "candidateUrl": null,
+      "url": null
+    }
+  },
+  "claims": {
+    "date.city": {
+      "briefLine": 279,
+      "kind": "observation",
+      "proposition": "The brief associates 3000 BCE with UNESCO’s city description.",
+      "leads": [
+        "unesco"
+      ],
+      "check": "Check what the date refers to, including whether it is rounded.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "date.scene": {
+      "briefLine": 279,
+      "kind": "observation",
+      "proposition": "A mature Harappan setting around 2500 BCE is proposed.",
+      "leads": [
+        "metropolis",
+        "unesco"
+      ],
+      "check": "Check the period range and building phases separately. A scene date cannot date every structure.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "town.layout": {
+      "briefLine": 283,
+      "kind": "observation",
+      "proposition": "A lower town and a raised western sector are distinguished.",
+      "leads": [
+        "metropolis",
+        "unesco"
+      ],
+      "check": "Compare named excavation areas on a dated plan.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "town.mound": {
+      "briefLine": 303,
+      "kind": "observation",
+      "proposition": "The raised sector is described as a mound of baked brick.",
+      "leads": [
+        "metropolis",
+        "unesco"
+      ],
+      "check": "Check core, retaining walls and facing separately before selecting materials.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "town.grid": {
+      "briefLine": 287,
+      "kind": "observation",
+      "proposition": "Streets and lanes intersect at right angles.",
+      "leads": [
+        "unesco",
+        "metropolis"
+      ],
+      "check": "Check the irregularities and orientation in individual excavated blocks.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "town.population": {
+      "briefLine": 298,
+      "kind": "disputed",
+      "proposition": "The proposed population range is 35,000–40,000.",
+      "leads": [],
+      "check": "Locate an estimate with occupation area, density and period. Omit figures meanwhile.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "town.stupa": {
+      "briefLine": 299,
+      "kind": "observation",
+      "proposition": "The Buddhist stupa belongs to a later period.",
+      "leads": [
+        "unesco",
+        "metropolis"
+      ],
+      "check": "Verify the relative chronology and exclude it from the proposed scene.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "brick.fired": {
+      "briefLine": 289,
+      "kind": "observation",
+      "proposition": "Baked bricks were used in buildings.",
+      "leads": [
+        "unesco",
+        "bricks"
+      ],
+      "check": "Identify contexts for fired masonry.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "brick.mud": {
+      "briefLine": 289,
+      "kind": "observation",
+      "proposition": "Sun-dried brick also occurs, with fired brick described as predominant.",
+      "leads": [
+        "bricks",
+        "metropolis"
+      ],
+      "check": "Check relative prevalence by structure and occupation level.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "brick.ratio": {
+      "briefLine": 309,
+      "kind": "observation",
+      "proposition": "A reported length, width and thickness ratio is 4:2:1.",
+      "leads": [
+        "bricks"
+      ],
+      "check": "Check measured examples, variation and whether the source describes this site or the wider Indus region.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.network": {
+      "briefLine": 287,
+      "kind": "observation",
+      "proposition": "Street and lane drains are reported.",
+      "leads": [
+        "drains",
+        "unesco"
+      ],
+      "check": "Check plans for the relation to streets and houses.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.extent": {
+      "briefLine": 288,
+      "kind": "observation",
+      "proposition": "Every street and lane is said to have had a drain, most covered.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Do not extrapolate from excavated sections to every street.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.brick": {
+      "briefLine": 288,
+      "kind": "observation",
+      "proposition": "Narrow drains reportedly had flat fired-brick covers.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Identify an example with known width and surviving cover.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.stone": {
+      "briefLine": 288,
+      "kind": "observation",
+      "proposition": "Wider drains reportedly had limestone covers.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Confirm the stone identification and span.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.seal": {
+      "briefLine": 288,
+      "kind": "observation",
+      "proposition": "Mud is said to have sealed covers.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Distinguish sealing layers from mortar and later sediment.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.sumps": {
+      "briefLine": 310,
+      "kind": "observation",
+      "proposition": "The brief describes settling pools in drainage channels.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Check location and evidence for settling rather than just collection.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "drain.culvert": {
+      "briefLine": 288,
+      "kind": "observation",
+      "proposition": "Corbelled masonry is reported at culverts.",
+      "leads": [
+        "drains"
+      ],
+      "check": "Locate individual examples. Do not apply the form to all drains.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "well.type": {
+      "briefLine": 301,
+      "kind": "observation",
+      "proposition": "Wells with brick rims are proposed in street contexts.",
+      "leads": [
+        "unesco",
+        "metropolis"
+      ],
+      "check": "Identify a public example and distinguish access from private courtyards.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "well.count": {
+      "briefLine": 291,
+      "kind": "observation",
+      "proposition": "About 700 wells are described as found.",
+      "leads": [
+        "education",
+        "wiki"
+      ],
+      "check": "Separate excavated counts, estimates for the city and totals across phases.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "well.density": {
+      "briefLine": 311,
+      "kind": "observation",
+      "proposition": "The suggested density is one well per three houses.",
+      "leads": [
+        "education",
+        "wiki"
+      ],
+      "check": "Check the denominator, excavation area and period independently of the city estimate.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.access": {
+      "briefLine": 290,
+      "kind": "observation",
+      "proposition": "Some entrances reportedly opened onto side lanes.",
+      "leads": [
+        "metropolis"
+      ],
+      "check": "Check ground plans for the actual distribution of entrances. Avoid claiming all main streets were blank.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.court": {
+      "briefLine": 290,
+      "kind": "observation",
+      "proposition": "Rooms reportedly surround inner courtyards.",
+      "leads": [
+        "metropolis"
+      ],
+      "check": "Identify a house plan and distinguish open areas from inferred roofing.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.height": {
+      "briefLine": 290,
+      "kind": "observation",
+      "proposition": "Stairs and upper storeys are proposed.",
+      "leads": [
+        "metropolis"
+      ],
+      "check": "Separate surviving stair flights from inferences about roofs or additional floors.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.size": {
+      "briefLine": 302,
+      "kind": "observation",
+      "proposition": "Houses reportedly ranged from single rooms to many rooms.",
+      "leads": [
+        "metropolis"
+      ],
+      "check": "Check how individual dwellings were defined.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.threshold": {
+      "briefLine": 301,
+      "kind": "observation",
+      "proposition": "Timber beams, raised thresholds and recessed steps are proposed.",
+      "leads": [],
+      "check": "Require a documented doorway before describing these as observed features.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.floor": {
+      "briefLine": 302,
+      "kind": "observation",
+      "proposition": "The brief describes sloping bathing floors by exterior walls.",
+      "leads": [
+        "education",
+        "drains"
+      ],
+      "check": "Check paving, fall, position and grounds for calling the area a bathing space.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "house.outlet": {
+      "briefLine": 312,
+      "kind": "observation",
+      "proposition": "Domestic bathing areas reportedly drained toward street channels.",
+      "leads": [
+        "drains",
+        "education"
+      ],
+      "check": "Trace a specific outlet to its destination.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "pottery.forms": {
+      "briefLine": 313,
+      "kind": "observation",
+      "proposition": "Some pottery shapes are described as standardized across sites.",
+      "leads": [],
+      "check": "Find dated vessel types and comparison assemblages. A single pot cannot establish regional uniformity.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "stone.grinding": {
+      "briefLine": 302,
+      "kind": "observation",
+      "proposition": "A grinding stone is proposed as domestic equipment.",
+      "leads": [],
+      "check": "Locate a catalogued example with a find context.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "weights.series": {
+      "briefLine": 314,
+      "kind": "observation",
+      "proposition": "Cubical weights are described as graded by mass.",
+      "leads": [
+        "ashmolean"
+      ],
+      "check": "Check catalogue measurements, shape and series.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "weights.chert": {
+      "briefLine": 314,
+      "kind": "observation",
+      "proposition": "Chert is given as a material for weights.",
+      "leads": [
+        "ashmolean"
+      ],
+      "check": "Verify specimen-level material identifications.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "weights.range": {
+      "briefLine": 314,
+      "kind": "observation",
+      "proposition": "Related weights are said to occur across a wide area.",
+      "leads": [
+        "ashmolean"
+      ],
+      "check": "Compare dated examples from multiple named sites.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "seal.material": {
+      "briefLine": 315,
+      "kind": "observation",
+      "proposition": "Stamp seals are reported in steatite.",
+      "leads": [],
+      "check": "Find a catalogued object with material and provenance.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "seal.animals": {
+      "briefLine": 315,
+      "kind": "observation",
+      "proposition": "The brief names unicorn and zebu motifs.",
+      "leads": [],
+      "check": "Check separate examples and retain conventional motif names without claiming species identification.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "seal.script": {
+      "briefLine": 297,
+      "kind": "observation",
+      "proposition": "The writing on seals is described as undeciphered.",
+      "leads": [
+        "kenoyer"
+      ],
+      "check": "Check current scholarly support. Omit signs and translations.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "cart.models": {
+      "briefLine": 294,
+      "kind": "observation",
+      "proposition": "Terracotta bulls and model carts are reported.",
+      "leads": [
+        "ashmolean",
+        "kenoyer"
+      ],
+      "check": "Check whether the objects were associated in their find contexts.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "cart.wheels": {
+      "briefLine": 316,
+      "kind": "observation",
+      "proposition": "Model carts reportedly had solid wheels.",
+      "leads": [
+        "tribune",
+        "ashmolean"
+      ],
+      "check": "Check complete and restored components in a catalogue.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "cart.comparison": {
+      "briefLine": 316,
+      "kind": "interpretation",
+      "proposition": "An analogy is drawn with carts in Sindh.",
+      "leads": [
+        "tribune"
+      ],
+      "check": "A resemblance alone cannot establish continuous use or full-scale dimensions.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "ornaments.beads": {
+      "briefLine": 317,
+      "kind": "observation",
+      "proposition": "Beads and bangles are reported.",
+      "leads": [
+        "kenoyer"
+      ],
+      "check": "Check separate records for each object type.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "ornaments.materials": {
+      "briefLine": 317,
+      "kind": "observation",
+      "proposition": "Carnelian, faience and terracotta are listed as ornament materials.",
+      "leads": [
+        "kenoyer"
+      ],
+      "check": "Match each material to a specific object before assigning it.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.pool": {
+      "briefLine": 292,
+      "kind": "observation",
+      "proposition": "A brick-built pool is proposed in the raised sector.",
+      "leads": [
+        "bath",
+        "natgeo"
+      ],
+      "check": "Check masonry and location against a published plan.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.size": {
+      "briefLine": 318,
+      "kind": "observation",
+      "proposition": "The proposed internal dimensions are 11.88 × 7.01 m and 2.43 m deep.",
+      "leads": [
+        "bath",
+        "wiki"
+      ],
+      "check": "Compare measurement endpoints and depth datum. Do not imply centimetre precision from converted units.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.bitumen": {
+      "briefLine": 292,
+      "kind": "observation",
+      "proposition": "Bitumen is reported in the waterproofing.",
+      "leads": [
+        "bath",
+        "wiki"
+      ],
+      "check": "Identify the layer and whether it was visible from the pool.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.stairs": {
+      "briefLine": 318,
+      "kind": "observation",
+      "proposition": "There are said to be stairs at opposite ends.",
+      "leads": [
+        "bath"
+      ],
+      "check": "Check plan and surviving treads.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.court": {
+      "briefLine": 292,
+      "kind": "observation",
+      "proposition": "A courtyard with brick piers is reported.",
+      "leads": [
+        "bath",
+        "natgeo"
+      ],
+      "check": "Distinguish pier bases from reconstructed pillars and roofing.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.drain": {
+      "briefLine": 303,
+      "kind": "observation",
+      "proposition": "A corbelled outlet drain is proposed.",
+      "leads": [
+        "bath",
+        "drains"
+      ],
+      "check": "Verify the connection to the pool and location of the corbelled section.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "bath.purpose": {
+      "briefLine": 318,
+      "kind": "interpretation",
+      "proposition": "Ritual bathing is a proposed use.",
+      "leads": [
+        "bath",
+        "natgeo"
+      ],
+      "check": "Attribute the hypothesis. Waterproofing cannot establish ritual intent.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.adjacency": {
+      "briefLine": 303,
+      "kind": "observation",
+      "proposition": "A large brick foundation is described beside the Bath.",
+      "leads": [
+        "foundation",
+        "metropolis"
+      ],
+      "check": "Check spatial relation and whether the selected levels were contemporary.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.blocks": {
+      "briefLine": 293,
+      "kind": "observation",
+      "proposition": "Approximately 27 brick blocks are described with passages between them.",
+      "leads": [
+        "foundation"
+      ],
+      "check": "Check plan, counting method and surviving versus inferred blocks.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.timber": {
+      "briefLine": 293,
+      "kind": "interpretation",
+      "proposition": "Sockets are interpreted as evidence for timber elements.",
+      "leads": [
+        "foundation"
+      ],
+      "check": "Separate observed recesses from hypothetical posts and superstructure.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.size": {
+      "briefLine": 293,
+      "kind": "observation",
+      "proposition": "The supplied footprint range is 45–50 m by 23–27 m.",
+      "leads": [
+        "foundation",
+        "metropolis"
+      ],
+      "check": "Compare like-for-like extents. Avoid averaging different structures or building phases.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.grain": {
+      "briefLine": 293,
+      "kind": "observation",
+      "proposition": "The brief reports an absence of grain evidence.",
+      "leads": [
+        "foundation",
+        "metropolis",
+        "wiki"
+      ],
+      "check": "Determine precisely what was sampled, recorded or absent. Avoid a universal negative.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "hall.function": {
+      "briefLine": 293,
+      "kind": "disputed",
+      "proposition": "The traditional granary interpretation is contested. Great Hall is proposed as a label.",
+      "leads": [
+        "foundation",
+        "metropolis",
+        "wiki"
+      ],
+      "check": "Check the attribution to Kenoyer. Avoid conflating this foundation with another pillared hall.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "cloth.survival": {
+      "briefLine": 295,
+      "kind": "observation",
+      "proposition": "Evidence for colour and cloth is described as sparse.",
+      "leads": [],
+      "check": "Check preservation contexts before making claims about textiles or colour.",
+      "status": "unverified",
+      "evidence": []
+    },
+    "sound.survival": {
+      "briefLine": 321,
+      "kind": "observation",
+      "proposition": "No contemporary sound recording is available for this scene.",
+      "leads": [],
+      "check": "Disclose the authored soundscape without implying an absence of other evidence about activities.",
+      "status": "unverified",
+      "evidence": []
+    }
+  },
+  "cards": {
+    "brick": {
+      "title": "Standard brick",
+      "zone": 1,
+      "type": "object",
+      "claims": [
+        "brick.fired",
+        "brick.ratio"
+      ],
+      "guess": "We chose the 28 × 14 × 7 cm scale, the clay colour and the worn edges. All sounds on this walk are reconstructions."
+    },
+    "drain": {
+      "title": "Covered drain",
+      "zone": 1,
+      "type": "object",
+      "claims": [
+        "drain.network",
+        "drain.brick",
+        "drain.stone",
+        "drain.seal",
+        "drain.sumps"
+      ],
+      "guess": "We chose the covers and the positions of the sumps in this lane. We can only imagine its smells and cleaning routine."
+    },
+    "well": {
+      "title": "Street well",
+      "zone": 1,
+      "type": "object",
+      "claims": [
+        "well.type",
+        "well.count",
+        "well.density"
+      ],
+      "guess": "We chose the rim height, rope and bucket for this reconstruction."
+    },
+    "bathing": {
+      "title": "Bathing corner",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "house.floor",
+        "house.outlet"
+      ],
+      "guess": "We imagined how someone might have washed here. The vessels and any cleansing materials are guesses."
+    },
+    "pottery": {
+      "title": "Pottery set",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "pottery.forms"
+      ],
+      "guess": "We placed these vessels together. Their contents and uses in this household are unknown."
+    },
+    "weights": {
+      "title": "Cubical weights",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "weights.series",
+        "weights.chert",
+        "weights.range"
+      ],
+      "guess": "We grouped five weights here. We do not know what anyone weighed in this room."
+    },
+    "seal": {
+      "title": "Stamp seal",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "seal.material",
+        "seal.animals",
+        "seal.script"
+      ],
+      "guess": "We chose the motif and placement. We omit the signs and offer no translation."
+    },
+    "cart": {
+      "title": "Terracotta cart model",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "cart.models",
+        "cart.wheels",
+        "cart.comparison"
+      ],
+      "guess": "The cargo and dimensions of a full-size cart are uncertain."
+    },
+    "ornaments": {
+      "title": "Beads and bangles",
+      "zone": 2,
+      "type": "object",
+      "claims": [
+        "ornaments.beads",
+        "ornaments.materials"
+      ],
+      "guess": "We chose this combination of ornaments. We do not know who wore them."
+    },
+    "bath": {
+      "title": "Great Bath pool",
+      "zone": 3,
+      "type": "object",
+      "claims": [
+        "bath.pool",
+        "bath.size",
+        "bath.bitumen",
+        "bath.stairs",
+        "bath.court",
+        "bath.drain",
+        "bath.purpose"
+      ],
+      "guess": "We chose the water level and the extent of the shelter around the pool."
+    },
+    "foundation": {
+      "title": "Great Hall foundation",
+      "zone": 3,
+      "type": "architecture",
+      "claims": [
+        "hall.adjacency",
+        "hall.blocks",
+        "hall.timber",
+        "hall.size",
+        "hall.grain",
+        "hall.function"
+      ],
+      "guess": "Great Hall is a working label. The height of the timber posts and the form of any upper structure are conjectural."
+    }
+  },
+  "scene": {
+    "route": "The three-to-four-minute walk compresses distances and combines selected features. Its path, sequence, street widths, steps, sightlines and neighbouring buildings are design choices. It does not reproduce a surveyed route or a single excavated occupation level.",
+    "setting": "The morning light, earth colours, textiles, water movement, room furnishings and placements are illustrative. The absence of people is a presentation choice. Do not infer a deserted settlement.",
+    "sound": "All audio is reconstructed, including birds, cattle, water, footsteps and everyday activities.",
+    "exclusions": "Omit invented inscriptions, the stupa, population figures and unverified identities or building functions."
+  }
+}

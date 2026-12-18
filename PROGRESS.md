@@ -13,3 +13,11 @@
 - Added setup and deployment boundaries in README.md, asset attribution in ASSET_LICENSES.md, and historical review status in SOURCES.md. Saved tested installation and startup instructions as an unpublished cloud environment draft.
 - Preserve the generated models, screenshots, code, lockfile and full brief on main. No GitHub Actions, Pages, paid infrastructure or API keys used.
 - Stop here. Only after explicit approval begin Phase 1 source checks and claim registry work. No architectural blockout, walkthrough or public deployment has begun.
+
+## Phase 1 · Approved and in progress, source access blocked
+
+- Confirmed Phase 0 commit 7a9e46d on origin/main. Preserved the original brief unchanged.
+- Checked all seven publisher hosts. HTTPS proxy CONNECT failed with HTTP 403 before any source content arrived. Saved a restricted network-domain draft for review. The running instance still has no custom allowed hosts. See SOURCES.md for attempted destinations and next checks.
+- Added src/history/registry.json with 12 leads, 55 unverified propositions, brief line references, specific verification questions, reconstruction disclosures and mappings for ten object cards plus the foundation. No article has been treated as read. No historical claim is approved for display.
+- Added src/history/cards.ts and scripts/history.test.mjs. All four registry tests passed on Node 24.22.3. TypeScript and the Vite build passed with the existing large-chunk warning. No viewer or asset changes, so no new scene screenshots.
+- Next step within Phase 1 is to retry the publishers after network access changes or review supplied source copies. Check original URLs and evidence, populate reviewed wording and citations, and report unresolved questions before requesting Phase 2 approval. No architectural modelling or deployment authorized.

@@ -35,3 +35,7 @@ The Vite entry point is index.html. src/main.ts loads the real GLB via GLTFLoade
 ## Deployment boundary
 
 The build emits dist/ with relative paths. Serve its contents over HTTP, including models/, assets/ and licenses/. Keep dist/ generated. Git tracks the editable source, GLB, lockfile, scripts and validation screenshots. No hosting or automation has been enabled. Only after explicit deployment approval in a later phase should a free Pages workflow build and upload dist/ and verify the repository subpath.
+
+## Historical review • Phase 1
+
+Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten planned objects and separate foundation entry. The viewer remains the Phase 0 specimen. The card UI belongs to Phase 5.
