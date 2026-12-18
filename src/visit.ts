@@ -1,3 +1,5 @@
+import world from './town.json' with { type: 'json' }
+import registry from './history/registry.json' with { type: 'json' }
 import {createView} from './render'
 import {plan} from './plan'
 import {eyeHeight, legs, move, nearest, place, position, speed, stops, total} from './walk'
@@ -19,6 +21,37 @@ let p=position(), yaw=-Math.PI/2, pitch=-.085, height=p.y
 let index=0, fraction=0, guided=false, dirty=true, ready=false
 let stickX=0,stickY=0,lookId=-1,stickId=-1
 const keys=new Set<string>()
+const subjects=Object.keys(world.views) as (keyof typeof world.views)[]
+let study=-1, angle=0, tilt=0
+let pick:((x:number,y:number)=>string|undefined)|undefined
+function inspect(i:number) {
+  stop()
+  clearInput()
+  study=(i+subjects.length)%subjects.length
+  angle=tilt=0
+  const id=subjects[study]
+  canvas.dataset.subject=id
+  el('counter').textContent='Close-up '+(study+1)+' / '+subjects.length
+  el('subject').textContent=registry.cards[id].title
+  el('study').hidden=false
+  document.querySelector('main')!.hidden=true
+  document.querySelector('nav')!.hidden=true
+  canvas.focus()
+}
+function leave() {
+  study=-1
+  delete canvas.dataset.subject
+  el('study').hidden=true
+  document.querySelector('main')!.hidden=false
+  document.querySelector('nav')!.hidden=false
+  clearInput()
+  dirty=true
+  canvas.focus()
+}
+el('objects').onclick=()=>inspect(0)
+el('prev').onclick=()=>inspect(study-1)
+el('next').onclick=()=>inspect(study+1)
+el('back').onclick=leave
 const open=()=>atlas.open||info.open
 const track:HTMLButtonElement[]=[]
 el('plan').innerHTML=plan()
@@ -134,6 +167,13 @@ document.onfullscreenchange=()=>{expand.ariaLabel=document.fullscreenElement?'Ex
 const key=(...codes:string[])=>Number(codes.some(code=>keys.has(code)))
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||open()) return
+  if(study!==-1) {
+    if(e.code==='Escape'||e.code==='KeyO') leave()
+    if(e.code==='ArrowLeft') inspect(study-1)
+    if(e.code==='ArrowRight') inspect(study+1)
+    return
+  }
+  if(e.code==='KeyO' && !e.repeat) {inspect(0);return}
   if(e.code==='Space' && e.target instanceof HTMLButtonElement) return
   if(e.code==='Space'||e.code==='KeyM'||e.code==='KeyH') {
     e.preventDefault()
@@ -145,22 +185,34 @@ window.addEventListener('keydown',e=>{
   }
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
-let lastX=0,lastY=0
+let lastX=0,lastY=0,startX=0,startY=0,drag=false
 canvas.onpointerdown=e=>{
   if(lookId!==-1) return
   stop()
   lookId=e.pointerId
-  lastX=e.clientX; lastY=e.clientY
+  startX=lastX=e.clientX; startY=lastY=e.clientY; drag=false
   canvas.setPointerCapture(lookId)
   canvas.focus()
 }
 canvas.onpointermove=e=>{
   if(e.pointerId!==lookId) return
   const scale=2.6/Math.max(480,Math.min(innerWidth,innerHeight))
-  yaw+=(e.clientX-lastX)*scale
-  pitch=clamp(pitch-(e.clientY-lastY)*scale,-1.35,1.25)
+  drag ||= Math.hypot(e.clientX-startX,e.clientY-startY)>5
+  if(study!==-1) {
+    angle=clamp(angle-(e.clientX-lastX)*scale,-.46,.46)
+    tilt=clamp(tilt+(e.clientY-lastY)*scale,-.20,.20)
+  } else if(drag) {
+    yaw+=(e.clientX-lastX)*scale
+    pitch=clamp(pitch-(e.clientY-lastY)*scale,-1.35,1.25)
+  }
   lastX=e.clientX; lastY=e.clientY
   dirty=true
+}
+canvas.onpointerup=e=>{
+  if(lookId!==e.pointerId || drag || study!==-1) return
+  const id=pick?.(e.clientX,e.clientY)
+  const i=subjects.findIndex(s=>s===id)
+  if(i>=0) inspect(i)
 }
 canvas.onlostpointercapture=e=>{if(e.pointerId===lookId) lookId=-1}
 const stick=el('stick')
@@ -198,12 +250,26 @@ function navigate(dt:number) {
 }
 async function start() {
   const view=await createView(canvas)
+  pick=view.pick
+  function closeup() {
+    const [[x,y,z],[a,b,c]]=world.views[subjects[study]]
+    const handheld=innerWidth<innerHeight
+    const compact=['seal','weights','ornaments','cart','brick','pottery'].includes(subjects[study])
+    const r=Math.hypot(x-a,y-b,z-c)*(handheld&&compact?1.24:1)
+    const heading=Math.atan2(a-x,z-c)+angle
+    const pitch=clamp(Math.atan2(b-y,Math.hypot(a-x,c-z))+tilt,-1.55,1.55)
+    const plane=r*Math.cos(pitch)
+    view.draw(a-plane*Math.sin(heading),b-r*Math.sin(pitch),c+plane*Math.cos(heading),heading,pitch,true)
+  }
   window.onresize=()=>{view.resize();dirty=true}
   let last=performance.now()
   function frame(now:number) {
     const dt=clamp((now-last)/1000,0,.15)
     last=now
-    if(!open() && (dirty||guided||keys.size||stickX||stickY||height!==p.y)) {
+    if(study!==-1) {
+      if(dirty) closeup()
+      dirty=false
+    } else if(!open() && (dirty||guided||keys.size||stickX||stickY||height!==p.y)) {
       if(guided) advance(dt)
       else if(keys.size||stickX||stickY) navigate(dt)
       height+=(p.y-height)*(1-Math.exp(-dt*15))

@@ -61,3 +61,11 @@ The house is a composite. Use the vestibule and open court of VS House 13 as a s
 ## Maintaining the registry
 
 The original proposition and brief line are audit fields. Render only reviewed wording through [cardContent](src/history/cards.ts). Each evidence entry requires a read source, HTTPS URL, locator and support summary. Keep interpretive claims attributed. Add review notes to held items. Run `npm run test:history`, `npm run build` and the browser checks in [README](README.md) after changes. Automated checks test data handling, not archaeological truth.
+
+## Phase 3 · Interpretation in the model
+
+Each exported node includes a reconstruction notice and a list of verified claim identifiers relevant to that component. Refer to [the registry](src/history/registry.json) for the exact scope of each claim and the limits of the evidence. An object's identifier connects the mesh to the relevant record. Its inclusion does not establish the modelled placement or finish.
+
+- **Condition.** Small losses, weathering, broken courses, exposed edges, crack patterns, render patches, firing variation, reed shades and timber fittings are illustrative. The current appearance of the ruins cannot establish the condition of an occupied street around 2500 BCE.
+- **House.** Four ceramic profiles borrow general forms from the pottery review. The painted patterns, bench, five weight sizes, colours, grouping and arrangement are contemporary design choices. The weights are illustrative and uncalibrated. The seal uses the 3.70 cm square face and humped-bull precedent in [British Museum 1947,0416.1](https://www.britishmuseum.org/collection/object/A_1947-0416-1). The outline, position and thickness are interpretive. No signs or translations are supplied.
+- **Bath and foundation.** The close-set floor gives a visual indication of the edge-laid bed. The outlet surround describes the entrance to a drain. Its detailed profile and the suggested shelter are conjectural. The neighbouring posts continue to illustrate one possible superstructure.

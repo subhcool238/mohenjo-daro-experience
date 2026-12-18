@@ -2,20 +2,21 @@
 
 Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-[Overhead plan](reports/phase-2/plan.png) · [Viewpoints and test results](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+[Asset gallery and verification](reports/phase-3.md) · [Overhead plan](reports/phase-3/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
 
-![The lower town lane in the browser](reports/phase-2/lane.png)
+![The lower town lane in the browser](reports/phase-3/lane.png)
 
 ## Explore
 
 - Move with WASD or the arrow keys. Drag to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
 - Press Space or select **Guided walk** to follow the route from the nearest segment. Manual input pauses the walk. At the last stop **Walk again** restarts it.
 - Use M for the site map or the six points on the timeline to travel to a stop. Press H for the visitor guide. Escape closes dialogs.
+- Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, drag to change angle and return with Escape or **Return to walk**. The walk pauses during inspection.
 - Visit the separate baked brick study from the guide. Drag to orbit and scroll or pinch to zoom. Study notes include measurements and references. Select the site name to return to the lane.
 
 ## Run in Codex Cloud
 
-Use the existing checkout at /workspace/mohenjo-daro-experience. The image already included Debian Blender 4.3.2, Node 24.22.3, npm 11.19.1, Chromium, Python 3.12.14, Playwright 1.62.0 and Pillow 13.0.0. No system install, API keys, paid services or external asset hosting are required. Use the writable workspace cache when the home directory is read-only.
+Use the existing checkout at /workspace/mohenjo-daro-experience. The image already included Debian Blender 4.3.2, Node 24.22.3, npm 11.19.1, Chromium, Python 3.12.14, Playwright 1.62.0, NumPy and Pillow 13.0.0. No system install, API keys, paid services or external asset hosting are required. Use the writable workspace cache when the home directory is read-only.
 
 ```sh
 cd /workspace/mohenjo-daro-experience
@@ -25,14 +26,17 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal run `npm test` from the same directory. This runs history and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-2/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
+In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-3/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
 
 ## Generate or edit
 
 The committed models are ready to use. Preserve manual edits before regeneration. Run `npm run build` again after exporting.
 
-- `npm run town` executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route and stops. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. Keep all three outputs in sync.
-- `npm run asset` executes [brick.py](scripts/brick.py) and writes assets/brick.blend and public/models/brick.glb. It creates a metric test mesh with worn edges and two packed 1024² maps.
+- `npm run surfaces` generates the four detail maps in public/surfaces/ with Python, NumPy and Pillow. The viewer loads these alongside the GLB. Blender uses the shared base materials.
+- `npm run town` reads assets/brick.blend and src/history/registry.json, then executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route, stops and inspection cameras. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. Keep all three outputs in sync.
+- `npm run asset` executes [brick.py](scripts/brick.py) and writes assets/brick.blend and public/models/brick.glb. It creates a metric test mesh with worn edges and two packed 1024² maps. For a full rebuild run this before generating the town.
+
+[craft.py](scripts/craft.py) creates shared mesh shapes and materials. [masonry.py](scripts/masonry.py) builds architectural details. [house.py](scripts/house.py) adds domestic furnishings. [catalogue.py](scripts/catalogue.py) assigns evidence identifiers and inspection views. Blender exports linked masonry meshes with EXT_mesh_gpu_instancing. Run `npm run test:assets` to check the exported identifiers and triangle budget.
 
 ## Browser architecture
 

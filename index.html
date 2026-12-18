@@ -13,6 +13,7 @@
   <header>
     <div class="identity"><img src="./mark.svg" alt="">Mohenjo-daro<span>c. 2500 BCE · Reconstruction</span></div>
     <nav aria-label="Walk tools">
+      <button id="objects" title="Inspect objects (O)" aria-label="Inspect objects"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>Objects</span></button>
       <button id="map" aria-label="Site map"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6 3V5"/></svg><span>Site map</span></button>
       <button id="help" aria-label="Visitor guide" title="Visitor guide (H)"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6.4 3.2Q12 13 12 15M12 19v.3"/></svg></button>
       <button id="expand" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
@@ -29,6 +30,14 @@
     </div>
     <div id="track" aria-label="Jump to a stop"><div id="progress"></div></div>
   </main>
+  <section id="study" hidden aria-label="Inspect objects">
+    <div aria-live="polite"><div class="tag" id="counter"></div><h2 id="subject"></h2></div>
+    <div class="pages">
+      <button id="prev" aria-label="Previous object">←</button>
+      <button id="next" aria-label="Next object">→</button>
+      <button id="back">Return to walk</button>
+    </div>
+  </section>
   <dialog id="atlas" aria-labelledby="maptitle">
     <button class="close" aria-label="Close site map">×</button>
     <div class="tag">Route study · Reconstruction</div>
@@ -47,6 +56,7 @@
       <dt>Move</dt><dd>WASD, arrow keys or the touch stick</dd>
       <dt>Look</dt><dd>Drag, swipe or use I J K L</dd>
       <dt>Guided walk</dt><dd>Space to start or pause. Rejoins the nearest part of the route.</dd>
+      <dt>Inspect</dt><dd>Tap an object or press O. Use the arrows to browse, drag to turn and Esc to return.</dd>
       <dt>Site map</dt><dd>M to open · Esc to close</dd>
     </dl>
     <a href="./brick.html">Explore the baked brick study ↗</a>

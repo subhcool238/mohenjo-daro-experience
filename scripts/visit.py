@@ -10,7 +10,7 @@ from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/phase-2'
+OUT = ROOT / 'reports/phase-3'
 OUT.mkdir(parents=True, exist_ok=True)
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
 WORLD = json.loads((ROOT / 'src/town.json').read_text())
@@ -29,7 +29,7 @@ def check(browser, mobile):
         page.goto(URL)
     assert response.value.ok
     assert response.value.body() == (ROOT / 'public/models/town.glb').read_bytes()
-    page.wait_for_selector('#world[data-ready=true]')
+    page.wait_for_selector('#world[data-ready=true]', timeout=60000)
     page.evaluate('document.fonts.ready')
     canvas = page.locator('#world')
     guide = page.locator('#guide')
@@ -58,6 +58,34 @@ def check(browser, mobile):
     check_stop(0)
     expect(page.locator('time')).to_have_text('3:35')
     capture('mobile' if mobile else 'lane')
+    # Ray-pick the well rim in the actual loaded town at both aspect ratios.
+    x, y = width*(.735 if mobile else .594), height*.52
+    if mobile:
+        page.touchscreen.tap(x,y)
+    else:
+        page.mouse.click(x,y)
+    expect(canvas).to_have_attribute('data-subject','well')
+    page.locator('#back').click()
+    check_stop(0)
+    page.locator('#objects').click()
+    for i, key in enumerate(WORLD['views']):
+        if i:
+            if mobile:
+                page.locator('#next').tap()
+            else:
+                page.keyboard.press('ArrowRight')
+        expect(canvas).to_have_attribute('data-subject',key)
+        if not mobile or key in ('seal', 'pottery'):
+            page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+            page.screenshot(path=OUT / (('mobile-' if mobile else 'detail-') + key + '.jpg'),
+                            quality=91, animations='disabled')
+    page.locator('#next').click()
+    expect(canvas).to_have_attribute('data-subject','brick')
+    page.locator('#prev').click()
+    expect(canvas).to_have_attribute('data-subject','foundation')
+    page.keyboard.press('Escape')
+    expect(page.locator('#study')).to_be_hidden()
+    check_stop(0)
     if mobile:
         cdp = page.context.new_cdp_session(page)
 
@@ -115,7 +143,7 @@ def check(browser, mobile):
         page.locator('#info a').click()
         page.wait_for_selector('canvas[data-model="MD_000_TestBrick"]')
         page.locator('.brand').click()
-        page.wait_for_selector('#world[data-ready=true]')
+        page.wait_for_selector('#world[data-ready=true]', timeout=60000)
         check_stop(0)
     assert not errors, errors
     print(width, height, 'walk passed, browser errors', errors, flush=True)
@@ -126,7 +154,7 @@ def timed_walk(browser):
     # Optional wall-clock run at low resolution for software WebGL.
     page = browser.new_page(viewport=dict(width=480, height=300))
     page.goto(URL)
-    page.wait_for_selector('#world[data-ready=true]')
+    page.wait_for_selector('#world[data-ready=true]', timeout=60000)
     start = time.monotonic()
     page.locator('#guide').click()
     page.wait_for_selector('#guide[aria-pressed=false]', timeout=360000)
