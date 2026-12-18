@@ -29,3 +29,8 @@
 - The walk should compress distances transparently. Keep mixed street access, differentiate fired walls from mud platforms, drain the tank toward its southwest outlet and distinguish the adjacent foundation from the separate L Area hall. A single simultaneous layout at 2500 BCE is not established.
 - Updated existing Study notes with reviewed brick text and two references. npm run test:history passed 5/5. TypeScript and Vite built successfully with a 646.06 kB minified JS chunk warning (166.18 kB gzip). npm test passed desktop and touch-enabled mobile viewport checks, including notes and citation count, with no browser errors. See reports/desktop-notes.png and reports/mobile-notes.png. No physical-device test.
 - Await explicit approval before Phase 2. No blockout, detailed scene production or public deployment has begun. The original project brief remains unchanged.
+
+## Phase 2 • Approved, spatial validation in progress
+
+- Created a modular massing study in scripts/town.py. It generates assets/town.blend, public/models/town.glb and the shared navigation and plan data in src/town.json. The route compresses separate excavated examples. The entry court, house, approach and 7.2 m rise are design choices.
+- Tested the controller on the 347.92 m horizontal route at 1.62 m/s. The first checks exposed a Bath curb taller than the controller could cross together with its first step. Split the coping around both stair openings and moved the foot-of-stairs waypoint clear of a riser. All four movement tests now pass, including both directions, the upper terrace, Bath steps, wall sliding and well. Viewer and visual checks still in progress.

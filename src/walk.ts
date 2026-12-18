@@ -1,0 +1,73 @@
+import world from './town.json' with { type: 'json' }
+
+export const { route, solids } = world
+export const stops = world.stops as [string,number,number][]
+export const speed = 1.62
+export const eyeHeight = 1.6
+const step = .205
+const radius = .22
+export type Position = { x:number, z:number, y:number }
+export const position = (i=0):Position => ({
+  x: route[i][0], z: route[i][1], y: i >= 13 ? 7.2 : i >= 4 && i <= 8 ? .08 : 0
+})
+
+// Broad phase on a metre grid. Preserve overhead space below roofs and lintels.
+const cells = new Map<string, number[][]>()
+for (const b of solids) {
+  for (let i=Math.floor(b[0]-radius); i<=b[2]+radius; i++)
+    for (let j=Math.floor(b[1]-radius); j<=b[3]+radius; j++) {
+      const key = i+','+j
+      if (!cells.has(key)) cells.set(key, [])
+      cells.get(key)!.push(b)
+    }
+}
+function tryStep(p:Position,x:number,z:number) {
+  const nearby = cells.get(Math.floor(x)+','+Math.floor(z))
+  if (!nearby) return
+  let floor = -Infinity
+  for (const [l,t,r,b,,top] of nearby) {
+    if (x>=l && x<=r && z>=t && z<=b && top<=p.y+step) floor=Math.max(floor,top)
+  }
+  // Reject unguarded drops, including the sides of the pool and stair flights.
+  if (floor<p.y-step) return
+  for (const [l,t,r,b,bottom,top] of nearby) {
+    if (top<=floor+step || bottom>=floor+1.79) continue
+    const dx = Math.max(l-x,0,x-r), dz = Math.max(t-z,0,z-b)
+    if (dx*dx+dz*dz < radius*radius) return
+  }
+  p.x=x
+  p.z=z
+  p.y=floor
+}
+
+export function move(p:Position,dx:number,dz:number) {
+  const n=Math.ceil(Math.hypot(dx,dz)/.05)
+  for(let i=0;i<n;i++) {
+    if (dx) tryStep(p,p.x+dx/n,p.z)
+    if (dz) tryStep(p,p.x,p.z+dz/n)
+  }
+}
+
+export function leg(i:number) {
+  const [x,z]=route[i], [a,b]=route[i+1]
+  return {x,z,dx:a-x,dz:b-z,length:Math.hypot(a-x,b-z),yaw:Math.atan2(a-x,z-b)}
+}
+export const legs = route.slice(1).map((_,i)=>leg(i))
+export const total = legs.reduce((sum,l)=>sum+l.length,0)
+
+// Start a guided walk from the nearest route segment when exploring freely.
+export function nearest(p:Position, previous=0) {
+  let best = Infinity, index=0, fraction=0
+  legs.forEach(({x,z,dx,dz,length},i)=>{
+    const f=Math.min(1,Math.max(0,((p.x-x)*dx+(p.z-z)*dz)/(length*length)))
+    const distance=Math.hypot(p.x-x-dx*f,p.z-z-dz*f)+Math.abs(i-previous)*.001
+    if(distance<best) {best=distance;index=i;fraction=f}
+  })
+  return {index,fraction}
+}
+
+export function place(i:number, fraction=0) {
+  const p=position(i)
+  if(i<legs.length) move(p,legs[i].dx*fraction,legs[i].dz*fraction)
+  return p
+}

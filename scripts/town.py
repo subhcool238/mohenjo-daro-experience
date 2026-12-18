@@ -1,0 +1,280 @@
+"""Phase 2 massing study. Author in metres, X east, Z south, Y up (web axes)."""
+import json
+import math
+from pathlib import Path
+import random
+from collections import defaultdict
+import bpy
+
+root = Path(__file__).resolve().parents[1]
+rng = random.Random(138)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.context.scene.unit_settings.system = 'METRIC'
+bpy.context.preferences.filepaths.save_version = 0
+# Flat palette. The viewer adds a temporary scale grid for reading masonry.
+colors = dict(Brick='c18158', Ochre='d19b70', Clay='b87451', Light='dbab7d',
+              Coping='dda776', Base='ad6846', Earth='ddb686', Paving='d69c6c',
+              Beam='70442e', Door='905a39', Deep='55382b', Channel='835039',
+              Distant='c08f65', Ridge='b19b86')
+mats = {}
+for name, code in colors.items():
+    m = bpy.data.materials.new(name)
+    m.diffuse_color = [pow(n/255, 2.2) for n in bytes.fromhex(code)] + [1]
+    mats[name] = m
+
+groups = defaultdict(list)
+solids = []
+plan = []
+zone = 'Lane'
+# Winding in right-handed web space. Convert to Blender Z-up on mesh creation.
+faces = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+
+
+def box(x,z,X,Z,b,t,mat='Brick',solid=True,draw=True):
+    assert X > x and Z > z and t > b, (x,z,X,Z,b,t)
+    if solid:
+        solids.append([round(i,4) for i in (x,z,X,Z,b,t)])
+    if draw and solid and t-b > .35 and b < 8 and mat not in ('Deep','Channel'):
+        plan.append([x,z,X-x,Z-z,zone])
+    groups[zone,mat].append([(a,y,c) for y in (b,t) for a,c in ((x,z),(x,Z),(X,Z),(X,z))])
+
+
+def wall(x,z,X,Z,h,b=0,mat='Brick'):
+    box(x,z,X,Z,b,b+h,mat)
+    box(x-.025,z-.025,X+.025,Z+.025,b+h,b+h+.12,'Coping',False)
+    if h>2:
+        box(x-.02,z-.02,X+.02,Z+.02,b,b+.28,'Base',False)
+
+
+def block(x,z,X,Z,h=None,far=False):
+    h = h or rng.choice([3.2,3.7,4.1,4.6,5.4])
+    if far:
+        box(x,z,X,Z,0,h,'Distant',False)
+        box(x+1,z+1,X-1,Z-1,h,h+1.2,'Ochre',False)
+        return
+    wall(x,z,X,Z,h,mat=rng.choice(['Ochre','Clay','Brick','Light']))
+    if rng.random()<.64 and min(X-x,Z-z)>4:
+        wall(x+1.1,z+1,X-1,Z-1.8,rng.uniform(1,2.35),h+.12,'Ochre')
+
+
+def portal(x,z,side=1,base=0,closed=True):
+    # Parallel to the X axis, facing +Z or -Z. The lintel stays above head height.
+    if closed:
+        box(x-.81,z-.1,x+.81,z+.1,base,base+2.28,'Deep')
+        box(x-.7,z-.12,x+.7,z+.12,base,base+2.11,'Door',False)
+    for dx in [-.85,.85]:
+        box(x+dx-.12,z-.20,x+dx+.12,z+.20,base,base+2.29,'Beam')
+    box(x-1.21,z-.26,x+1.21,z+.26,base+2.24,base+2.5,'Beam')
+    box(x-1.02,z-.48,x+1.02,z+.48,base,base+.14,'Paving')
+    if closed:
+        for i in [-1,1]:
+            box(x-.65,z-.14,x+.65,z+.14,base+1.1+i*.62,base+1.22+i*.62,'Beam',False)
+
+
+def stairs(high_x,z,length,width,base,height,n):
+    for i in range(n):
+        box(high_x+i*length/n,z,high_x+(i+1)*length/n,z+width,
+            base,base+height*(1-i/n),'Paving',True,False)
+
+
+# East settlement edge, a small public well court, then a narrower covered drain.
+box(-300,-260,330,260,-.35,0,'Earth',True,False)
+block(142,-12,153,12)
+for side in (-1,1):
+    for a,b,w,h in [(65+4.75,70,1.55,3.6),(70,94,1.55,3.7),
+                    (94,103,1.45,4.2),(103,113,1.65,3.1),(113,123,1.5,3.8),
+                    (123,134,4.5 if side<0 else 2.7,3.3),(134,142,2.9,3.8)]:
+        if side<0 and b<=94:
+            continue
+        z,Z = (w,14) if side>0 else (-16,-w)
+        if b-a<2:
+            wall(a,z,b,Z,h)
+        else:
+            block(a,z,b,Z,h)
+        if b-a>6:
+            portal(a+(b-a)*.57,side*w,-side)
+            # Repeated projecting roof timbers and high ventilation recesses.
+            for i in range(math.ceil(a)+1,int(b)):
+                box(i-.08,side*w-.29,i+.08,side*w+.29,h-.52,h-.36,'Beam',False)
+            if b-a>8:
+                for i in [a+1.4,b-1.6]:
+                    box(i,side*w-.04,i+.53,side*w+.04,h-1.21,h-.79,'Deep',False)
+# Border at end of the house.
+wall(69.75,-18,70,-1.55,3.5)
+for start,end,d in [(70,123,.88),(123,142,1.9)]:
+    box(start,d,end,d+.6,0,.038,'Channel',False)
+    for i in range(start,end):
+        if i in (98,117,125):
+            for edge in (d,d+.5):
+                box(i,edge,i+1,edge+.1,.038,.12,'Base')
+        else:
+            for j in (0,.5):
+                box(i+j,d,i+j+.482,d+.6,.038,.09,'Paving' if i%3 else 'Coping')
+box(122.95,1.48,123.55,1.9,0,.09,'Paving')
+
+zone='Street well'
+wx,wz=130,-1.65
+def ring(r,R,y,Y,count,mat):
+    for i in range(count):
+        a,b = math.tau*i/count,math.tau*(i+1)/count
+        groups[zone,mat].append([(wx+rad*math.cos(angle),h,wz+rad*math.sin(angle))
+            for h in (y,Y) for angle,rad in [(a,r),(b,r),(b,R),(a,R)]])
+
+ring(.01,1.55,0,.10,24,'Paving')
+ring(.67,1.05,.10,.94,24,'Brick')
+ring(.63,1.1,.94,1.08,24,'Coping')
+ring(.001,.68,.10,.12,24,'Deep')
+solids.append([wx-1.04,wz-1.04,wx+1.04,wz+1.04,0,1.08])
+for x in [wx-.94,wx+.94]:
+    box(x-.08,wz-.09,x+.08,wz+.09,1.08,2.52,'Beam',False)
+box(wx-1.3,wz-.10,wx+1.3,wz+.10,2.45,2.64,'Beam',False)
+
+zone='Courtyard'
+box(70,-18,94,-1.56,0,.08,'Paving')
+wall(70,-18,94,-17.5,3.7)
+wall(70,-18,70.5,-1.55,3.7)
+wall(93.5,-18,94,-1.55,3.7)
+for a,b in [(70,71.9),(74.1,87.9),(90.1,94)]:
+    wall(a,-2.05,b,-1.55,3.7,mat='Ochre')
+for x in [73,89]:
+    portal(x,-1.8,closed=False)
+    wall(x-1.1,-2.05,x+1.1,-1.55,1.2,2.5,'Ochre')
+# Short entrance passages, rooms along the west and east and a washing floor.
+for x in (75,91):
+    wall(x,-7,x+.42,-2,3.3)
+for x in [78,90.8]:
+    for a,b in [(-17.5,-11.6),(-9.5,-7.3)]:
+        wall(x,a,x+.44,b,3.25)
+for a,b in [(70.5,71.9),(74.1,75),(91,93.5)]:
+    wall(a,-7.6,b,-7.2,3.25)
+wall(78,-7.7,78.44,-4,2.9)
+wall(78,-4.4,82,-4,2.9)
+box(82.5,-5.8,86.4,-2.06,.08,.19,'Light')
+box(82.5,-5.8,82.7,-2.06,.19,.26,'Channel')
+box(82.5,-1.55,82.7,.88,0,.036,'Channel')
+for x in [82.23,82.72]:
+    box(x,-1.55,x+.25,.88,0,.07,'Paving')
+# West terrace accessible by the court stairs. Guard rails are masonry.
+box(70.5,-17.5,78.5,-7.2,3.1,3.42,'Paving')
+stairs(78.5,-16.5,6.4,2.1,.08,3.34,20)
+for a,b in [(-17.5,-16.5),(-14.4,-7.2)]:
+    wall(78.15,a,78.5,b,.7,3.42)
+wall(70.5,-7.6,78.5,-7.2,.7,3.42)
+box(90.8,-17.5,93.5,-7.2,3.1,3.42,'Paving')
+for x in [79.5,83,86.5,89.8]:
+    box(x,-7.4,x+.34,-7.06,.08,2.84,'Beam')
+box(79.35,-7.48,90.4,-6.98,2.84,3.04,'Beam')
+box(78.5,-7.6,91,-2.05,3.04,3.24,'Ochre')
+
+zone='Main street'
+# Width 9.5 m. Street bends west to the climb, without a dead-end teleport.
+for a,b in [(-20,-8),(-8,5),(5,16),(16,23),(23,32.25)]:
+    block(44,a,60.25,b)
+    for z in range(int(a)+2,int(b)-1,4):
+        box(60.2,z,60.31,z+1.55,0,2.28,'Door')
+        box(60.25,z-.26,60.55,z+1.81,2.28,2.54,'Beam')
+for a,b in [(14,25),(25,34),(34,44)]:
+    block(a,19,b,32.25)
+    portal((a+b)/2,32.25)
+for a,b in [(14,26),(26,40),(40,51),(51,63),(63,77)]:
+    block(a,41.75,b,57)
+    portal((a+b)/2,41.75,-1)
+for a,b in [(14,25),(25,32),(32,42)]:
+    block(69.75,a,84,b)
+block(60.25,-20,69.75,-11)
+box(60.6,-11,61.25,32.9,0,.08,'Base')
+box(14,32.4,60.6,32.95,0,.08,'Base')
+
+zone='Citadel'
+H=7.2
+# Actual void for the Bath. No invisible floor across the basin.
+for a,b,c,d in [(-96,-30,-35.5,65),(-28.5,-30,0,65),
+                (-35.5,-30,-28.5,-6),(-35.5,6,-28.5,65)]:
+    box(a,b,c,d,0,H,'Ochre',True,False)
+stairs(0,33,14,8,0,H,40)
+for z in (32.25,41):
+    for i in range(10):
+        wall(i*1.4,z,(i+1)*1.4,z+.75,H-i*.72+.52,mat='Base')
+# Parapets and small plinths frame the upper view.
+for a,b in [(-30,33),(41,65)]:
+    wall(-.56,a,0,b,.72,H)
+for z in [-30,64.35]:
+    wall(-96,z,0,z+.65,.84,H)
+wall(-96,-30,-95.35,65,.84,H)
+for z in [-18,-10,-2,6,22,30,44,52]:
+    wall(-4,z,-2,z+2,1.05,H,'Light')
+
+zone='Great Bath'
+# Colonnade, short perimeter rooms and south entrance.
+for x in (-45,-19.6):
+    wall(x,-15,x+.6,15,3.75,H)
+for a,b in [(-45,-34.5),(-29.5,-19)]:
+    wall(a,14.4,b,15,3.75,H)
+wall(-45,-15,-19,-14.4,3.75,H)
+for x in (-38.7,-25.9):
+    for z in [-9.5,-6.4,-3.2,0,3.2,6.4,9.5]:
+        wall(x,z-.46,x+.94,z+.46,3.4,H,'Brick')
+for z in (-9.5,9.5):
+    for x in (-35.6,-29.35):
+        wall(x,z-.46,x+.94,z+.46,3.4,H,'Brick')
+    box(-38.8,z-.48,-24.9,z+.48,H+3.53,H+3.83,'Beam')
+for x in (-38.7,-25.9):
+    box(x,-9.5,x+.94,9.5,H+3.53,H+3.83,'Beam')
+for z in [-11,-6,0,6,11]:
+    wall(-44.4,z,-41.1,z+.48,3,H)
+    wall(-22.9,z,-19.6,z+.48,3,H)
+box(-35.5,-6,-28.5,6,0,H-2.4,'Base',True,False)
+for side in (-1,1):
+    for i in range(13):
+        d=6-i*.26
+        z,Z=sorted([d*side,(d-.26)*side])
+        box(-33.65,z,-30.35,Z,H-2.4,H-.175*(i+1),'Paving',True,False)
+# Dark placeholder at the southwest outlet. No water at blockout.
+box(-35.5,4.5,-35.46,5.3,H-2.4,H-1.78,'Deep',False)
+for x in [-35.85,-28.5]:
+    box(x,-6.35,x+.35,6.35,H,H+.09,'Coping')
+for z in [-6.35,6]:
+    for a,b in [(-35.5,-33.65),(-30.35,-28.5)]:
+        box(a,z,b,z+.35,H,H+.09,'Coping')
+
+zone='Great Hall'
+for i in range(9):
+    for j in range(3):
+        x,z=-88+i*5.7,20+j*9.55
+        wall(x,z,x+4.4,z+7.9,1.55,H,'Brick' if j!=1 else 'Clay')
+        if not j:
+            for offset in [.52,3.55]:
+                box(x+offset,z+.62,x+offset+.31,z+.95,H+1.67,H+3.75,'Beam',False)
+zone='Surroundings'
+for i in range(-9,12):
+    for j in range(-6,7):
+        x,z=i*17,j*16
+        if (x+15< -96 or x>0 or z+14<-30 or z>65) and (x+15<0 or x>153 or z+14<-20 or z>57 or (x>=85 and z>=16) or (x+15<=44 and z+14<=19 and x>0)):
+            block(x,z,x+14,z+13,rng.uniform(3,5.6),True)
+# Low distant horizon massing.
+for i in range(64):
+    a=math.tau*i/64
+    x,z=30+math.cos(a)*238,math.sin(a)*215
+    box(x-16,z-16,x+16,z+16,0,rng.uniform(8,21),'Ridge',False)
+
+for (section,material),blocks in groups.items():
+    vs,fs=[],[]
+    for vertices in blocks:
+        fs.extend([[len(vs)+i for i in face] for face in faces])
+        vs.extend((x,-z,y) for x,y,z in vertices)
+    mesh=bpy.data.meshes.new(section+' '+material)
+    mesh.from_pydata(vs,[],fs)
+    mesh.materials.append(mats[material])
+    obj=bpy.data.objects.new(mesh.name,mesh)
+    bpy.context.collection.objects.link(obj)
+
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets/town.blend'),compress=True)
+bpy.ops.export_scene.gltf(filepath=str(root/'public/models/town.glb'),export_format='GLB')
+route=[[138,0],[130,0],[120,0],[89,0],[89,-10],[83,-10],[84.5,-5],[84.5,-10],
+       [73,-10],[73,0],[65,0],[65,37],[16,37],[0,37],[-10,37],[-10,17],
+       [-32,17],[-32,7.6],[-27,7.6],[-27,-7.6],[-37,-7.6],[-37,7.6],
+       [-32,7.6],[-32,17],[-52,17]]
+stops=[['Lower town lane',0,-90],['Courtyard house',4,-96],['Main street',10,180],
+       ['Citadel steps',12,-90],['Great Bath',17,0],['Great Hall',24,-132]]
+(root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops),separators=(',',':'))+'\n')
+print(len(solids),'solids',sum(math.dist(a,b) for a,b in zip(route,route[1:])),'m')

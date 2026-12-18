@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build --base ./",
     "preview": "vite preview --base ./",
     "test": "python3 scripts/smoke.py",
-    "test:history": "node --test scripts/history.test.mjs"
+    "test:history": "node --test scripts/history.test.mjs",
+    "town": "blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/town.py"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
