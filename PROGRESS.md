@@ -78,3 +78,10 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 - Production build passed with a 625.20 kB shared chunk warning. The initial walk files total 18,686,323 bytes before HTTP compression. All 15 Node checks passed. Walk and brick tests passed at desktop and touch-emulated mobile sizes. Both showed water motion and pixel-identical reduced-motion frames. Checked a full browser crossing from the south steps to the north steps at 720 × 460. No browser errors.
 - Saved [Phase 4 review and captures](reports/phase-4.md), documented the build, assets, historical limits and reproducibility. The physical phone frame rate and end-to-end duration with these effects remain unmeasured. No paid services, automation, public release or video.
 - Stop here for approval before Phase 5 educational cards and spatial audio.
+
+## Phase 5 · Approved, reference photographs and neighbourhoods
+
+- Compared the supplied excavation photographs with the owner’s requested Britannica article. Recorded the evidence and reconstruction limits in SOURCES.md. The illustrated map informed a visual comparison only. The later Buddhist stupa and modern features are omitted.
+- Added scripts/quarters.py, staggered roof spans around yards, 12 upper compounds, stepped terraces, 1,286 further linked units, exposed wall ends and scattered chips. Adjusted the brick colour range, short faces, rough beds, sky and shading. Fixed a ground lighting discontinuity found from above. Regenerated the town and maps with a 38.2 s CPU light bake.
+- Reopened the BLEND with 5,431 objects and 147 meshes, including 145 with Morning UVs. An independent rebuild reproduced the GLB, JSON, both lighting atlases and all six surface maps byte for byte. The model has 385,734 triangles counting 5,284 instances. The four export checks and the six existing walking checks passed, including 156,392 reachable grid positions.
+- Phase 5 visitor features and browser validation are in progress. No release or video.

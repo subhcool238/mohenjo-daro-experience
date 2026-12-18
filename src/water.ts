@@ -143,7 +143,7 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
   })
   if(surfaces.size!==2) throw Error('Missing water geometry')
 
-  function update(study:boolean) {
+  function update(study:boolean,aerial:boolean) {
     const now=performance.now()
     seconds.value=reduced.matches?0:now*.001
     lastDraw=now
@@ -155,9 +155,9 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
       here.set(eye.position.x-x,eye.position.z-z)
       const well=key==='well'
       const nearby=here.lengthSq()<(well?25:324)
-      mesh.visible=nearby && eye.position.y>y && frustum.intersectsObject(mesh)
+      mesh.visible=(nearby || (aerial && !well)) && eye.position.y>y && frustum.intersectsObject(mesh)
       if(!mesh.visible) continue
-      active=true
+      active=!aerial
       if(!well && !study && !reduced.matches) {
         const moved=here.distanceTo(lastStep)
         if(moved>.83) {

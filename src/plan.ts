@@ -6,7 +6,7 @@ export function plan() {
   const rect=(x:number,z:number,w:number,h:number,fill:string)=>
     svg.push(`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="${fill}"/>`)
   const label=(x:number,z:number,value:string,size=3.5,color='#755d47')=>
-    svg.push(`<text x="${x}" y="${z}" text-anchor="middle" font-family="DM, sans-serif" font-size="${size}" font-weight="600" fill="${color}">${value}</text>`)
+    svg.push(`<text x="${x}" y="${z}" text-anchor="middle" stroke="#eee6d6" stroke-width=".85" paint-order="stroke" font-family="DM, sans-serif" font-size="${size}" font-weight="600" fill="${color}">${value}</text>`)
   rect(-103,-37,264,110,'#eee6d6')
   rect(-96,-30,96,95,'#e7d3b6')
   rect(-35.5,-6,7,12,'#8a6a53')

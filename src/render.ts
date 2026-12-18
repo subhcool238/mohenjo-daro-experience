@@ -31,15 +31,34 @@ function applyBake(material:T.MeshLambertMaterial, atlas:T.Texture) {
         #include <common>
         #ifdef USE_INSTANCING
           attribute float sunVisibility;
+          varying vec3 unitPosition;
         #endif
       `).replace('#include <uv_vertex>',`
         #include <uv_vertex>
         #ifdef USE_INSTANCING
+          unitPosition=position;
           // Select the shaded or sunlit row in the atlas palette.
           vLightMapUv.y=1.-(1.+2.*sunVisibility)/2048.;
         #endif
       `)
     shader.fragmentShader=shader.fragmentShader
+      .replace('#include <common>',`
+        #include <common>
+        #ifdef LINKED_BRICK
+          varying vec3 unitPosition;
+        #endif
+      `)
+      .replace('#include <color_fragment>',`
+        #include <color_fragment>
+        #ifdef LINKED_BRICK
+          // The instanced geometry is a unit prism with its origin on the bed.
+          // Shade the joint and catching edge independently of its world scale.
+          vec2 edge=abs(unitPosition.xz);
+          float joint=smoothstep(.0,.17,unitPosition.y);
+          float corner=smoothstep(.36,.49,min(edge.x,edge.y));
+          diffuseColor.rgb*=mix(.28,1.,joint)*(1.-.39*corner);
+        #endif
+      `)
       .replace('#include <lights_fragment_maps>',`
         vec2 exposure=texture2D(lightMap,vLightMapUv).rg;
         reflectedLight.directDiffuse*=exposure.r;
@@ -135,6 +154,7 @@ async function prepare(model:T.Group) {
     const loose=name==='Earth'||name==='Dust'||name==='Ridge'
     const unit=node instanceof T.InstancedMesh
     if(unit) {
+      Object.assign(material,{defines:{LINKED_BRICK:1}})
       const values=new Float32Array(node.count)
       const transform=new T.Matrix4()
       for(let i=0;i<node.count;i++) {
@@ -189,18 +209,19 @@ export async function createView(canvas:HTMLCanvasElement) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   const camera=new T.PerspectiveCamera(66,1,.04,340)
   const scene=new T.Scene()
-  scene.fog=new T.FogExp2(0xfce4c3,.015)
+  const haze=new T.FogExp2(0xf5e3cd,.012)
+  scene.fog=haze
   const {scene:model}=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'models/town.glb')
   await prepare(model)
   scene.add(model)
-  const sun=new T.DirectionalLight(0xffd6a1,4.28)
+  const sun=new T.DirectionalLight(0xffdcaf,4.15)
   sun.position.fromArray(world.sun)
   scene.add(sun,sun.target,new T.HemisphereLight(0xe4eeff,0xffd1a7,1.88))
   const water=waterView(renderer,scene,camera)
   const disc=new T.Vector3()
   function sky(pitch:number) {
     const horizon=50+pitch*75
-    const base='linear-gradient(#81acc0 '+(horizon-58)+'%, #f3e1c7 '+(horizon-9)+'%, #ffebc8 '+horizon+'%)'
+    const base='linear-gradient(#73acda '+(horizon-48)+'%, #e5ded5 '+(horizon-9)+'%, #ffebc8 '+horizon+'%)'
     disc.copy(sun.position).add(camera.position).project(camera)
     const glow=disc.z<1?'radial-gradient(circle at '+((disc.x+1)*50)+'% '+((1-disc.y)*50)+'%, #fffdf2 0.55vh, #fff4cbeb 0.72vh, #ffdf9980 6vh, transparent 42vh), ':''
     canvas.style.background=glow+base
@@ -225,6 +246,9 @@ export async function createView(canvas:HTMLCanvasElement) {
     return hit.object.userData.inspect
   }
   return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false) {
+    const aerial=y>35
+    haze.density=aerial?.0037:.012
+    model.children.forEach(child=>{if(child.name.startsWith('Surroundings_Ridge')) child.visible=!aerial})
     const fov=study?(camera.aspect<1?86:53):(camera.aspect<1?79:66)
     const near=study ? .004 : .04
     if(camera.fov!==fov || camera.near!==near) {
@@ -234,7 +258,7 @@ export async function createView(canvas:HTMLCanvasElement) {
     }
     camera.position.set(x,y,z)
     camera.rotation.set(pitch,-yaw,0,'YXZ')
-    water.update(study)
+    water.update(study,aerial)
     sky(pitch)
     renderer.render(scene,camera)
   }}

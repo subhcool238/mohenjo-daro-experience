@@ -12,8 +12,8 @@ palette = dict(
     Buff='d9ad79', Carnelian='af381d', Faience='5a978e', Bone='eac99a',
     Chert='6c6152', ChertLight='93826a', Steatite='cfc3a4', Cut='655844',
     BronzeClay='ad6b46', Reed='c2975e', Lash='987141', Bark='644330',
-    Board='8a5836', Pebble='ab8361', Dust='c89f72', Patch='d2a376',
-    RedUnit='b3724b', PaleUnit='cf9366', BurntUnit='995937', Joint='855437',
+    Board='8a5836', Pebble='ab8361', Dust='c89f72', Patch='bc9276',
+    RedUnit='be805f', PaleUnit='d9ac88', BurntUnit='965e47', Joint='855437',
     Silt='745038', Shadow='392723', Limestone='ceae89', Quern='776350',
 )
 batches = defaultdict(lambda: ([], []))

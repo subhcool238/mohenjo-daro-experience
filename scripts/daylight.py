@@ -36,7 +36,8 @@ def density(obj, p, n):
     if obj.name=='Lane Earth':
         if (69<x<143 and abs(z)<5) or (60<x<70 and -12<z<42) or (14<x<61 and 32<z<42):
             return 38
-        return 0
+        # Broad ground receivers seen from above need their own shadows.
+        return 1.25
     if obj.name=='Citadel Ochre':
         if n.z>.99:
             return 14
@@ -138,7 +139,8 @@ def atlas(tree, faces, tag):
         else:
             block[:,:,0]=0
         rays=list(directions(normal))
-        sw,sh=min(w,ceil(u.length*4)+1),min(h,ceil(v.length*4)+1)
+        sky_density=.32 if d<2 else 4
+        sw,sh=min(w,ceil(u.length*sky_density)+1),min(h,ceil(v.length*sky_density)+1)
         sky=np.array([[sample_sky(tree,origin+u*((i+.5)/sw)+v*((j+.5)/sh),rays)
                        for i in range(sw)] for j in range(sh)])
         # Separable bilinear interpolation of the slower diffuse term.

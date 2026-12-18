@@ -33,6 +33,7 @@ def parapet(x,z,X,Z,y,across=False):
 
 def patch(x,z,y,side,radius,part='LaneWear',across=False):
     # Broken edge of a surviving patch of earthen render and branching fissures.
+    radius *= .45
     def pt(u,v,off):
         return (x+side*off,y+v,z+u) if across else (x+u,y+v,z+side*off)
     for i in range(16):
@@ -50,9 +51,9 @@ def patch(x,z,y,side,radius,part='LaneWear',across=False):
         last = pt(u,v,.016)
         u += rng.uniform(-.14,.14)*radius
         v -= radius*rng.uniform(.09,.19)
-        tube(part,'Joint',[last,pt(u,v,.016)],.008-i*.0005,4)
+        tube(part,'Joint',[last,pt(u,v,.016)],.004-i*.00026,4)
         if i in (4,7):
-            tube(part,'Joint',[last,pt(u+.14,v-.02,.016),pt(u+.19,v-.12,.016)],.005,4, .001)
+            tube(part,'Joint',[last,pt(u+.056,v-.02,.016),pt(u+.087,v-.056,.016)],.002,4, .001)
 
 
 def entrance(x,z,s):

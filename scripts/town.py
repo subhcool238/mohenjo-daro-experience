@@ -7,7 +7,7 @@ from collections import defaultdict
 import bpy
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import craft, house, masonry, catalogue, daylight
+import craft, house, masonry, catalogue, daylight, quarters
 
 root = Path(__file__).resolve().parents[1]
 rng = random.Random(138)
@@ -15,10 +15,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.unit_settings.system = 'METRIC'
 bpy.context.preferences.filepaths.save_version = 0
 # Shared matte materials. The viewer adds the procedural surface maps.
-colors = dict(Brick='c18158', Ochre='d19b70', Clay='b87451', Light='dbab7d',
-              Coping='dda776', Base='ad6846', Earth='ddb686', Paving='d69c6c',
+colors = dict(Brick='cc987a', Ochre='d3ac89', Clay='bf856d', Light='dfba94',
+              Coping='e0bc97', Base='af7961', Earth='e8c6a2', Paving='d3a17d',
               Beam='70442e', Door='905a39', Deep='55382b', Channel='835039',
-              Distant='c08f65', Ridge='b19b86')
+              Distant='bc9679', Ridge='b19b86')
 colors.update(craft.palette)
 mats = {}
 for name, code in colors.items():
@@ -55,8 +55,7 @@ def wall(x,z,X,Z,h,b=0,mat='Brick'):
 def block(x,z,X,Z,h=None,far=False):
     h = h or rng.choice([3.2,3.7,4.1,4.6,5.4])
     if far:
-        box(x,z,X,Z,0,h,'Distant',False)
-        box(x+1,z+1,X-1,Z-1,h,h+1.2,'Ochre',False)
+        quarters.compound(box,x,z,X,Z,h)
         return
     wall(x,z,X,Z,h,mat=rng.choice(['Ochre','Clay','Brick','Light']))
     if zone=='Main street' and x==69.75:
@@ -64,6 +63,11 @@ def block(x,z,X,Z,h=None,far=False):
         for i in range(math.ceil(z)+1,int(Z)):
             length = .24+.14*math.sin(i*4.1)
             box(x-length,i-.08,x+.1,i+.08,h-.46,h-.29,'Beam',False)
+    if min(X-x,Z-z)>4:
+        for edge in (x,X-.29):
+            box(edge,z,edge+.29,Z,h+.12,h+.47,'Brick',False)
+        box(x+.29,z,X-.29,z+.32,h+.12,h+.51,'Ochre',False)
+        box(x+.29,Z-.32,X-.29,Z,h+.12,h+.41,'Ochre',False)
     if rng.random()<.64 and min(X-x,Z-z)>4:
         wall(x+1.1,z+1,X-1,Z-1.8,rng.uniform(1,2.35),h+.12,'Ochre')
 
@@ -225,6 +229,8 @@ wall(-96,-30,-95.35,65,.84,H)
 for z in [-18,-10,-2,6,22,30,44,52]:
     wall(-4,z,-2,z+2,1.05,H,'Light')
 
+quarters.terraces(box)
+
 zone='Great Bath'
 # Colonnade, short perimeter rooms and south entrance.
 for x in (-45,-19.6):
@@ -273,7 +279,8 @@ for i in range(-9,12):
     for j in range(-6,7):
         x,z=i*17,j*16
         if (x+15< -96 or x>0 or z+14<-30 or z>65) and (x+15<0 or x>153 or z+14<-20 or z>57 or (x>=85 and z>=16) or (x+15<=44 and z+14<=19 and x>0)):
-            block(x,z,x+14,z+13,rng.uniform(3,5.6),True)
+            offset=math.sin(i*5+j*11)*.73
+            block(x+offset,z-.45,x+15+offset,z+14,rng.uniform(2.7,5.1),True)
 # Low distant horizon massing.
 for i in range(64):
     a=math.tau*i/64
@@ -289,6 +296,7 @@ masonry.well()
 masonry.street()
 masonry.bath()
 house.build(solids)
+quarters.details(solids)
 craft.emit(metadata)
 # Use a lighter copy of the previously modelled, chipped 4:2:1 specimen.
 with bpy.data.libraries.load(str(root/'assets/brick.blend')) as (available, chosen):
