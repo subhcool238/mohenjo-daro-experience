@@ -1,8 +1,17 @@
-# Mohenjo-daro · Historical review and brick viewer
+# Mohenjo-daro · A morning walk
 
-An interactive, single-brick test of the cloud Blender → GLB → Three.js pipeline. The full heritage walk requires later approvals. See [the complete request](PROJECT_BRIEF.md), [development rules](AGENTS.md) and [progress](PROGRESS.md).
+Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-![Browser render of the exported brick](reports/desktop.png)
+[Overhead plan](reports/phase-2/plan.png) · [Viewpoints and test results](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+
+![The lower town lane in the browser](reports/phase-2/lane.png)
+
+## Explore
+
+- Move with WASD or the arrow keys. Drag to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
+- Press Space or select **Guided walk** to follow the route from the nearest segment. Manual input pauses the walk. At the last stop **Walk again** restarts it.
+- Use M for the site map or the six points on the timeline to travel to a stop. Press H for the visitor guide. Escape closes dialogs.
+- Visit the separate baked brick study from the guide. Drag to orbit and scroll or pinch to zoom. Study notes include measurements and references. Select the site name to return to the lane.
 
 ## Run in Codex Cloud
 
@@ -16,21 +25,18 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal in the same checkout run `npm test`. This uses headless Chromium with software WebGL on the local build only. It refreshes the six PNGs in reports/. Review changes before committing. For hot reload use `npm run dev` instead of preview. A WebGL 2 browser is required.
-
-Drag to orbit, scroll or pinch to zoom. Use the on-screen controls for dimensions, rotation and reset. Focus the canvas for arrow keys, +/− and Home. Study notes explain the assumed dimensions.
+In a second terminal run `npm test` from the same directory. This runs history and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-2/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
 
 ## Generate or edit
 
-The committed GLB is ready for use. To regenerate both model files run `npm run asset` in the cloud checkout. It runs the following command.
+The committed models are ready to use. Preserve manual edits before regeneration. Run `npm run build` again after exporting.
 
-```sh
-blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/brick.py
-```
+- `npm run town` executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route and stops. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. Keep all three outputs in sync.
+- `npm run asset` executes [brick.py](scripts/brick.py) and writes assets/brick.blend and public/models/brick.glb. It creates a metric test mesh with worn edges and two packed 1024² maps.
 
-The script creates one metric mesh, shapes worn edges, normalizes the bounds and packs two 1024² procedural maps. It writes assets/brick.blend and public/models/brick.glb. Regeneration overwrites both, so preserve edits first. Use the script as the reproducible source and rebuild after exporting. GLB uses Y up, with length along X and width along Z. The editable Blender file uses Z up.
+## Browser architecture
 
-The Vite entry point is index.html. src/main.ts loads the real GLB via GLTFLoader, validates its bounds and sets up orbit controls, projected measurements and lighting. The only other surfaces are shadow receivers. Rendering is event-driven except during auto-rotation. src/style.css handles responsive layout. See [asset credits](ASSET_LICENSES.md) and [source status](SOURCES.md).
+Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and temporary study lighting. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
 
 ## Deployment boundary
 

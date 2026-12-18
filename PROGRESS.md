@@ -40,3 +40,10 @@
 - Added the first-person walk, a six-stop plan with a position marker, keyboard, mouse and touch input, and optional guided travel. The original brick study lives at brick.html and links back to the lane. Both entries build together.
 - Reopened the metric BLEND with 54 mesh objects. A separate Blender run produced byte-identical town.glb and town.json. The browser received the same GLB bytes as the committed model. Moved the continuous ground plane out of the spatial index to avoid allocating hundreds of thousands of redundant cells.
 - TypeScript and Vite passed with a shared 574.52 kB JS chunk warning. All five history tests, walk and brick browser checks passed. The movement suite now also checks every waypoint elevation and explores the reachable surface on a 20 cm grid. All five movement tests passed, sampling 225,886 positions. Chromium exercised desktop and touch-emulated mobile sizes. A timed browser traversal and the final spatial review record are pending.
+
+### Phase 2 • Spatial review ready, awaiting approval
+
+- Measured 220.21 seconds (3:40) end to end in 480 × 300 Chromium software WebGL, arriving at the foundation at elevation 7.2 m. The 347.92 m plan length gives 214.77 seconds (3:35) at the selected speed. The target is 3–4 minutes.
+- Adjusted touch control spacing for small phones and narrow tablets. Verified spacing at five additional viewport sizes. Rebuilt and reran all five movement checks and the desktop and mobile walk tests successfully. No physical-device measurements.
+- Saved [the review report](reports/phase-2.md), [overhead plan](reports/phase-2/plan.png), six desktop viewpoints and two touch viewport captures. Updated README and asset credits. The original brief remains unchanged.
+- The route is a historical composite. Other houses are exterior blocks, the tank is dry and shading is temporary. Stop for owner approval of the spatial layout before Phase 3 detailed modelling. No publishing, paid services or build automation enabled.

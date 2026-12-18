@@ -84,7 +84,15 @@ dd { margin:0 0 0 10px }
   #destinations {grid-template-columns:repeat(2,1fr)}
   #destinations button {font-size:12px;gap:5px}
 }
-@media(max-width:380px) { :root {--space:16px} #expand {display:none} }
+@media(min-width:761px) and (max-width:820px) {
+  .identity span {display:none}
+}
+@media(max-width:380px) {
+  :root {--space:20px}
+  #expand {display:none}
+  .hud {gap:8px}
+  #guide {flex-shrink:0; padding:0 10px}
+}
 @media(max-height:500px) {
   .hud {bottom:calc(var(--foot) + 20px)}
   h1 {font-size:30px;margin-top:8px}
