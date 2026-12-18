@@ -64,3 +64,10 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 - The first inspection revealed incomplete pottery bands and weak object contact. Aligned the painted bands, added local contact masks, varied the frontage and replaced repeating damage with more selective repairs. Kept the Bath floor more regular than the parapets.
 - TypeScript and Vite passed with a 625.14 kB shared chunk warning. The initial files total 10,634,659 bytes on disk. npm test passed all 12 Node checks and both browser suites with no errors at desktop and touch-emulated mobile sizes. No physical phone performance test or full timed run of the detailed scene.
 - Await approval before Phase 4 materials, lighting and water. Preserve the roughness in the finished lighting and eventual Reel. No video, paid services, public deployment or build automation.
+
+## Phase 4 • Approved, morning bake and water meshes
+
+- Added scripts/daylight.py to bake sunlight and local sky visibility on the CPU using the actual Blender geometry. The final bake took 29.46 seconds in this environment. Two 2048² PNGs supply the lower and upper lightmaps. The second UV set carries atlas coordinates and 3,998 linked brick instances have separate sun probes. Generated two 1024² rough surface normal maps. No live shadow map is needed in the walk.
+- Added two editable, level water surfaces to the model. The Bath holds 1.32 m of water and the well surface sits 0.51 m below the rim. Both levels are artistic choices. Checked the camera path down and up the tank in each direction with 0.28 m clearance at the lowest walking level.
+- Reopened the BLEND with 143 meshes, including the two water surfaces and 141 meshes with the Morning UV layer. A second isolated run reproduced the GLB, JSON, both lightmaps and both normal maps byte for byte. The GLB is 12,330,912 bytes and covers 317,426 triangles including every instance.
+- Reflection testing exposed a mismatch between the water height and exported coordinate order. Corrected the conversion and added automated mesh-height, UV, lighting and walking clearance checks. All 15 Node checks passed. Browser and motion validation in progress.

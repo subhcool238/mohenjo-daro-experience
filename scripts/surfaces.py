@@ -60,3 +60,19 @@ save('soil',214+dust*17+grain*15-44*stone+relief(stone)*48+noise(83)*6,9*dust)
 save('fired',221+grain*14+dust*11+noise(46)*7-32*np.maximum(0,grain-1),dust*7)
 fibre = noise(170,6)*.77+noise(440,17)*.56+noise(83,3)*.49
 save('grain',212+fibre*19+dust*12+grain*8-48*np.maximum(0,-fibre-1.33),fibre*7)
+
+
+def normal_map(name, relief_map, amount):
+    # Tangent-space normals from the same tileable heights as the colour
+    # texture. The top of the source image is +V in the browser.
+    dx = np.roll(relief_map,1,1)-np.roll(relief_map,-1,1)
+    dy = np.roll(relief_map,-1,0)-np.roll(relief_map,1,0)
+    normal = np.stack([amount*dx,amount*dy,np.ones_like(dx)],axis=-1)
+    normal /= np.linalg.norm(normal,axis=2,keepdims=True)
+    image = Image.fromarray(np.uint8(127.5+127.5*normal))
+    image.resize((1024,1024),Image.Resampling.LANCZOS).save(
+        out/(name+'-normal.jpg'),quality=93,subsampling=0,optimize=True)
+
+
+normal_map('course', height*(1-silt)*2.3+clay*.27-pores*.19,.67)
+normal_map('rough',grain*.22+stone*.32+dust*.25,.52)

@@ -7,7 +7,7 @@ from collections import defaultdict
 import bpy
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import craft, house, masonry, catalogue
+import craft, house, masonry, catalogue, daylight
 
 root = Path(__file__).resolve().parents[1]
 rng = random.Random(138)
@@ -89,7 +89,13 @@ def stairs(high_x,z,length,width,base,height,n):
 
 
 # East settlement edge, a small public well court, then a narrower covered drain.
-box(-300,-260,330,260,-.35,0,'Earth',True,False)
+# Break up only the visual earth receiver so the walking streets get more
+# lightmap texels per metre. Collision remains a continuous ground plane.
+solids.append([-300,-260,330,260,-.35,0])
+for left,right,cuts in [(-300,14,[]),(14,60.25,[32.25,41.75]),
+                         (60.25,69.75,[-11,41.75]),(69.75,142,[-4.5,3]),(142,330,[])]:
+    for top,bottom in zip([-260]+cuts,cuts+[260]):
+        box(left,top,right,bottom,-.35,0,'Earth',False)
 block(142,-12,153,12)
 for side in (-1,1):
     for a,b,w,h in [(65+4.75,70,1.55,3.6),(70,94,1.55,3.7),
@@ -246,7 +252,7 @@ for side in (-1,1):
         d=6-i*.26
         z,Z=sorted([d*side,(d-.26)*side])
         box(-33.65,z,-30.35,Z,H-2.4,H-.175*(i+1),'Paving',True,False)
-# Dark placeholder at the southwest outlet. No water at blockout.
+# Southwest outlet behind the corbelled opening.
 box(-35.5,4.5,-35.46,5.3,H-2.4,H-1.78,'Deep',False)
 for x in [-35.85,-28.5]:
     box(x,-6.35,x+.35,6.35,H,H+.09,'Coping')
@@ -325,7 +331,26 @@ for (section,material),blocks in groups.items():
     metadata(obj,focus)
     bpy.context.collection.objects.link(obj)
 
+# The two level surfaces are part of the editable scene. The browser
+# replaces their matte preview materials with the water shader.
+waters = {'bath':(-32,6.12,0), 'well':(wx,.57,wz)}
+for place,(x,y,z) in waters.items():
+    if place=='bath':
+        points=[(-3.5,-6),(-3.5,6),(3.5,6),(3.5,-6)]
+    else:
+        points=[(.68*math.cos(a*math.tau/48),-.68*math.sin(a*math.tau/48)) for a in range(48)]
+    mesh=bpy.data.meshes.new('Water_'+place)
+    mesh.from_pydata([(x+a,-z-b,y) for a,b in points],[],[tuple(range(len(points)))])
+    obj=bpy.data.objects.new(mesh.name,mesh)
+    material=bpy.data.materials.new('WaterSurface_'+place)
+    material.diffuse_color=(.086,.265,.246,1)
+    mesh.materials.append(material)
+    obj['water']=place
+    metadata(obj,place)
+    bpy.context.collection.objects.link(obj)
+
 bpy.data.orphans_purge(do_recursive=True)
+daylight.bake()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets/town.blend'),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(root/'public/models/town.glb'),export_format='GLB',export_apply=True,export_extras=True,export_gpu_instances=True)
 route=[[138,0],[130,0],[120,0],[89,0],[89,-10],[83,-10],[84.5,-5],[84.5,-10],
@@ -334,5 +359,5 @@ route=[[138,0],[130,0],[120,0],[89,0],[89,-10],[83,-10],[84.5,-5],[84.5,-10],
        [-32,7.6],[-32,17],[-52,17]]
 stops=[['Lower town lane',0,-90],['Courtyard house',4,-96],['Main street',10,180],
        ['Citadel steps',12,-90],['Great Bath',17,0],['Great Hall',24,-132]]
-(root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops,views=catalogue.views),separators=(',',':'))+'\n')
+(root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops,views=catalogue.views,water=waters,sun=[daylight.SUN.x,daylight.SUN.z,-daylight.SUN.y]),separators=(',',':'))+'\n')
 print(len(solids),'solids',sum(math.dist(a,b) for a,b in zip(route,route[1:])),'m')

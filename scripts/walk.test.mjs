@@ -1,6 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {move,position,place,route,legs,total,speed} from '../src/walk.ts'
+import {move,position,place,route,legs,total,speed,eyeHeight} from '../src/walk.ts'
+
+import world from '../src/town.json' with { type: 'json' }
+
+test('the walking eye clears the water in both directions at the deepest tread',()=>{
+  const p=position(17)
+  for(const sign of [-1,1]) {
+    let lowest=Infinity
+    for(let i=0;i<304;i++) {
+      move(p,0,sign*.05)
+      lowest=Math.min(lowest,p.y+eyeHeight-world.water.bath[1])
+    }
+    assert.ok(lowest>.25&&lowest<.30)
+    check(p,-32,sign*7.6,7.2)
+  }
+})
 
 function check(p,x,z,y) {
   assert.ok(Math.hypot(p.x-x,p.z-z)<1e-5, JSON.stringify({p,x,z}))
@@ -41,7 +56,7 @@ test('court stairs reach the roof, guard edges and descend',()=>{
   assert.ok(p.z<start+1.1 && p.y>1)
 })
 
-test('empty Bath can be crossed on the steps and cannot be entered over the side',()=>{
+test('Bath can be crossed on the steps and cannot be entered over the side',()=>{
   const p=position(17)
   move(p,0,-7.6)
   check(p,-32,0,4.8)
