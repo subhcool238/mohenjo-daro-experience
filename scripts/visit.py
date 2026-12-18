@@ -6,11 +6,11 @@ import shutil
 import time
 from pathlib import Path
 
-from PIL import Image, ImageStat
+from PIL import Image, ImageStat, ImageChops
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/phase-3'
+OUT = ROOT / 'reports/phase-4'
 OUT.mkdir(parents=True, exist_ok=True)
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
 WORLD = json.loads((ROOT / 'src/town.json').read_text())
@@ -22,6 +22,8 @@ def check(browser, mobile):
     page = browser.new_page(viewport=dict(width=width, height=height),
                             has_touch=mobile, is_mobile=mobile)
     errors = []
+    received = set()
+    page.on('response', lambda r: received.add(r.url.split('/')[-1]) if r.ok else None)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -31,6 +33,7 @@ def check(browser, mobile):
     assert response.value.body() == (ROOT / 'public/models/town.glb').read_bytes()
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
     page.evaluate('document.fonts.ready')
+    assert {'lower.png','upper.png','course-normal.jpg','rough-normal.jpg'} <= received
     canvas = page.locator('#world')
     guide = page.locator('#guide')
     atlas = page.locator('#atlas')
@@ -53,7 +56,14 @@ def check(browser, mobile):
         im = Image.open(io.BytesIO(data)).convert('RGB')
         center = im.crop((width//5, height//3, width*4//5, height*2//3))
         stats = ImageStat.Stat(center)
-        assert stats.stddev[0] > 7 and stats.mean[0] > stats.mean[2] + 25, name
+        assert stats.stddev[0] > 7, name
+        if name.endswith('bath'):
+            # Moving sky reflections and green-blue water contrast with brick.
+            water = im.crop((int(.35*width),int(.5*height),int(.65*width),int(.70*height)))
+            count = sum(b > r+5 and g > r+5 for r,g,b in water.get_flattened_data())
+            assert count > water.width * water.height * .1, name
+        else:
+            assert stats.mean[0] > stats.mean[2] + 25, name
 
     check_stop(0)
     expect(page.locator('time')).to_have_text('3:35')
@@ -75,7 +85,7 @@ def check(browser, mobile):
             else:
                 page.keyboard.press('ArrowRight')
         expect(canvas).to_have_attribute('data-subject',key)
-        if not mobile or key in ('seal', 'pottery'):
+        if not mobile or key in ('well', 'bath', 'pottery'):
             page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
             page.screenshot(path=OUT / (('mobile-' if mobile else 'detail-') + key + '.jpg'),
                             quality=91, animations='disabled')
@@ -105,6 +115,7 @@ def check(browser, mobile):
         page.locator('#destinations button').nth(4).tap()
         check_stop(4)
         capture('mobile-bath')
+        check_water(page, width, height)
         guide.tap()
         expect(guide).to_have_attribute('aria-pressed', 'true')
         guide.tap()
@@ -123,6 +134,8 @@ def check(browser, mobile):
             # Wait for the draw following the jump before capturing.
             page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
             capture(VIEWS[i])
+            if i == 4:
+                check_water(page, width, height)
         expect(guide).to_contain_text('Walk again')
         page.keyboard.press('Space')
         page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)>136")
@@ -148,6 +161,26 @@ def check(browser, mobile):
     assert not errors, errors
     print(width, height, 'walk passed, browser errors', errors, flush=True)
     page.close()
+
+
+def check_water(page, width, height):
+    # Compare the water region at a stationary viewpoint, away from controls.
+    def pixels():
+        data = page.screenshot(clip=dict(x=int(.29*width), y=int(.47*height),
+                                         width=int(.42*width), height=int(.22*height)))
+        return Image.open(io.BytesIO(data)).convert('RGB')
+
+    still = pixels()
+    page.wait_for_timeout(480)
+    delta = ImageStat.Stat(ImageChops.difference(still, pixels()))
+    assert max(delta.mean) > .08, delta.mean
+    print('Water motion, mean absolute channel change',delta.mean,flush=True)
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_timeout(300)
+    a = pixels()
+    page.wait_for_timeout(420)
+    assert ImageChops.difference(a,pixels()).getbbox() is None
+    page.emulate_media(reduced_motion='no-preference')
 
 
 def timed_walk(browser):

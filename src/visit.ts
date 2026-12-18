@@ -267,9 +267,9 @@ async function start() {
     const dt=clamp((now-last)/1000,0,.15)
     last=now
     if(study!==-1) {
-      if(dirty) closeup()
+      if(dirty||view.animate(now)) closeup()
       dirty=false
-    } else if(!open() && (dirty||guided||keys.size||stickX||stickY||height!==p.y)) {
+    } else if(!open() && (dirty||view.animate(now)||guided||keys.size||stickX||stickY||height!==p.y)) {
       if(guided) advance(dt)
       else if(keys.size||stickX||stickY) navigate(dt)
       height+=(p.y-height)*(1-Math.exp(-dt*15))

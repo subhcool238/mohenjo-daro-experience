@@ -2,9 +2,9 @@
 
 Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-[Asset gallery and verification](reports/phase-3.md) · [Overhead plan](reports/phase-3/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+[Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-4/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
 
-![The lower town lane in the browser](reports/phase-3/lane.png)
+![Morning light in the Great Bath courtyard](reports/phase-4/bath.png)
 
 ## Explore
 
@@ -26,21 +26,25 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-3/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
+In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-4/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. The viewer needs WebGL 2.
 
 ## Generate or edit
 
 The committed models are ready to use. Preserve manual edits before regeneration. Run `npm run build` again after exporting.
 
-- `npm run surfaces` generates the four detail maps in public/surfaces/ with Python, NumPy and Pillow. The viewer loads these alongside the GLB. Blender uses the shared base materials.
-- `npm run town` reads assets/brick.blend and src/history/registry.json, then executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route, stops and inspection cameras. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. Keep all three outputs in sync.
+- `npm run surfaces` generates four colour maps and two normal maps in public/surfaces/ with Python, NumPy and Pillow. The viewer loads these alongside the GLB. Blender uses the shared base materials.
+- `npm run town` reads assets/brick.blend and src/history/registry.json, then executes [town.py](scripts/town.py) in headless Blender. It writes [town.blend](assets/town.blend), [town.glb](public/models/town.glb) and [town.json](src/town.json). The last file contains the matching solids, plan, route, stops and inspection cameras. Author geometry in metres with X east, Y up and Z south in web coordinates. The generator converts these to Blender’s Z-up axes. It also bakes two visibility maps in public/sun/ with [daylight.py](scripts/daylight.py). Regenerate and preserve these five outputs together when changing geometry or sun direction.
 - `npm run asset` executes [brick.py](scripts/brick.py) and writes assets/brick.blend and public/models/brick.glb. It creates a metric test mesh with worn edges and two packed 1024² maps. For a full rebuild run this before generating the town.
 
 [craft.py](scripts/craft.py) creates shared mesh shapes and materials. [masonry.py](scripts/masonry.py) builds architectural details. [house.py](scripts/house.py) adds domestic furnishings. [catalogue.py](scripts/catalogue.py) assigns evidence identifiers and inspection views. Blender exports linked masonry meshes with EXT_mesh_gpu_instancing. Run `npm run test:assets` to check the exported identifiers and triangle budget.
 
 ## Browser architecture
 
-Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and temporary study lighting. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
+Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and baked lighting. [water.ts](src/water.ts) animates the two exported water meshes and reuses a small planar reflection target. The operating system’s reduced-motion setting freezes the ripples. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
+
+## Lighting workflow
+
+Run `npm run surfaces`, `npm run town` and `npm run build` in the existing checkout. The second command uses Blender CPU ray queries. The map names, channels and UV convention are documented in [the Phase 4 report](reports/phase-4.md). The editable scene and GLB contain the receiver UVs and water surfaces. The browser loads the external maps, applies the morning lighting and renders reflections. A generic GLB viewer will show the base materials only.
 
 ## Deployment boundary
 

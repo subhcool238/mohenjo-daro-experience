@@ -71,3 +71,10 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 - Added two editable, level water surfaces to the model. The Bath holds 1.32 m of water and the well surface sits 0.51 m below the rim. Both levels are artistic choices. Checked the camera path down and up the tank in each direction with 0.28 m clearance at the lowest walking level.
 - Reopened the BLEND with 143 meshes, including the two water surfaces and 141 meshes with the Morning UV layer. A second isolated run reproduced the GLB, JSON, both lightmaps and both normal maps byte for byte. The GLB is 12,330,912 bytes and covers 317,426 triangles including every instance.
 - Reflection testing exposed a mismatch between the water height and exported coordinate order. Corrected the conversion and added automated mesh-height, UV, lighting and walking clearance checks. All 15 Node checks passed. Browser and motion validation in progress.
+
+### Phase 4 • Review ready, awaiting Phase 5 approval
+
+- Connected the exported lightmaps and material normals in src/render.ts. Added src/water.ts with filtered local planar reflections, depth-dependent colour, ripples near the visitor and reduced-motion support. Updated the guide to disclose the chosen water levels. Preserved worn edges, patchy surfaces and asymmetry.
+- Production build passed with a 625.20 kB shared chunk warning. The initial walk files total 18,686,323 bytes before HTTP compression. All 15 Node checks passed. Walk and brick tests passed at desktop and touch-emulated mobile sizes. Both showed water motion and pixel-identical reduced-motion frames. Checked a full browser crossing from the south steps to the north steps at 720 × 460. No browser errors.
+- Saved [Phase 4 review and captures](reports/phase-4.md), documented the build, assets, historical limits and reproducibility. The physical phone frame rate and end-to-end duration with these effects remain unmeasured. No paid services, automation, public release or video.
+- Stop here for approval before Phase 5 educational cards and spatial audio.

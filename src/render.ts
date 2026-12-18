@@ -1,14 +1,51 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { solids } from './walk'
+import { waterView } from './water'
+import world from './town.json' with { type: 'json' }
 
 const loader = new T.TextureLoader()
 async function surface(name:string) {
   const texture=await loader.loadAsync(import.meta.env.BASE_URL+'surfaces/'+name+'.jpg')
-  texture.colorSpace=T.SRGBColorSpace
+  texture.colorSpace=name.endsWith('-normal')?T.NoColorSpace:T.SRGBColorSpace
   texture.wrapS=texture.wrapT=T.RepeatWrapping
   texture.anisotropy=4
   return texture
+}
+
+// The PNG is linear data. glTF already reverses Blender's vertical UV
+// convention when exporting TEXCOORD_1. Preserve that orientation here.
+async function daylight(region:string) {
+  const map=await loader.loadAsync(import.meta.env.BASE_URL+'sun/'+region+'.png')
+  map.flipY=false
+  map.channel=1
+  map.generateMipmaps=false
+  map.minFilter=T.LinearFilter
+  return map
+}
+
+function applyBake(material:T.MeshLambertMaterial, atlas:T.Texture) {
+  material.lightMap=atlas
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <common>',`
+        #include <common>
+        #ifdef USE_INSTANCING
+          attribute float sunVisibility;
+        #endif
+      `).replace('#include <uv_vertex>',`
+        #include <uv_vertex>
+        #ifdef USE_INSTANCING
+          // Select the shaded or sunlit row in the atlas palette.
+          vLightMapUv.y=1.-(1.+2.*sunVisibility)/2048.;
+        #endif
+      `)
+    shader.fragmentShader=shader.fragmentShader
+      .replace('#include <lights_fragment_maps>',`
+        vec2 exposure=texture2D(lightMap,vLightMapUv).rg;
+        reflectedLight.directDiffuse*=exposure.r;
+        irradiance*=mix(vec3(.31,.23,.19),vec3(1.),exposure.g);
+      `)
+  }
 }
 
 // Lightweight contact shade on the two primary walking levels.
@@ -69,12 +106,15 @@ function contacts(model:T.Group, x:number,z:number,width:number,depth:number,
   soft.globalCompositeOperation='multiply'
   soft.drawImage(canvas,0,0)
   const map=new T.CanvasTexture(blur)
-  map.channel=1
+  map.channel=2
   return {map,u,v}
 }
 
 async function prepare(model:T.Group) {
-  const [brick,earth,clay,grain]=await Promise.all(['course','soil','fired','grain'].map(surface))
+  const [brick,earth,clay,grain,joints,rough,lane,mound]=await Promise.all([
+    ...['course','soil','fired','grain','course-normal','rough-normal'].map(surface),
+    daylight('lower'),daylight('upper')
+  ])
   const lower=shadeMap(0), upper=shadeMap(7.2)
   model.updateMatrixWorld()
   const mat=contacts(model,83.3,-13.15,3.4,1.7,.692,['seal','weights','ornaments','cart'])
@@ -82,15 +122,30 @@ async function prepare(model:T.Group) {
   const sample=contacts(model,132.95,1.99,.74,.37,.09,['brick'])
   model.traverse(node=>{
     if(!(node instanceof T.Mesh)) return
+    if(node.userData.water) return
     const name=node.material.name
     const g=node.geometry, p=g.attributes.position, n=g.attributes.normal
-    const uv=[],uv1=[],colors=[]
+    const uv=[],contactsUV=[],colors=[]
     const material=new T.MeshLambertMaterial({color:node.material.color,vertexColors:true})
+    if(!g.attributes.uv1) throw Error('Missing baked UVs on '+node.name)
+    applyBake(material,/^(Citadel|Great|Bath)/.test(node.name)?mound:lane)
     const level=name==='Earth'?0:name==='Ochre'&&node.name.startsWith('Citadel')?7.2:-1
     const masonry=['Brick','Ochre','Clay','Light','Base','Paving','Coping'].includes(name)
     const wood=['Beam','Board','Bark','Door','Lash','Reed'].includes(name)
     const loose=name==='Earth'||name==='Dust'||name==='Ridge'
     const unit=node instanceof T.InstancedMesh
+    if(unit) {
+      const values=new Float32Array(node.count)
+      const transform=new T.Matrix4()
+      for(let i=0;i<node.count;i++) {
+        node.getMatrixAt(i,transform)
+        const key=transform.elements.slice(12,15).map(v=>Math.round(v*1000)).join(',')
+        const value=node.userData.visibility?.[key]
+        if(value!==0 && value!==1) throw Error('Missing instance sunlight at '+key)
+        values[i]=value
+      }
+      g.setAttribute('sunVisibility',new T.InstancedBufferAttribute(values,1))
+    }
     const small=['cart','weights','seal','ornaments','brick'].includes(node.userData.inspect)
     const mask=node.name.startsWith('CourtBench_')?mat:
       node.name.startsWith('Courtyard')&&name==='Paving'?pots:
@@ -98,9 +153,13 @@ async function prepare(model:T.Group) {
     if(mask) material.aoMap=mask.map
     if (level>=0) {
       material.aoMap=level===0?lower:upper
-      material.aoMap.channel=1
+      material.aoMap.channel=2
     }
     material.map=masonry?brick:wood?grain:loose?earth:clay
+    if(!unit && !['Ridge','Distant','Deep','Shadow'].includes(name)) {
+      material.normalMap=masonry?joints:rough
+      material.normalScale.setScalar(masonry ? .82 : wood ? .32 : loose ? .58 : .38)
+    }
     const v=new T.Vector3()
     for(let i=0;i<p.count;i++) {
       v.fromBufferAttribute(p,i).applyMatrix4(node.matrixWorld)
@@ -111,40 +170,41 @@ async function prepare(model:T.Group) {
       const vertical=horizontal?v.z:v.y
       // Use 2:1 paving modules on horizontal surfaces, 4:1 courses on walls.
       uv.push(u/scale,vertical/scale*(masonry&&horizontal ? .5 : 1))
-      if(mask) uv1.push(mask.u(v.x),1-mask.v(v.z))
-      else uv1.push((v.x+100)/256,1-(v.z+40)/128)
+      if(mask) contactsUV.push(mask.u(v.x),1-mask.v(v.z))
+      else contactsUV.push((v.x+100)/256,1-(v.z+40)/128)
       const y=v.y-(v.x<=0?7.2:0)
       const base=unit||small||horizontal?1:.76+.24*Math.min(1,Math.max(0,y/2.2))
       const shade=base*(node.userData.inspect==='pottery' ? .69+.31*Math.min(1,(y-.08)*5) : 1)
       colors.push(shade,shade,shade)
     }
     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-    g.setAttribute('uv1',new T.Float32BufferAttribute(uv1,2))
+    g.setAttribute('uv2',new T.Float32BufferAttribute(contactsUV,2))
     g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
     node.material=material
-    node.receiveShadow=true
-    node.castShadow=name!=='Earth'&&name!=='Ridge'
+
   })
 }
 
 export async function createView(canvas:HTMLCanvasElement) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
-  renderer.shadowMap.enabled=true
-  renderer.shadowMap.type=T.PCFSoftShadowMap
-  renderer.shadowMap.autoUpdate=false
   const camera=new T.PerspectiveCamera(66,1,.04,340)
   const scene=new T.Scene()
-  scene.fog=new T.FogExp2(0xffe3bb,.013)
+  scene.fog=new T.FogExp2(0xfce4c3,.015)
   const {scene:model}=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'models/town.glb')
   await prepare(model)
   scene.add(model)
-  const sun=new T.DirectionalLight(0xffe3b6,2.62)
-  sun.castShadow=true
-  sun.shadow.mapSize.set(2048,2048)
-  Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:1,far:145})
-  sun.shadow.normalBias=.018
-  sun.shadow.bias=-.00016
-  scene.add(sun,sun.target,new T.HemisphereLight(0xfff5e8,0xffd6be,1.61))
+  const sun=new T.DirectionalLight(0xffd6a1,4.28)
+  sun.position.fromArray(world.sun)
+  scene.add(sun,sun.target,new T.HemisphereLight(0xe4eeff,0xffd1a7,1.88))
+  const water=waterView(renderer,scene,camera)
+  const disc=new T.Vector3()
+  function sky(pitch:number) {
+    const horizon=50+pitch*75
+    const base='linear-gradient(#81acc0 '+(horizon-58)+'%, #f3e1c7 '+(horizon-9)+'%, #ffebc8 '+horizon+'%)'
+    disc.copy(sun.position).add(camera.position).project(camera)
+    const glow=disc.z<1?'radial-gradient(circle at '+((disc.x+1)*50)+'% '+((1-disc.y)*50)+'%, #fffdf2 0.55vh, #fff4cbeb 0.72vh, #ffdf9980 6vh, transparent 42vh), ':''
+    canvas.style.background=glow+base
+  }
   function resize() {
     camera.aspect=canvas.clientWidth/canvas.clientHeight
     camera.fov=camera.aspect<1?79:66
@@ -164,7 +224,7 @@ export async function createView(canvas:HTMLCanvasElement) {
        Math.abs(hit.point.z)<6.5) return 'bath'
     return hit.object.userData.inspect
   }
-  return {resize,pick,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false) {
+  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false) {
     const fov=study?(camera.aspect<1?86:53):(camera.aspect<1?79:66)
     const near=study ? .004 : .04
     if(camera.fov!==fov || camera.near!==near) {
@@ -174,12 +234,8 @@ export async function createView(canvas:HTMLCanvasElement) {
     }
     camera.position.set(x,y,z)
     camera.rotation.set(pitch,-yaw,0,'YXZ')
-    if(!sun.shadow.map || sun.target.position.distanceToSquared(camera.position)>36) {
-      sun.target.position.copy(camera.position)
-      sun.position.copy(camera.position).add(new T.Vector3(52,36,31))
-      renderer.shadowMap.needsUpdate=true
-    }
-    canvas.style.background='linear-gradient(#83aec1 '+(2+pitch*75)+'%, #fff0cf '+(51+pitch*75)+'%)'
+    water.update(study)
+    sky(pitch)
     renderer.render(scene,camera)
   }}
 }
