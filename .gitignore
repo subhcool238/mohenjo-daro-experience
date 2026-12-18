@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.npm/
+*.blend[0-9]*
+__pycache__/
