@@ -1,0 +1,23 @@
+{
+  "name": "mohenjo-daro-experience",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "asset": "blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/brick.py",
+    "dev": "vite --base ./",
+    "build": "tsc --noEmit && vite build --base ./",
+    "preview": "vite preview --base ./",
+    "test": "python3 scripts/smoke.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
