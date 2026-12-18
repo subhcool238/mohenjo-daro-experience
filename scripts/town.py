@@ -1,25 +1,30 @@
-"""Phase 2 massing study. Author in metres, X east, Z south, Y up (web axes)."""
+"""Mohenjo-daro architectural model. Author in metres, X east, Z south, Y up (web axes)."""
 import json
 import math
 from pathlib import Path
 import random
 from collections import defaultdict
 import bpy
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import craft, house, masonry, catalogue
 
 root = Path(__file__).resolve().parents[1]
 rng = random.Random(138)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.unit_settings.system = 'METRIC'
 bpy.context.preferences.filepaths.save_version = 0
-# Flat palette. The viewer adds a temporary scale grid for reading masonry.
+# Shared matte materials. The viewer adds the procedural surface maps.
 colors = dict(Brick='c18158', Ochre='d19b70', Clay='b87451', Light='dbab7d',
               Coping='dda776', Base='ad6846', Earth='ddb686', Paving='d69c6c',
               Beam='70442e', Door='905a39', Deep='55382b', Channel='835039',
               Distant='c08f65', Ridge='b19b86')
+colors.update(craft.palette)
 mats = {}
 for name, code in colors.items():
     m = bpy.data.materials.new(name)
     m.diffuse_color = [pow(n/255, 2.2) for n in bytes.fromhex(code)] + [1]
+    m.roughness = .92
     mats[name] = m
 
 groups = defaultdict(list)
@@ -41,8 +46,9 @@ def box(x,z,X,Z,b,t,mat='Brick',solid=True,draw=True):
 
 def wall(x,z,X,Z,h,b=0,mat='Brick'):
     box(x,z,X,Z,b,b+h,mat)
-    box(x-.025,z-.025,X+.025,Z+.025,b+h,b+h+.12,'Coping',False)
-    if h>2:
+    if zone!='Lane' or b>0:
+        box(x-.025,z-.025,X+.025,Z+.025,b+h,b+h+.12,'Coping',False)
+    if h>2 and zone not in ('Lane','Main street'):
         box(x-.02,z-.02,X+.02,Z+.02,b,b+.28,'Base',False)
 
 
@@ -53,6 +59,11 @@ def block(x,z,X,Z,h=None,far=False):
         box(x+1,z+1,X-1,Z-1,h,h+1.2,'Ochre',False)
         return
     wall(x,z,X,Z,h,mat=rng.choice(['Ochre','Clay','Brick','Light']))
+    if zone=='Main street' and x==69.75:
+        masonry.parapet(x+.05,z,x+.17,Z,h+.12,True)
+        for i in range(math.ceil(z)+1,int(Z)):
+            length = .24+.14*math.sin(i*4.1)
+            box(x-length,i-.08,x+.1,i+.08,h-.46,h-.29,'Beam',False)
     if rng.random()<.64 and min(X-x,Z-z)>4:
         wall(x+1.1,z+1,X-1,Z-1.8,rng.uniform(1,2.35),h+.12,'Ochre')
 
@@ -92,15 +103,19 @@ for side in (-1,1):
         else:
             block(a,z,b,Z,h)
         if b-a>6:
-            portal(a+(b-a)*.57,side*w,-side)
+            portal(masonry.doorway(a,b,side),side*w,-side)
             # Repeated projecting roof timbers and high ventilation recesses.
             for i in range(math.ceil(a)+1,int(b)):
-                box(i-.08,side*w-.29,i+.08,side*w+.29,h-.52,h-.36,'Beam',False)
+                if (i+side)%11:
+                    reach=.29+.102*math.sin(i*3.71+side)
+                    offset=.068*math.cos(i*5.12)
+                    box(i+offset-.08,side*w-reach,i+offset+.08,side*w+reach,h-.52,h-.36,'Beam',False)
             if b-a>8:
                 for i in [a+1.4,b-1.6]:
                     box(i,side*w-.04,i+.53,side*w+.04,h-1.21,h-.79,'Deep',False)
 # Border at end of the house.
 wall(69.75,-18,70,-1.55,3.5)
+zone='Covered drain'
 for start,end,d in [(70,123,.88),(123,142,1.9)]:
     box(start,d,end,d+.6,0,.038,'Channel',False)
     for i in range(start,end):
@@ -109,7 +124,7 @@ for start,end,d in [(70,123,.88),(123,142,1.9)]:
                 box(i,edge,i+1,edge+.1,.038,.12,'Base')
         else:
             for j in (0,.5):
-                box(i+j,d,i+j+.482,d+.6,.038,.09,'Paving' if i%3 else 'Coping')
+                box(i+j,d,i+j+.482,d+.6,.038,.09,'BronzeClay' if i%3 else 'PaleUnit')
 box(122.95,1.48,123.55,1.9,0,.09,'Paving')
 
 zone='Street well'
@@ -121,8 +136,8 @@ def ring(r,R,y,Y,count,mat):
             for h in (y,Y) for angle,rad in [(a,r),(b,r),(b,R),(a,R)]])
 
 ring(.01,1.55,0,.10,24,'Paving')
-ring(.67,1.05,.10,.94,24,'Brick')
-ring(.63,1.1,.94,1.08,24,'Coping')
+ring(.695,1.025,.10,.94,24,'Joint')
+ring(.65,1.08,.94,1.065,24,'Joint')
 ring(.001,.68,.10,.12,24,'Deep')
 solids.append([wx-1.04,wz-1.04,wx+1.04,wz+1.04,0,1.08])
 for x in [wx-.94,wx+.94]:
@@ -223,7 +238,9 @@ for x in (-38.7,-25.9):
 for z in [-11,-6,0,6,11]:
     wall(-44.4,z,-41.1,z+.48,3,H)
     wall(-22.9,z,-19.6,z+.48,3,H)
+zone='Bath floor'
 box(-35.5,-6,-28.5,6,0,H-2.4,'Base',True,False)
+zone='Great Bath'
 for side in (-1,1):
     for i in range(13):
         d=6-i*.26
@@ -257,6 +274,40 @@ for i in range(64):
     x,z=30+math.cos(a)*238,math.sin(a)*215
     box(x-16,z-16,x+16,z+16,0,rng.uniform(8,21),'Ridge',False)
 
+registry = json.loads((root/'src/history/registry.json').read_text())
+def metadata(obj, part):
+    catalogue.annotate(obj, part, registry)
+
+masonry.lane()
+masonry.well()
+masonry.street()
+masonry.bath()
+house.build(solids)
+craft.emit(metadata)
+# Use a lighter copy of the previously modelled, chipped 4:2:1 specimen.
+with bpy.data.libraries.load(str(root/'assets/brick.blend')) as (available, chosen):
+    chosen.meshes = ['Brick_4x2x1']
+sample = bpy.data.objects.new('Loose_fired_brick',chosen.meshes[0])
+sample.data.materials.clear()
+sample.data.materials.append(mats['Rust'])
+sample.data.uv_layers.remove(sample.data.uv_layers.active)
+sample.modifiers.new('Reduce for street view','DECIMATE').ratio=.24
+sample.location = (133.32,-2.17,.125)
+sample.rotation_euler.z = .38
+metadata(sample,'brick')
+bpy.context.collection.objects.link(sample)
+# Blender's GPU instancing exporter groups siblings sharing one mesh.
+holders = {}
+for mesh in craft.linked.values():
+    metadata(mesh, 'Masonry')
+    parent = bpy.data.objects.new('Course_'+mesh.name, None)
+    metadata(parent, 'Masonry')
+    bpy.context.collection.objects.link(parent)
+    holders[mesh] = parent
+for obj in bpy.data.objects:
+    if obj.data in holders:
+        obj.parent = holders[obj.data]
+
 for (section,material),blocks in groups.items():
     vs,fs=[],[]
     for vertices in blocks:
@@ -266,15 +317,22 @@ for (section,material),blocks in groups.items():
     mesh.from_pydata(vs,[],fs)
     mesh.materials.append(mats[material])
     obj=bpy.data.objects.new(mesh.name,mesh)
+    focus = {'Street well':'well','Great Bath':'bath','Great Hall':'foundation'}.get(section,section)
+    if section=='Bath floor':
+        focus='bath'
+    if section=='Covered drain':
+        focus='drain'
+    metadata(obj,focus)
     bpy.context.collection.objects.link(obj)
 
+bpy.data.orphans_purge(do_recursive=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets/town.blend'),compress=True)
-bpy.ops.export_scene.gltf(filepath=str(root/'public/models/town.glb'),export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=str(root/'public/models/town.glb'),export_format='GLB',export_apply=True,export_extras=True,export_gpu_instances=True)
 route=[[138,0],[130,0],[120,0],[89,0],[89,-10],[83,-10],[84.5,-5],[84.5,-10],
        [73,-10],[73,0],[65,0],[65,37],[16,37],[0,37],[-10,37],[-10,17],
        [-32,17],[-32,7.6],[-27,7.6],[-27,-7.6],[-37,-7.6],[-37,7.6],
        [-32,7.6],[-32,17],[-52,17]]
 stops=[['Lower town lane',0,-90],['Courtyard house',4,-96],['Main street',10,180],
        ['Citadel steps',12,-90],['Great Bath',17,0],['Great Hall',24,-132]]
-(root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops),separators=(',',':'))+'\n')
+(root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops,views=catalogue.views),separators=(',',':'))+'\n')
 print(len(solids),'solids',sum(math.dist(a,b) for a,b in zip(route,route[1:])),'m')

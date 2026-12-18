@@ -8,11 +8,13 @@
     "dev": "vite --base ./",
     "build": "tsc --noEmit && vite build --base ./",
     "preview": "vite preview --base ./",
-    "test": "npm run test:history && npm run test:walk && npm run test:brick",
+    "test": "npm run test:history && npm run test:assets && npm run test:walk && npm run test:brick",
     "test:history": "node --test scripts/history.test.mjs",
     "town": "blender -b --factory-startup -t 4 --python-exit-code 1 -P scripts/town.py",
     "test:brick": "python3 scripts/smoke.py",
-    "test:walk": "node --test scripts/walk.test.mjs && python3 scripts/visit.py"
+    "test:walk": "node --test scripts/walk.test.mjs && python3 scripts/visit.py",
+    "surfaces": "python3 scripts/surfaces.py",
+    "test:assets": "node --test scripts/assets.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

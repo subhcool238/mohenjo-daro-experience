@@ -47,3 +47,13 @@
 - Adjusted touch control spacing for small phones and narrow tablets. Verified spacing at five additional viewport sizes. Rebuilt and reran all five movement checks and the desktop and mobile walk tests successfully. No physical-device measurements.
 - Saved [the review report](reports/phase-2.md), [overhead plan](reports/phase-2/plan.png), six desktop viewpoints and two touch viewport captures. Updated README and asset credits. The original brief remains unchanged.
 - The route is a historical composite. Other houses are exterior blocks, the tank is dry and shading is temporary. Stop for owner approval of the spatial layout before Phase 3 detailed modelling. No publishing, paid services or build automation enabled.
+
+## Phase 3 • Approved with a visual correction
+
+The owner approved the spatial layout and asked for a rougher, more realistic city. Carry this through to the final video. Retain coarse surfaces, construction tolerances, uneven roof edges, isolated breakage and repairs in close shots and long views. Preserve the sense of an inhabited settlement. Damage locations and finishes are artistic choices. The original brief is preserved. Only asset production is in scope here.
+
+### Asset production and reproducibility
+
+- Extended scripts/town.py with craft.py, masonry.py, house.py and catalogue.py. Added irregular parapets and repairs, individual well wedges and rope, reed shade, worn treads, edge-laid tank paving, a sloping washing area and the household collection. Reused a reduced copy of the original editable brick. Added reconstruction metadata and verified claim identifiers to the meshes. The GLB contains ten object identifiers and the separate foundation.
+- Reopened assets/town.blend with Blender 4.3.2. The scene contains 4,139 objects and 141 meshes. A second generation in a separate directory reproduced the GLB, town.json and four procedural surface maps byte for byte. The 7,353,812-byte GLB has 317,258 triangles including all 3,998 GPU instances in nine shared groups. Both asset tests and all five navigation tests passed, including a 225,631-position grid check.
+- Generated fired clay, soil, wood grain and masonry detail with scripts/surfaces.py. These are diffuse detail maps for inspection. Lighting, water and the final video remain separate phases. Browser validation is in progress.
