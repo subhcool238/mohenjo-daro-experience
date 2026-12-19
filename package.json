@@ -14,7 +14,7 @@
     "test:brick": "python3 scripts/smoke.py",
     "test:walk": "node --test scripts/walk.test.mjs && python3 scripts/visit.py",
     "surfaces": "python3 scripts/surfaces.py",
-    "test:assets": "node --test scripts/assets.test.mjs"
+    "test:assets": "node --test scripts/assets.test.mjs scripts/access.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

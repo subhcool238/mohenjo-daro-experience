@@ -1,6 +1,8 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { solids } from './walk'
+import { identify } from './picking'
+import { visibility } from './visibility'
 import { waterView } from './water'
 import world from './town.json' with { type: 'json' }
 
@@ -205,15 +207,28 @@ async function prepare(model:T.Group) {
   })
 }
 
+async function loadTown() {
+  const loader=new GLTFLoader()
+  const path=import.meta.env.BASE_URL+'models/'
+  if(import.meta.env.DEV || typeof DecompressionStream==='undefined') {
+    return loader.loadAsync(path+'town.glb')
+  }
+  const response=await fetch(path+'town.pack')
+  if(!response.ok || !response.body) throw Error('Missing compressed town')
+  const raw=response.body.pipeThrough(new DecompressionStream('gzip'))
+  return loader.parseAsync(await new Response(raw).arrayBuffer(),path)
+}
+
 export async function createView(canvas:HTMLCanvasElement) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   const camera=new T.PerspectiveCamera(66,1,.04,340)
   const scene=new T.Scene()
   const haze=new T.FogExp2(0xf5e3cd,.012)
   scene.fog=haze
-  const {scene:model}=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'models/town.glb')
+  const {scene:model}=await loadTown()
   await prepare(model)
   scene.add(model)
+  const cull=visibility(model)
   const sun=new T.DirectionalLight(0xffdcaf,4.15)
   sun.position.fromArray(world.sun)
   scene.add(sun,sun.target,new T.HemisphereLight(0xe4eeff,0xffd1a7,1.88))
@@ -226,29 +241,32 @@ export async function createView(canvas:HTMLCanvasElement) {
     const glow=disc.z<1?'radial-gradient(circle at '+((disc.x+1)*50)+'% '+((1-disc.y)*50)+'%, #fffdf2 0.55vh, #fff4cbeb 0.72vh, #ffdf9980 6vh, transparent 42vh), ':''
     canvas.style.background=glow+base
   }
+  const pixels=matchMedia('(pointer: coarse)').matches?820000:2400000
+  let quality=1
+  function resolution(scale:number) {
+    quality=scale
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    const ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(pixels/(w*h)))
+    renderer.setSize(Math.round(w*ratio*scale),Math.round(h*ratio*scale),false)
+  }
   function resize() {
     camera.aspect=canvas.clientWidth/canvas.clientHeight
     camera.fov=camera.aspect<1?79:66
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
-    renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
+    resolution(1)
   }
   resize()
+  const subject=identify(model)
   const ray=new T.Raycaster()
   function pick(x:number,y:number):string|undefined {
     ray.setFromCamera(new T.Vector2(2*x/canvas.clientWidth-1,1-2*y/canvas.clientHeight),camera)
     ray.far=14
-    const hit=ray.intersectObject(model,true)[0]
-    if(!hit) return
-    // Some steps and coping blocks are GPU instances shared between zones.
-    if(hit.object instanceof T.InstancedMesh && hit.point.x< -28 && hit.point.x> -36 &&
-       Math.abs(hit.point.z)<6.5) return 'bath'
-    return hit.object.userData.inspect
+    return subject(ray.intersectObject(model,true)[0])
   }
-  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false) {
+  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false,scale=1) {
+    if(quality!==scale) resolution(scale)
     const aerial=y>35
     haze.density=aerial?.0037:.012
-    model.children.forEach(child=>{if(child.name.startsWith('Surroundings_Ridge')) child.visible=!aerial})
     const fov=study?(camera.aspect<1?86:53):(camera.aspect<1?79:66)
     const near=study ? .004 : .04
     if(camera.fov!==fov || camera.near!==near) {
@@ -258,7 +276,8 @@ export async function createView(canvas:HTMLCanvasElement) {
     }
     camera.position.set(x,y,z)
     camera.rotation.set(pitch,-yaw,0,'YXZ')
-    water.update(study,aerial)
+    cull(camera,aerial)
+    water.update(study,aerial,scale)
     sky(pitch)
     renderer.render(scene,camera)
   }}

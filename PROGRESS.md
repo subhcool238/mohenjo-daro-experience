@@ -97,3 +97,11 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 
 - Replaced a missing font glyph on outbound links with a drawn arrow and added new-tab announcements. Rebuilt, reran all 17 Node tests and rechecked all eleven panels on desktop and touch emulation. The revised captures use reduced motion. The initial walk files total 20,401,102 bytes before HTTP compression.
 - Physical device frame rate, speaker listening, screen reader testing and a timed browser traversal of this revision remain unverified. No new services, public release, paid tools, automation or final video. Stop for owner approval before Phase 6.
+
+## Phase 6 · Approved, rendering and loading
+
+- Measured the Phase 5 production build in a separate local server. At 480 × 300 the entrance submitted 385,686 triangles across 145 WebGL calls. The nine brick batches were large enough to intersect the camera frustum from almost everywhere.
+- Added src/visibility.ts to compact per-camera transforms with their baked sunlight data, and to hide distant details. Added src/quality.ts for bounded moving resolution with full still quality and a smaller moving reflection target. Kept the aerial overview and the exported geometry. Subdivided the guided simulation on slow frames and paused it on hidden tabs.
+- Vite now packs the original GLB losslessly using Node gzip. The browser uses DecompressionStream when available and loads the original GLB otherwise. The packed file measures 2,335,839 bytes against 13,432,148 bytes raw. Browser tests compare the decoded bytes to the Blender export.
+- On the same local software renderer the revised entrance submitted 148,944 triangles across 77 calls. At the six stops the reduction was 59–82%. A short 14-frame lane sample moved from 2.74 to 6.84 FPS. This is a SwiftShader sample with adaptive resolution. The 30 FPS phone target remains unverified.
+- A walking-height ray test found that the opening in a bangle hit the reed mat. Added a small selection margin on the display surface only, while preserving occlusion. A ray to every card now resolves from a reachable eye position. The 21 Node checks passed. Browser, mobile and timed validation are in progress.

@@ -143,7 +143,7 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
   })
   if(surfaces.size!==2) throw Error('Missing water geometry')
 
-  function update(study:boolean,aerial:boolean) {
+  function update(study:boolean,aerial:boolean,scale:number) {
     const now=performance.now()
     seconds.value=reduced.matches?0:now*.001
     lastDraw=now
@@ -166,6 +166,11 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
           }
           lastStep.copy(here)
         }
+      }
+      const width=scale<.8?size/2:size
+      if(target.width!==width) {
+        target.setSize(width,width)
+        previousBasin=undefined
       }
       // The same projected image remains valid while the eye is still.
       if(previousBasin!==key || previousProjection!==eye.projectionMatrix.elements[0] ||

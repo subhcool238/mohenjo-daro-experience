@@ -1,5 +1,6 @@
 import world from './town.json' with { type: 'json' }
 import {installSound} from './sound'
+import {movingQuality} from './quality'
 import {exhibit} from './exhibit'
 import {createView} from './render'
 import {plan} from './plan'
@@ -178,6 +179,7 @@ function clearInput() {
   el('stick').firstElementChild!.removeAttribute('style')
 }
 window.addEventListener('blur',()=>{clearInput();stop()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden) {clearInput();stop()}})
 for(const [id,dialog] of [['map',atlas],['help',info]] as const) {
   el(id).onclick=()=>{stop();clearInput();updateHud();dialog.showModal()}
   dialog.querySelector('button')!.onclick=()=>dialog.close()
@@ -297,12 +299,18 @@ async function start() {
     view.draw(eyeX,eyeY,eyeZ,heading,pitch,true)
   }
   window.onresize=()=>{view.resize();dirty=true}
-  let last=performance.now()
+  const quality=movingQuality()
+  let moving=false, last=performance.now()
   let listener={...p,yaw}
   function frame(now:number) {
-    const dt=clamp((now-last)/1000,0,.15)
+    const elapsed=now-last
+    const dt=clamp(elapsed/1000,0,.15)
     last=now
     const oldX=p.x,oldZ=p.z
+    const wasMoving=moving
+    moving=!!(guided||keys.size||stickX||stickY)
+    if(wasMoving&&!moving) dirty=true
+    const scale=quality(wasMoving?elapsed:0,moving)
     if(aerial) {
       if(dirty) {
         const yaw=-.24+angle, pitch=-1.08+tilt
@@ -315,12 +323,21 @@ async function start() {
       if(dirty||view.animate(now)) closeup()
       dirty=false
     } else if(!open() && (dirty||view.animate(now)||guided||keys.size||stickX||stickY||height!==p.y)) {
-      if(guided) advance(dt)
+      if(guided) {
+        // Preserve metre-per-second timing across slow frames. Limit turn and
+        // collision integration to small intervals, and pause on tab changes.
+        let remaining=clamp(elapsed/1000,0,1.5)
+        while(remaining>0 && guided) {
+          const step=Math.min(remaining,1/30)
+          advance(step)
+          remaining-=step
+        }
+      }
       else if(keys.size||stickX||stickY) navigate(dt)
       height+=(p.y-height)*(1-Math.exp(-dt*15))
       if(Math.abs(p.y-height)<.001) height=p.y
       listener={...p,yaw}
-      view.draw(p.x,height+eyeHeight,p.z,yaw,pitch)
+      view.draw(p.x,height+eyeHeight,p.z,yaw,pitch,false,scale)
       updateHud()
       dirty=false
     }
