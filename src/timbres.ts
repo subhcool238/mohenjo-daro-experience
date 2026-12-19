@@ -1,6 +1,6 @@
 // Original mono waveforms at 24 kHz. Short decays make the percussion,
 // longer grains overlap for the outdoor and water beds.
-export function timbres(ctx:AudioContext) {
+export function timbres(ctx:BaseAudioContext) {
   const rate=24000, tau=2*Math.PI
   let seed=138
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/walk.css">
+  <title>Mohenjo-daro · A morning in the city</title>
+  <style>
+    body {background:#221c17;display:grid;place-items:center;height:100dvh}
+    canvas {width:min(100vw,56.25dvh);aspect-ratio:9/16}
+    footer {position:fixed;bottom:3vh;display:flex;gap:10px}
+    footer a,footer button {color:#fff7e8;background:#221c17ce;padding:0 16px;border-radius:24px;display:flex;align-items:center}
+  </style>
+</head>
+<body>
+  <canvas id="film" aria-label="A reconstructed morning around 2500 BCE, from the lower town to the Great Bath"></canvas>
+  <footer><a href="./">Walk the city</a><button disabled>Loading…</button></footer>
+  <script type="module" src="./src/reel.ts"></script>
+</body>
+</html>

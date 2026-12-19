@@ -234,7 +234,7 @@ def check(browser, mobile):
         assert pose()[4] > start[4]
         page.keyboard.press('h')
         expect(page.locator('#info')).to_be_visible()
-        page.locator('#info a').click()
+        page.locator('#info a[href*=brick]').click()
         page.wait_for_selector('canvas[data-model="MD_000_TestBrick"]')
         page.locator('.brand').click()
         page.wait_for_selector('#world[data-ready=true]', timeout=60000)

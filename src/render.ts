@@ -263,11 +263,11 @@ export async function createView(canvas:HTMLCanvasElement) {
     ray.far=14
     return subject(ray.intersectObject(model,true)[0])
   }
-  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false,scale=1) {
+  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false,scale=1,filmTime?:number) {
     if(quality!==scale) resolution(scale)
     const aerial=y>35
     haze.density=aerial?.0037:.012
-    const fov=study?(camera.aspect<1?86:53):(camera.aspect<1?79:66)
+    const fov=filmTime!==undefined?64:study?(camera.aspect<1?86:53):(camera.aspect<1?79:66)
     const near=study ? .004 : .04
     if(camera.fov!==fov || camera.near!==near) {
       camera.near=near
@@ -277,7 +277,7 @@ export async function createView(canvas:HTMLCanvasElement) {
     camera.position.set(x,y,z)
     camera.rotation.set(pitch,-yaw,0,'YXZ')
     cull(camera,aerial)
-    water.update(study,aerial,scale)
+    water.update(study,aerial,scale,filmTime)
     sky(pitch)
     renderer.render(scene,camera)
   }}

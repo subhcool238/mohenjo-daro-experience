@@ -143,9 +143,9 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
   })
   if(surfaces.size!==2) throw Error('Missing water geometry')
 
-  function update(study:boolean,aerial:boolean,scale:number) {
+  function update(study:boolean,aerial:boolean,scale:number,filmTime?:number) {
     const now=performance.now()
-    seconds.value=reduced.matches?0:now*.001
+    seconds.value=filmTime??(reduced.matches?0:now*.001)
     lastDraw=now
     eye.updateMatrixWorld()
     frustum.setFromProjectionMatrix(pv.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))

@@ -4,7 +4,7 @@ import type {Position} from './walk'
 
 type Pose=Position & {yaw:number}
 
-function soundscape(ctx:AudioContext) {
+export function soundscape(ctx:BaseAudioContext) {
   const clips=timbres(ctx)
   const gain=(to:AudioNode,value=1)=>{
     const bus=ctx.createGain()
