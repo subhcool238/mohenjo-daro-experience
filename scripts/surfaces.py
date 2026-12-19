@@ -32,10 +32,10 @@ y,x=np.indices((size,size),dtype='float32')
 grit = noise(760)*.48 + noise(370)*.53 + noise(size)*.37
 clay = noise(72)*.4 + noise(145)*.31 + noise(310)*.36
 fines = noise(12)*.5 + noise(37)*.32 + noise(8)*.47
-Y = (y+1.66*noise(16,60)+1.03*clay+.52*grit)/32
+Y = (y+3.1*noise(12,48)+2.7*noise(6)+1.03*clay+.52*grit)/32
 row = np.floor(Y).astype(int)%64
-X = (x+3.8*noise(22)+2.0*clay+.86*grit)/128 + (row%2)*.5
-joints = random.uniform(-.091,.091,(64,16))
+X = (x+5.8*noise(22)+2.0*clay+.86*grit)/128 + (row%2)*.5
+joints = random.uniform(-.13,.13,(64,16))
 col = np.floor(X+.5).astype(int)%16
 dx = (X-np.floor(X+.5)-joints[row,col])*128
 col = (col-(dx<0))%16
@@ -47,22 +47,22 @@ centre = ((X+.5)%1-.5)*128 - 2*clay
 edge = np.where(split,np.minimum(edge,abs(centre)),edge)
 colour = random.normal(0,1,(64,16,2))[row,col,(split & (centre>0)).astype(int)]
 age = noise(48)*.47+noise(94)*.32+grit*.31
-chips = np.maximum(0,-age-.32)*6.3
+chips = np.maximum(0,-age-.24)*7.6
 height = np.clip((edge-1.4-chips+grit*.42+clay*.75)/3.8,0,1)
 salt = np.maximum(0,fines+.5*clay-.81)
 pores = np.maximum(0,-grit-.84)
-brick = 219+18*colour+11*clay+10*grit+fines*13-33*pores
-mortar = 150+fines*21+grit*13+14*clay
+brick = 223+24*colour+14*clay+14*grit+fines*13-33*pores
+mortar = 119+fines*21+grit*13+14*clay
 silt = np.clip(noise(7)*.47+age*.33-.24,0,1)
-surface = mortar+(brick-mortar)*height + relief(height)*30
-save('course',surface*(1-silt)+(216+16*clay+grit*15)*silt+salt*17,
-     (1-height)*26+colour*7+noise(18)*7+salt*27+silt*20)
+surface = mortar+(brick-mortar)*height + relief(height)*43
+save('course',surface*(1-silt)+(196+16*clay+grit*15)*silt+salt*17,
+     (1-height)*26+colour*13+noise(18)*7+salt*27+silt*20)
 size=1024
 dust = noise(6)*.48+noise(16)*.42+noise(57)*.27
 grain = noise(240)*.62+noise(560)*.4+noise(size)*.42
 stone = np.clip((noise(116)*.6+grain*.47-.95)*2,0,1)
-save('soil',215+dust*19+grain*17-59*stone+relief(stone)*48+noise(83)*6,9*dust)
-save('fired',221+grain*14+dust*11+noise(46)*7-32*np.maximum(0,grain-1),dust*7)
+save('soil',211+dust*22+grain*21-59*stone+relief(stone)*48+noise(83)*6,9*dust)
+save('fired',219+grain*24+dust*16+noise(46)*7-32*np.maximum(0,grain-1),dust*7)
 fibre = noise(170,6)*.77+noise(440,17)*.56+noise(83,3)*.49
 save('grain',212+fibre*19+dust*12+grain*8-48*np.maximum(0,-fibre-1.33),fibre*7)
 

@@ -73,3 +73,25 @@ export function place(i:number, fraction=0) {
   if(i<legs.length) move(p,legs[i].dx*fraction,legs[i].dz*fraction)
   return p
 }
+
+// Six short, independent passages. Cut between places without crossing walls.
+// Endpoint X/Z, final heading in degrees, opening and closing pitch in radians.
+export const passages=[
+  [130.72,0,-33,-.085,-.47],
+  [125.57,.61,-175,-.19,-.76],
+  [81.7,-10,-131,-.13,-.48],
+  [85.49,-11.33,10,-.40,-.83],
+  [-27.28,7.6,-32,-.32,-.38],
+  [-57,17,-154,-.10,-.14],
+]
+export const secondsPerStop=7
+export const duration=secondsPerStop*stops.length
+export function passage(i:number,seconds:number) {
+  const [,at,heading]=stops[i]
+  const start=position(at)
+  const [x,z,end,tilt,finish]=passages[i]
+  const t=Math.min(1,Math.max(0,seconds/secondsPerStop))
+  const pan=t*t*(3-2*t)
+  return {x:start.x+(x-start.x)*t,z:start.z+(z-start.z)*t,
+    yaw:(heading+(end-heading)*pan)*Math.PI/180,pitch:tilt+(finish-tilt)*pan}
+}

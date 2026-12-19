@@ -62,29 +62,65 @@ def ornaments(x,y,z):
         r=.034+i*.004
         turn('ornaments',['Faience','Rust','Bone'][i],x,y+i*.011,z,
              [(r,0),(r+.007,0),(r+.009,.005),(r+.007,.011),(r,.011),(r-.001,.005),(r,0)],44)
-    for i in range(26):
-        a=tau*i/26
-        u,v=x+.11+.055*cos(a),z+.046*sin(a)
-        r=.0047 if i%2 else .0056
-        turn('ornaments',['Carnelian','Carnelian','Faience','Bone'][i%4],u,y,v,
-             [(.001,0),(r*.6,0),(r,.005),(r*.7,.009),(.001,.009),(.001,0)],12)
+    # Thread an oval, with grouped disc spacers and three pinned drops.
+    cx=x+.119
+    def loop(a):
+        return cx+.067*sin(a), y+.006, z+.059*cos(a)
+    def stone(a,b,r,m,n=14):
+        # Swell from the perforation to the belly in five sections.
+        def at(t):
+            return tuple(u+(v-u)*t for u,v in zip(a,b))
+        for t,T,l,L in [(0,.13,.49,.81),(.13,.5,.81,1),(.5,.87,1,.81),(.87,1,.81,.49)]:
+            tube('ornaments',m,[at(t),at(T)],r*l,n,r*L)
+    tube('ornaments','Bark',[loop(tau*i/80) for i in range(81)],.00085,6)
+    for j in range(12):
+        a=j*tau/12
+        stone(loop(a+.105),loop(a+.419),.0068,'Honey')
+        if j:
+            for k in range(5):
+                u=a+(k-2)*.038
+                stone(loop(u-.017),loop(u+.017),rng.uniform(.0042,.0052),
+                      'Agate' if k%2 else 'Slip',10)
+    for i,m in enumerate(['Agate','Jade','Slip']):
+        a=(i-1)*.168
+        def at(d):
+            return cx+(.067+d)*sin(a),y+.006,z+(.059+d)*cos(a)
+        tube('ornaments','Pin',[at(-.001),at(.029)],.001,10)
+        stone(at(.002),at(.021),.0061,m,18)
+        for d in [0,.021]:
+            stone(at(d),at(d+.0017),.0026,'Pin',10)
 
 
 def cart(x,y,z):
-    slab('cart','Slip',x,y+.064,z,.244,.031,.144,.012)
+    # Open rail body, projecting axle, narrow bed and paired long shafts.
+    for i in range(6):
+        slab('cart','BronzeClay' if i%2 else 'Slip',x,y+.075,z+(i-2.5)*.021,
+             .237+rng.uniform(0,.005),.011,.02,.003,rng.uniform(-.006,.006))
     for s in (-1,1):
-        slab('cart','Rust',x,y+.09,z+.065*s,.24,.041,.018,.007)
-        for i in range(4):
-            tube('cart','BronzeClay',[(x-.094+i*.063,y+.118,z+.066*s),
-                                       (x-.094+i*.063,y+.16,z+.073*s)],.006)
-        # Solid terracotta wheels with protruding hubs.
-        def wheel(a,b,r,m):
-            tube('cart',m,[(x,y+.065,z+a*s),(x,y+.065,z+b*s)],r,32)
-        wheel(.081,.101,.065,'Rust')
-        wheel(.101,.105,.061,'Slip')
-        wheel(.105,.117,.023,'Rust')
-    tube('cart','Bark',[(x,y+.065,z-.127),(x,y+.065,z+.127)],.008)
-    tube('cart','Board',[(x-.11,y+.074,z),(x-.326,y+.012,z)],.009)
+        tube('cart','Board',[(x+.123,y+.073,z+s*.047),(x-.112,y+.071,z+s*.047),
+                              (x-.34,y+.009,z+s*.034)],.008,9,.005)
+        for i in range(6):
+            u=x-.111+i*.044
+            tube('cart','BronzeClay',[(u,y+.077,z+.061*s),
+                 (u+rng.uniform(-.004,.004),y+.15,z+.071*s)],.0046,8,.0035)
+        for h in [.103,.143]:
+            tube('cart','Board',[(x-.123,y+h,z+.069*s),(x+.123,y+h+.003,z+.069*s)],.005)
+        for i in [0,3,5]:
+            for k in range(3):
+                turn('cart','Reed',x-.111+i*.044,y+.139+k*.002,z+.07*s,
+                     [(.0068,0),(.007,.002)],10)
+        # Uneven fired discs with a recessed shoulder, hub and axle hole.
+        radii=[rng.uniform(.972,1.024) for _ in range(36)]
+        rings=[]
+        for d,r in [(.077,.008),(.078,.062),(.081,.073),(.092,.074),
+                    (.096,.069),(.096,.062),(.093,.058),(.096,.026),
+                    (.102,.019),(.111,.017),(.112,.008),(.077,.008)]:
+            rings.append([(x+cos(a)*r*radii[i],y+.074+sin(a)*r*radii[i],z+s*d)
+                          for i in range(36) for a in [s*tau*i/36]])
+        from craft import bridge
+        bridge('cart','Slip',rings)
+    tube('cart','Bark',[(x,y+.074,z-.121),(x,y+.074,z+.121)],.007)
+    tube('cart','Board',[(x-.33,y+.014,z-.085),(x-.33,y+.014,z+.085)],.005)
 
 
 def build(solids):
@@ -125,7 +161,11 @@ def build(solids):
         for j in range(13):
             slab('bathing','PaleUnit' if (i+j)%4 else 'BronzeClay',x,
                  .176+i*.003,-5.65+j*.278,.276,.024,.273,.005)
-    slab('bathing','Silt',82.6,.25,-3.95,.13,.015,3.66)
+    slab('bathing','Silt',82.6,.106,-3.95,.19,.015,3.66)
+    for j in range(6):
+        row(82.35,.08+j*.07,-5.73,3.83-.28*j,.22,.074,True,j*.53,6)
+    for j in range(4):
+        row(82.71,.19+j*.07,-2.23,2.76-j*.31,.27,.074,False,j*.55,5)
     slab('bathing','Shadow',82.61,.193,-2.057,.238,.196,.032)
     for s in (-1,1):
         slab('bathing','RedUnit',82.61+s*.165,.19,-2.13,.102,.205,.17)

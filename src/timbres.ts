@@ -1,3 +1,5 @@
+import recordings from './footfalls.json' with {type:'json'}
+
 // Original mono waveforms at 24 kHz. Short decays make the percussion,
 // longer grains overlap for the outdoor and water beds.
 export function timbres(ctx:BaseAudioContext) {
@@ -28,16 +30,16 @@ export function timbres(ctx:BaseAudioContext) {
   function sweep(b:AudioBuffer,start:number,len:number,level:number,hz:number,delta=0) {
     grain(b,start,len,level,(t,u)=>Math.sin(tau*t*(hz+.5*delta*u)),.025)
   }
-  const wind=clip(7), stream=clip(4), lap=clip(6)
+  const wind=clip(7), stream=clip(9), lap=clip(11)
   for(let i=0;i<14;i++) air(wind,i*.5,3.1,.27,310+random()*410,.3)
-  for(let i=0;i<140;i++) {
-    air(stream,random()*4,.24,.036,4200,.24)
-    sweep(stream,random()*4,.028+random()*.09,.038,680+random()*1600,670)
+  for(let i=0;i<720;i++) {
+    air(stream,random()*9,.28,.052,3200,.24)
+    sweep(stream,random()*9,.012+random()*.047,.021,380+random()*2200,320)
   }
-  for(let i=0;i<18;i++) {
-    const t=i/3+random()*.25
+  for(let i=0;i<36;i++) {
+    const t=i*.30+random()*.25
     air(lap,t,1.25,.32,440+random()*410,.33)
-    sweep(lap,t+.37,.09,.037,305+random()*260,240)
+    air(lap,t+.34,.52,.121,2100,.34)
   }
   const bird=clip(1.2),cattle=clip(2.75)
   for(const t of [0,.19,.56,.69]) sweep(bird,t,.24,.21,2300+random()*700,t>.5?-950:1250)
@@ -73,22 +75,38 @@ export function timbres(ctx:BaseAudioContext) {
   air(bucket,.88,.7,.33,980,.1)
   for(const t of [0,.79,1.48]) creak(cart,t,171+random()*36)
 
-  const earth=clip(.38),brick=clip(.31),stone=clip(.33),water=clip(.55)
-  for(const b of [earth,brick,stone]) {
-    sweep(b,0,.145,.43,b===earth?113:162,-65)
-    air(b,.01,.21,.32,710)
-    air(b,.07,.18,.12,1900,.16)
+  // Layer the recorded impacts at different rates with a quieter sole
+  // roll and surface grit. PCM keeps the offline and live graphs identical.
+  function steps(kind:keyof typeof recordings,duration:number,hardness:number) {
+    return recordings[kind].map((encoded,i)=>{
+      const data=atob(encoded)
+      const pcm=new DataView(Uint8Array.from(data,c=>c.charCodeAt(0)).buffer)
+      const b=clip(duration)
+      const out=b.getChannelData(0)
+      const speed=kind==='water'?1:.74+hardness*.27+.025*i
+      let low=0
+      for(let j=0;j<out.length;j++) {
+        const pos=j*16000/rate*speed
+        const k=Math.floor(pos)
+        if((k+2)*2>pcm.byteLength) break
+        const raw=(pcm.getInt16(k*2,true)*(1-pos+k)+pcm.getInt16(k*2+2,true)*(pos-k))/32768
+        low+=(.29+hardness*.56)*(raw-low)
+        out[j]=low*Math.min(1,(out.length-j)/360)
+      }
+      if(kind!=='water') {
+        air(b,.007,.14,.56,190,.04)
+        air(b,.068+i*.009,.16,.28,340+hardness*450,.12)
+        if(kind==='sand') for(let j=0;j<22;j++) air(b,.06+random()*.18,.022,.063,2600)
+      }
+      return b
+    })
   }
-  for(let i=0;i<55;i++) air(earth,random()*.21,.023,.1,3250)
-  for(const b of [brick,stone]) {
-    air(b,0,.056,.36,2400)
-    sweep(b,.002,.098,.16,b===brick?334:539,-67)
-  }
-  air(stone,.01,.073,.21,5200)
-  air(water,0,.48,.42,1700,.13)
-  for(let i=0;i<12;i++) sweep(water,random()*.23,.097,.07,250+random()*490,320)
+  const earth=steps('sand',.38,.14),brick=steps('hard',.31,.45)
+  const stone=steps('hard',.33,1),water=steps('water',.55,.68)
+  const reeds=clip(11)
+  for(let i=0;i<40;i++) air(reeds,random()*11,.4+random()*1.6,.092,850+random()*2400,.35)
   const impulse=ctx.createBuffer(1,Math.ceil(.68*ctx.sampleRate),ctx.sampleRate)
   air(impulse,.032,.64,.54,3100,.02)
   for(const t of [.043,.092,.154]) air(impulse,t,.02,1,5300)
-  return {wind,stream,lap,bird,cattle,pot,quern,bucket,cart,earth,brick,stone,water,impulse}
+  return {wind,reeds,stream,lap,bird,cattle,pot,quern,bucket,cart,earth,brick,stone,water,impulse}
 }

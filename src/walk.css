@@ -30,7 +30,7 @@ svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.7; stroke-lin
 #help svg { stroke-width:2.4 }
 #load { position:fixed; left:50%; top:45%; transform:translate(-50%,-50%); text-align:center }
 main { --foot:calc(env(safe-area-inset-bottom) + 5.3vh) }
-.hud { bottom:calc(var(--foot) + 34px); align-items:end }
+.hud { bottom:calc(var(--foot) + 46px); align-items:end }
 .tag { font-size:12px; text-transform:uppercase; letter-spacing:.18em; color:var(--gold); font-weight:720; gap:12px }
 .tag:before { content:''; width:34px; height:2px; background:currentColor }
 h1,h2 { margin:0; font:440 clamp(44px,4vw,74px)/1 Newsreader,serif; letter-spacing:-.045em }
@@ -43,11 +43,10 @@ kbd { font:600 12px/23px DM; text-align:center; width:24px; background:#231c1233
 #guide:hover { background:white }
 #guide svg { fill:#a34426; color:#a34426; width:17px }
 time { margin-left:4px; font-variant-numeric:tabular-nums; font-size:13px; color:#806655; padding-left:15px; border-left:1px solid #d6cabe }
-#track { position:fixed; left:var(--space); right:var(--space); bottom:var(--foot); height:2px; background:#fff7e871 }
-#progress { width:0; height:100%; background:var(--gold) }
-#track button { position:absolute; top:1px; transform:translate(-50%,-50%); width:40px; min-width:40px; height:40px; background:none; border:none; backdrop-filter:none }
-#track button:before { content:''; width:9px; height:9px; border-radius:50%; background:var(--paper); box-shadow:0 1px 4px #2b1b0e55 }
-#track button[aria-current=true]:before,#track button:hover:before { background:var(--gold); outline:1px solid var(--gold); outline-offset:4px }
+#track { position:fixed; left:var(--space); right:var(--space); bottom:calc(var(--foot) * .55); display:flex; gap:4px; border-top:1px solid #fff7e85c }
+#track button { flex:1; min-width:0; height:44px; font-size:14px; background:none; border:0; border-radius:0; backdrop-filter:none; text-shadow:0 1px 5px #241707 }
+#track button[aria-current=true],#track button:hover { color:var(--gold); box-shadow:inset 0 2px var(--gold); background:linear-gradient(#ffc27024,transparent) }
+#closer { height:32px; padding:0 12px; font-size:13px; background:#2e201895; color:var(--paper); letter-spacing:normal }
 dialog { color:#38291e; background:#faf5eb; border:none; border-radius:16px; width:min(92vw,520px); padding:32px; line-height:1.55; max-height:90dvh; user-select:text }
 dialog::backdrop { background:#21170da8; backdrop-filter:blur(6px) }
 dialog button { color:inherit; background:transparent; border:1px solid #44312330 }
@@ -64,7 +63,7 @@ dd { margin:0 0 0 10px }
 #destinations { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px }
 #destinations b { color:#a34426 }
 #distance { color:#725b49; font-size:13px; margin-bottom:0 }
-#stick { display:none; position:fixed; bottom:calc(var(--foot) + 125px); left:var(--space); width:104px; height:104px; background:#49352042; border-radius:50%; border:1px solid #fff8; align-items:center; justify-content:center; touch-action:none }
+#stick { display:none; position:fixed; bottom:calc(var(--foot) + 153px); left:var(--space); width:104px; height:104px; background:#49352042; border-radius:50%; border:1px solid #fff8; align-items:center; justify-content:center; touch-action:none }
 #stick i { width:46px; height:46px; border-radius:50%; background:#fff8eec7 }
 @media(pointer:coarse) { #stick {display:flex} }
 @media(max-width:1100px),(pointer:coarse) { .hint {display:none} }
@@ -79,7 +78,7 @@ dd { margin:0 0 0 10px }
   .tag {font-size:10px;gap:8px}
   .tag:before {width:21px}
   #guide {padding:0 15px;font-size:13px;height:44px;gap:5px}
-  .hud {bottom:calc(var(--foot) + 26px)}
+  .hud {bottom:calc(var(--foot) + 50px)}
   dialog {padding:28px 18px}
   #destinations {grid-template-columns:repeat(2,1fr)}
   #destinations button {font-size:12px;gap:5px}
@@ -94,9 +93,9 @@ dd { margin:0 0 0 10px }
   #guide {flex-shrink:0; padding:0 10px}
 }
 @media(max-height:500px) {
-  .hud {bottom:calc(var(--foot) + 20px)}
+  .hud {bottom:calc(var(--foot) + 42px)}
   h1 {font-size:30px;margin-top:8px}
-  #stick {bottom:calc(var(--foot) + 92px);width:88px;height:88px}
+  #stick {bottom:calc(var(--foot) + 132px);width:88px;height:88px}
 }
 #objects,#sound,#back,#aerial,#land { padding:0 18px }
 #sound { margin-left:auto; margin-right:10px }
@@ -145,7 +144,12 @@ body.reading #sound { margin-right:0 }
   .identity {font-size:21px;white-space:nowrap}
   .identity img {width:22px}
   :root {--space:16px}
-  #track {left:22px;right:22px}
+  #track {left:10px;right:10px;gap:0}
+  #track button {font-size:12px}
+  #closer {font-size:11px;padding:0 6px;height:30px}
+  .hud .tag:before {display:none}
+  .hud .tag {letter-spacing:.06em;white-space:nowrap}
+  h1 {margin-top:8px}
 }
 @media(max-width:380px) {
   .identity img {display:none}

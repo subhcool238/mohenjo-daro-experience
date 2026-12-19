@@ -8,12 +8,12 @@ from mathutils import Vector
 
 rng = Random(2500)
 palette = dict(
-    Rust='aa5132', Slip='ca7143', OchreSlip='e49e63', Painted='512f29',
+    Honey='e9ae46', Agate='895832', Jade='64867d', Pin='c59154', Rust='aa5132', Slip='ca7143', OchreSlip='e49e63', Painted='512f29',
     Buff='d9ad79', Carnelian='af381d', Faience='5a978e', Bone='eac99a',
     Chert='6c6152', ChertLight='93826a', Steatite='cfc3a4', Cut='655844',
     BronzeClay='ad6b46', Reed='c2975e', Lash='987141', Bark='644330',
     Board='8a5836', Pebble='ab8361', Dust='c89f72', Patch='bc9276',
-    RedUnit='be805f', PaleUnit='d9ac88', BurntUnit='965e47', Joint='855437',
+    RedUnit='be9573', PaleUnit='dec397', BurntUnit='976548', Joint='855437',
     Silt='745038', Shadow='392723', Limestone='ceae89', Quern='776350',
 )
 batches = defaultdict(lambda: ([], []))
@@ -81,14 +81,16 @@ def unit(form, mat, x, y, z, w, h, d, yaw=0):
         shape = Random(form)
         notch = shape.uniform(.04,.22)
         vs = []
-        for t,edge in [(0,.03),(.84,0),(1,.045)]:
-            a,b = .5-edge,.5-edge
-            c = notch if t==1 else .04
-            for u,v in [(-a+c,-b),(-a,-b+c),(-a,b-.05),(-a+.04,b),
-                        (a-.05,b),(a,b-.05),(a,-b+.05),(a-.06,-b)]:
-                vs.append((u,-v,t+shape.uniform(-.04,.04)))
-        faces = [tuple(reversed(range(8))),tuple(range(16,24))]
-        faces += [(j+i,j+(i+1)%8,j+8+(i+1)%8,j+8+i) for j in (0,8) for i in range(8)]
+        # Clipped opposite corners and an eroded crown. Twenty triangles
+        # per instance leave room for actual broken courses at street level.
+        for t in (0,1):
+            a,b=.5-.027*t,.5-.018*t
+            c=notch if t else .045
+            for u,v in [(-a+c,-b),(-a,-b+c),(-a,b),(a-c*.6,b),(a,b-c*.65),(a,-b)]:
+                vs.append((u+shape.uniform(-.023,.023),-v+shape.uniform(-.025,.025),
+                           t+shape.uniform(-.083,.067)))
+        faces=[tuple(reversed(range(6))),tuple(range(6,12))]
+        faces += [(i,(i+1)%6,6+(i+1)%6,6+i) for i in range(6)]
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(vs,[],faces)
         mesh.materials.append(bpy.data.materials[mat])
@@ -96,7 +98,7 @@ def unit(form, mat, x, y, z, w, h, d, yaw=0):
     mesh = linked[key]
     obj = bpy.data.objects.new(mesh.name,mesh)
     obj.location = x,-z,y
-    obj.rotation_euler = rng.uniform(-.022,.022),rng.uniform(-.018,.018),-yaw
+    obj.rotation_euler = rng.uniform(-.041,.041),rng.uniform(-.033,.033),-yaw
     obj.scale = w,d,h
     bpy.context.collection.objects.link(obj)
 

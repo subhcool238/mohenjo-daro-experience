@@ -110,45 +110,80 @@ def lane():
             v = .071*i
             tube('ReedShade','Reed' if i%4 else 'Lash',[(x-1.15,2.78-v*.2,z+s*v),
                  (x+1.14+rng.uniform(-.055,.055),2.77-v*.2,z+s*v)],.04,6)
-    for x in (98,117,125):
-        z = 1.9 if x==125 else .88
-        for k in (0,1):
-            slab('drain','Joint',x+.08+k*.84,.04,z+.3,.16,.082,.55)
-        for j in range(3):
-            slab('drain','Silt',x+.25+j*.205,.038,z+.28,.185,.024,.28)
-    for x in (134,131,124,121,111,108,101,95,79):
-        z = 2.2 if x>=123 else 1.18
-        slab('drain','Limestone',x+.23,.06,z,.452,.057,.58,.02,rng.uniform(-.04,.04))
+    # Remnants of a second leaf on the street face.
+    for x,z in [(135,2.9),(124,-4.5),(114,1.5),(105,-1.65),(100,1.45),(78,-1.55)]:
+        scar(x,z,False)
+
+
+def scar(x,z,across):
+    for i in range(10):
+        count=int(5+7*abs(sin(.52*i+.31*x))+rng.uniform(-2,2))
+        for j in range(count):
+            u=.28*i+.14*(j%2)
+            v=rng.uniform(-.038,.038)
+            unit(i%3,rng.choice(['RedUnit','PaleUnit','RedUnit','BurntUnit']),
+                 x+(v if across else u),j*.071,z+(u if across else v),
+                 .275,.072,.16+rng.uniform(-.03,.045),pi/2 if across else 0)
+
+
+def channel(x,z,length,across=False):
+    # Paired brick cheeks, a dark silt bed and transverse bridge covers.
+    # Course coordinates follow the drain irrespective of street direction.
+    def stone(u,v,y,w,h,d,m):
+        a,b=(x+v,z+u) if across else (x+u,z+v)
+        rings=[]
+        for Y,inset in [(y,0),(y+h,.008)]:
+            rings.append([(a+i*(d if across else w)*.5-i*inset+rng.uniform(-.009,.009),
+                           Y+rng.uniform(-.005,.005),
+                           b+k*(w if across else d)*.5-k*inset+rng.uniform(-.009,.009))
+                          for i,k in [(-1,-1),(-1,1),(1,1),(1,-1)]])
+        bridge('drain',m,rings,True)
+    n=round(length/.28)
+    span=length/n
+    for i in range(n):
+        u=span*(i+.5)
+        for v in (.075,.525):
+            stone(u,v,0,span-.004,rng.uniform(.113,.135),.151,rng.choice(['PaleUnit','RedUnit','BurntUnit']))
+        stone(u,.30,0,span,.021,.32,rng.choice(['Shadow','Silt','Shadow']))
+        if i%27<7 or (not across and any(a-.16<x+u<a+1.24 for a in (82,98,117,125))):
+            continue
+        stone(u,.30+rng.uniform(-.032,.032),.115,span-.012,rng.uniform(.041,.064),
+              rng.uniform(.48,.59),rng.choice(['Limestone','PaleUnit','Joint','RedUnit']))
 
 
 def well():
-    x,z = 130,-1.65
+    x,z=130,-1.65
     for j in range(13):
-        top = j==12
-        for i in range(24):
-            a = (i+.5*(j%2))*tau/24
-            inner,outer = (.63,1.11) if top else (.67,1.05)
-            low = .10+j*.07
-            high = low+(.14 if top else .07)-.004
+        top=j==12
+        for i in range(26):
+            if top and i in (3,4,17):
+                continue
+            a=(i+.5*(j%2))*tau/26
+            inner=.665+rng.uniform(-.042,.035)
+            outer=1.06+rng.uniform(-.03,.04)
+            low=.1+j*.069
+            high=low+(rng.uniform(.073,.11) if top else .069)
             rings=[]
-            for y,b in [(low,.006),(low+.009,0),(high-.01,0),(high,.01)]:
-                rings.append([(x+r*cos(a+t),y,z+r*sin(a+t)) for r,t in
-                              [(inner+b,-.127+b),(inner+b,.127-b),(outer-b,.127-b),(outer-b,-.127+b)]])
-            bridge('well',rng.choice(['RedUnit','RedUnit','PaleUnit','BronzeClay']),rings,True)
-    # Lash the beam ends. A rope passes over the beam to a suspended pail.
-    for dx in (-.94,.94):
-        for j in range(6):
-            turn('well','Lash',x+dx,2.26+j*.03,z,[(.126,0),(.13,.014),(.126,.028)],12)
-    tube('well','Reed',[(x-.23,.24,z-.18),(x-.16,2.64,z-.13),(x-.12,2.69,z),
-                         (x-.08,2.66,z+.14),(x+.23,1.59,z+.29)],.024)
-    x,z = x+.23,z+.29
-    turn('well','Board',x,1.13,z,[(.126,0),(.157,.29),(.134,.29),(.109,.026)],24,cap=True)
+            for y,b in [(low,.009),(low+.014,0),(high-.018,0),(high,.017)]:
+                rings.append([(x+r*cos(a+t)+rng.uniform(-.009,.009),y+rng.uniform(-.01,.01),
+                               z+r*sin(a+t)+rng.uniform(-.009,.009)) for r,t in
+                              [(inner+b,-.118+b),(inner+b,.118-b),(outer-b,.118-b),(outer-b,-.118+b)]])
+            bridge('well',rng.choice(['Limestone','Steatite','PaleUnit'] if j>9 else
+                   ['BurntUnit','RedUnit','PaleUnit','Joint']),rings,True)
+    # Low landing and pail on the paving leave the mouth unobstructed.
+    for i in range(4):
+        row(x-.57,.096+i*.071,z-1.09,1.21,.43)
+    x,z=x+1.23,z+.27
+    turn('well','Board',x,.10,z,[(.126,0),(.157,.29),(.134,.29),(.109,.026)],24,cap=True)
     for h in (.03,.24):
-        turn('well','Bark',x,1.13+h,z,[(.14+h*.11,0),(.141+h*.11,.033)])
-    tube('well','Lash',[(x-.15,1.39,z),(x,1.59,z),(x+.15,1.39,z)],.013)
+        turn('well','Bark',x,.10+h,z,[(.14+h*.11,0),(.141+h*.11,.033)])
+    tube('well','Lash',[(x-.15,.37,z),(x,.56,z),(x+.15,.37,z)],.013)
+    tube('well','Reed',[(x+.18*cos(t*.16),.112+t*.0005,z+.18*sin(t*.16)) for t in range(125)],.011,6)
 
 
 def street():
+    for z in [1.8,10,17,24,30]:
+        scar(69.73,z,True)
     # Vary remaining masonry and roof timbers along the long street.
     for z,Z in [(1.55,14),(14,25),(25,34)]:
         for k in range(3):
@@ -184,8 +219,22 @@ def bath():
             row(x,7.28,0 if s>0 else -6.28,6.28,.34,.055,True)
         for x in (-38.23,-25.43):
             for z in (s*3.2,s*6.4,s*9.5):
-                for height,d in [(7.2,1.08),(7.39,1.02),(10.46,1.09),(10.61,1.21)]:
-                    slab('BathPiers','BronzeClay',x,height,z,d,.164,d,.024)
+                for j in range(3):
+                    row(x-.51,7.2+j*.072,z+.42,1.02,.24)
+                    row(x-.51,7.2+j*.072,z-.42,1.02,.24)
+    for s in (-1,1):
+        # Thick cheeks along the stair flights, bond above the lining.
+        for x in (-33.8,-30.2):
+            for i in range(9):
+                y=7.2-.175*(i+1)
+                slab('bath','BurntUnit',x,y,s*(5.87-i*.26),.29,.29,.264,.024)
+                row(x-.15,y+.282,s*(5.87-i*.26),.30,.266)
+        for j in range(4):
+            row(-35.54 if s<0 else -28.46,6.925+.07*j,-5.97+.12*(j%2),11.88,.175,.069,True)
+        for x in (-35.5,-30.31):
+            for j in range(4):
+                row(x,6.926+.07*j,s*6,1.82,.16,.07)
+
     for x in (-44.3,-24.88):
         for i in range(17):
             z = -11.1+i*1.38
@@ -193,13 +242,13 @@ def bath():
         for j in range(8):
             slab('BathShelter','Reed',x+.31+j*.62,10.95,-.11,.615,.106,22.62)
     # Tight, edge-laid paving at the base of the tank.
-    for i in range(68):
-        z = -2.55+i*.075
+    for i in range(34):
+        z = -2.55+i*.15
         for j in range(25):
             x = -35.5+j*.28
             # A flat, close-set bed. Reuse material batches rather than the
             # deeply chipped wall-top meshes on this protected floor.
-            corners = [(x,z),(x,z+.072),(x+.277,z+.072),(x+.277,z)]
+            corners = [(x,z),(x,z+.147),(x+.277,z+.147),(x+.277,z)]
             bridge('bath',rng.choice(['RedUnit','BronzeClay','BronzeClay']),
                    [[(a,y,b) for a,b in corners] for y in (4.799,4.808+rng.uniform(-.002,.002))],True)
     # Recessed corbelled surround for the southwest outlet.
@@ -210,16 +259,33 @@ def bath():
     slab('bath','Joint',-35.4,5.50,4.9,.24,.09,.51)
     for z in (-7.5,4,12):
         patch(-19.6,z,8.72,-1,.65,'BathWear',True)
-    for i in range(9):
-        x = -88+i*5.7
-        for j in range(3):
-            z = 20+j*9.55
-            row(x,8.87,z+.073,4.4,.215)
-            if i%3==0:
-                row(x+.08,8.87,z+.21,7.65,.2,.077,True)
-            if rng.random()<.42:
-                patch(x+rng.uniform(.78,3.57),z,7.98,-1,rng.uniform(.34,.68),'FoundationWear')
-        for dx in (.675,3.705):
-            slab('foundation','Bark',x+dx,8.87,20.78,.476,.21,.475)
-            for k in range(4):
-                slab('foundation','Lash',x+dx,10.6+k*.045,20.78,.336,.036,.361)
+
+
+def foundation(x,z,y,i,j):
+    # Uneven broken upper courses above the surviving core.
+    for k in range(3):
+        row(x+.08+.12*(k%2),y+k*.071,z+.19,4.23-.24*(k%2),.37,.074,
+            wear=1.8*k,offset=3+(i*7+j*3)%11)
+    if j==0:
+        for dx in (.18,4.21):
+            row(x+dx,y,z+.4,7.36,.32,.076,True,1.8,6+i)
+        for dx in (.72,3.62):
+            slab('foundation','Shadow',x+dx,y,z+.86,.43,.015,.43)
+            if i in (1,4,7):
+                slab('foundation','Bark',x+dx,y,z+.86,.32,.61 if dx<1 else .29,.314,.026)
+        for k in range(3):
+            row(x+.24,y+.071*k,z+2.1,2.8-k*.43,.31)
+        for k in range(12):
+            unit(k%3,'PaleUnit',x+rng.uniform(.55,3.9),y,z+rng.uniform(2.5,6),.23,.067,.126,rng.uniform(-1,1))
+
+def crown(x,z,length,h,across=False):
+    # Remove stretches of parapet right down to the weathered roof deck.
+    n=round(length/.28)
+    for i in range(n):
+        count=max(0,round(3+2*sin(i*.31+x)+1.6*cos(i*.44+z)+rng.uniform(-1.2,1.2)))
+        for j in range(count):
+            u=(i+.5)*length/n-.115*(j%2)
+            v=rng.uniform(-.027,.027)
+            unit((i+j)%3,rng.choice(['PaleUnit','RedUnit','PaleUnit']),
+                 x+(v if across else u),h+j*.072,z+(u if across else v),
+                 length/n-.005,.074,.325+rng.uniform(-.028,.025),pi/2 if across else 0)

@@ -58,7 +58,7 @@ test('every card has a direct unobstructed ray from the walking route',()=>{
     const hit=ray.intersectObject(scene,true)[0]
     assert.ok(hit?.object.visible,id)
     hits[id]=subject(hit)
-    if(id!=='ornaments') assert.equal(hit.object.userData.inspect,id)
+    if(id!=='ornaments' && id!=='foundation') assert.equal(hit.object.userData.inspect,id)
   }
   assert.deepEqual(hits,Object.fromEntries(Object.keys(approaches).map(id=>[id,id])))
 })

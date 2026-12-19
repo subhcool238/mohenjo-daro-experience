@@ -11,11 +11,11 @@ from PIL import Image, ImageStat, ImageChops
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/phase-6'
+OUT = ROOT / 'reports/revision'
 OUT.mkdir(parents=True, exist_ok=True)
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
 WORLD = json.loads((ROOT / 'src/town.json').read_text())
-VIEWS = ['lane', 'house', 'street', 'steps', 'bath', 'foundation']
+VIEWS = ['lane','drain','house','crafts','bath','foundation']
 
 
 def check(browser, mobile):
@@ -54,7 +54,7 @@ def check(browser, mobile):
     with page.expect_response('**/models/'+asset) as response:
         page.goto(URL)
     assert response.value.ok
-    data = response.value.body()
+    data = page.request.get(URL+'models/'+asset).body() if mobile else response.value.body()
     assert (data if mobile else gzip.decompress(data)) == (ROOT / 'public/models/town.glb').read_bytes()
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
     page.evaluate('document.fonts.ready')
@@ -99,7 +99,7 @@ def check(browser, mobile):
             assert stats.mean[0] > stats.mean[2] + 25, name
 
     check_stop(0)
-    expect(page.locator('time')).to_have_text('3:35')
+    expect(page.locator('time')).to_have_text('0:42')
     capture('mobile' if mobile else 'lane')
     assert not page.evaluate("!!audioChecks.meter")
     button = page.locator('#sound')
@@ -116,7 +116,9 @@ def check(browser, mobile):
     if mobile:
         page.touchscreen.tap(x,y)
     else:
+        page.keyboard.down("Shift")
         page.mouse.click(x,y)
+        page.keyboard.up("Shift")
     expect(canvas).to_have_attribute('data-subject','well')
     page.wait_for_function("audioChecks.starts.includes(1.75)")
     expect(page.locator('#guess')).to_contain_text('estimated')
@@ -210,26 +212,37 @@ def check(browser, mobile):
         for i in range(1, 6):
             if i > 1:
                 page.locator('#track button').nth(i).click()
+            page.keyboard.down("Shift")
             page.mouse.move(710, 450)
+            page.keyboard.up("Shift")
             check_stop(i)
             # Wait for the draw following the jump before capturing.
             page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
             capture(VIEWS[i])
             if i == 4:
                 check_water(page, width, height)
-        expect(guide).to_contain_text('Walk again')
+        page.locator('#track button').first.click()
+        check_stop(0)
         page.keyboard.press('Space')
-        page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)>136")
+        guide.focus()
+        for key in ('Space','Enter'):
+            page.keyboard.press(key)
+            expect(guide).to_have_attribute('aria-pressed', 'false')
+        guide.click()
+
         page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)<137.5")
         page.keyboard.press('Space')
+        expect(guide).to_have_attribute('aria-pressed', 'true')
+        guide.click()
         expect(guide).to_have_attribute('aria-pressed', 'false')
         start = pose()
         page.keyboard.down('w')
         page.wait_for_function("x => parseFloat(document.querySelector('#world').dataset.pose)<x", arg=start[0]-.25)
         page.keyboard.up('w')
-        page.mouse.down()
-        page.mouse.move(845, 425, steps=3)
-        page.mouse.up()
+        page.keyboard.down('Shift')
+        page.mouse.move(710,450)
+        page.keyboard.up('Shift')
+        page.mouse.move(845,425,steps=3)
         page.wait_for_function("Number(document.querySelector('#world').dataset.pose.split(',')[3])>-1.3")
         assert pose()[4] > start[4]
         page.keyboard.press('h')
@@ -273,7 +286,7 @@ def timed_walk(browser):
     page.locator('#guide').click()
     page.wait_for_selector('#guide[aria-pressed=false]', timeout=360000)
     elapsed = time.monotonic() - start
-    assert page.locator('#world').get_attribute('data-pose').startswith('-52.000,17.000,7.200,')
+    assert page.locator('#world').get_attribute('data-pose').startswith('-57.000,17.000,7.200,')
     print(f'Guided walk completed in {elapsed:.2f} s at 480 × 300')
     page.close()
 
@@ -282,8 +295,8 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--enable-unsafe-swiftshader'])
-        check(browser, False)
-        check(browser, True)
+        if not os.getenv('MOBILE_ONLY'): check(browser, False)
+        if not os.getenv('DESKTOP_ONLY'): check(browser, True)
         if os.getenv('TIME_WALK') == '1':
             timed_walk(browser)
         browser.close()

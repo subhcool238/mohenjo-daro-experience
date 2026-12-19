@@ -21,3 +21,9 @@ export function stride(distance:number, floor:string) {
   const length=floor==='stone'?.39:floor==='water'?.52:.735
   return {step:distance>=length, remainder:distance%length}
 }
+
+// Smoothstep has zero slope at both ends. Local emitters fall silent outside range.
+export function proximity(distance:number,range:number) {
+  const u=Math.min(1,Math.max(0,distance/range))
+  return (1-u)*(1-u)*(1+2*u)
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
-OUT = Path(__file__).resolve().parents[1]/'reports/phase-6'
+OUT = Path(__file__).resolve().parents[1]/'reports/revision'
 OUT.mkdir(parents=True,exist_ok=True)
 
 with sync_playwright() as pw:

@@ -16,6 +16,13 @@ PROBE = """async sampleRate => {
   window.PannerNode=class extends PannerNode {
     constructor(context,options){super(context,options); points.push(this)}
   }
+  // Read post-fade signal including distance gain.
+  const buses=new Map()
+  const connect=AudioNode.prototype.connect
+  AudioNode.prototype.connect=function(node,...args){
+    if(this instanceof PannerNode) buses.set(this,node)
+    return connect.call(this,node,...args)
+  }
   const start=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(...args) {
     buffers.push(this.buffer.duration)
@@ -29,7 +36,7 @@ PROBE = """async sampleRate => {
   const drain=points.find(p=>p.positionX.value===125)
   const splitter=new ChannelSplitterNode(ctx,{numberOfOutputs:2})
   const channels=[ctx.createAnalyser(),ctx.createAnalyser()]
-  drain.connect(splitter)
+  buses.get(drain).connect(splitter)
   channels.forEach((a,i)=>splitter.connect(a,i))
   const rms=a=>{
     const data=new Float32Array(a.fftSize)
@@ -40,7 +47,7 @@ PROBE = """async sampleRate => {
   for(const [x,y,z,yaw] of [[123,0,2.17,0],[123,0,2.17,Math.PI],[118,0,2.17,0],
                             [-32,4.8,0,0],[-32,6.6,5,0],[84,.08,-4,0]]) {
     update({x,y,z,yaw},.76)
-    await wait(260)
+    await wait(570)
     readings.push(channels.map(rms))
   }
   await button.onclick()
@@ -64,7 +71,7 @@ with sync_playwright() as pw:
         print(rate, 'drain channel RMS at 2 m, reversed, 7 m', right, left, far)
         assert right[1] > .001 and right[0] < .05 * right[1]
         assert left[0] > .001 and left[1] < .05 * left[0]
-        assert 0 < far[1] < right[1]
+        assert max(far) < .01 * right[1]
         assert result['muted'] == 'suspended' and result['resumed'] == 'running'
         assert {.38, .55, .33, .31} <= {round(d, 2) for d in result['buffers']}
         page.close()

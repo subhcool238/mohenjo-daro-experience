@@ -50,8 +50,8 @@ const fragmentShader = /* glsl */ `
     vec4 image = texture2D(reflection,clamp(uv,.001,.999));
     vec3 sky = mix(vec3(.97,.83,.62),vec3(.30,.56,.76),smoothstep(.02,.86,reflected.y));
     vec3 mirror = image.rgb + sky*(1.-image.a);
-    float edge = well ? .68-length(p) : min(3.5-abs(p.x),6.-abs(p.y));
-    float depth = well ? .45 : 1.32;
+    float edge = well ? .75-length(p) : min(3.5-abs(p.x),6.-abs(p.y));
+    float depth = well ? .105 : 1.32;
     // Approximate the refracted path to the bed. Blend across side
     // boundaries so an oblique view doesn't expose a rectangular cutout.
     vec2 bed = p-eye.xz*.66;
@@ -61,12 +61,12 @@ const fragmentShader = /* glsl */ `
     }
     float thickness = depth/max(.29,view);
     float scatter = 1.-exp(-1.12*thickness);
-    float fresnel = .19+.66*pow(1.-view,2.4);
-    vec3 body = well ? vec3(.025,.123,.125) : vec3(.048,.165,.148);
+    float fresnel = .105+.55*pow(1.-view,2.4);
+    vec3 body = well ? vec3(.009,.029,.028) : vec3(.06,.135,.116);
     body *= (.68+.32*smoothstep(.0,.52,edge))*(.95+.04*a+.015*c);
     float gleam = pow(max(dot(reflected,sun),0.),380.);
     vec3 color = mix(body,mirror,fresnel) + vec3(1.,.81,.53)*gleam*.8;
-    float opacity = mix(.45,.88,scatter)+fresnel*.24;
+    float opacity = well ? .95 : mix(.45,.88,scatter)+fresnel*.24;
     gl_FragColor=vec4(color,min(.97,opacity));
     #include <colorspace_fragment>
   }

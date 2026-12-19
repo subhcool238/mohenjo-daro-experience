@@ -16,6 +16,7 @@ export function identify(model:T.Group) {
     const {object,point:p}=hit
     if(object.userData.inspect) return object.userData.inspect
     // Some steps and coping blocks share instanced geometry across zones.
+    if(object instanceof T.InstancedMesh && p.x>=-88.2 && p.x<=-37.8 && p.z>=19.8 && p.z<=47.2) return 'foundation'
     if(object instanceof T.InstancedMesh && p.x< -28 && p.x> -36 && Math.abs(p.z)<6.5) return 'bath'
     if(!object.name.startsWith('CourtBench_') || p.y<.675) return
     let nearest=.048, selected

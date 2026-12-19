@@ -140,7 +140,7 @@ async function prepare(model:T.Group) {
   model.updateMatrixWorld()
   const mat=contacts(model,83.3,-13.15,3.4,1.7,.692,['seal','weights','ornaments','cart'])
   const pots=contacts(model,78,-10,4,2,.08,['pottery','Grinding'])
-  const sample=contacts(model,132.95,1.99,.74,.37,.09,['brick'])
+  const sample=contacts(model,132.95,1.99,.74,.37,.17,['brick'])
   model.traverse(node=>{
     if(!(node instanceof T.Mesh)) return
     if(node.userData.water) return
@@ -171,7 +171,7 @@ async function prepare(model:T.Group) {
     const small=['cart','weights','seal','ornaments','brick'].includes(node.userData.inspect)
     const mask=node.name.startsWith('CourtBench_')?mat:
       node.name.startsWith('Courtyard')&&name==='Paving'?pots:
-      node.name.startsWith('Covered')?sample:null
+      node.userData.inspect==='drain'?sample:null
     if(mask) material.aoMap=mask.map
     if (level>=0) {
       material.aoMap=level===0?lower:upper
@@ -180,7 +180,7 @@ async function prepare(model:T.Group) {
     material.map=masonry?brick:wood?grain:loose?earth:clay
     if(!unit && !['Ridge','Distant','Deep','Shadow'].includes(name)) {
       material.normalMap=masonry?joints:rough
-      material.normalScale.setScalar(masonry ? .82 : wood ? .32 : loose ? .58 : .38)
+      material.normalScale.setScalar(masonry ? 1.38 : wood ? .49 : loose ? .86 : .74)
     }
     const v=new T.Vector3()
     for(let i=0;i<p.count;i++) {
@@ -229,9 +229,9 @@ export async function createView(canvas:HTMLCanvasElement) {
   await prepare(model)
   scene.add(model)
   const cull=visibility(model)
-  const sun=new T.DirectionalLight(0xffdcaf,4.15)
+  const sun=new T.DirectionalLight(0xffe6bf,4.25)
   sun.position.fromArray(world.sun)
-  scene.add(sun,sun.target,new T.HemisphereLight(0xe4eeff,0xffd1a7,1.88))
+  scene.add(sun,sun.target,new T.HemisphereLight(0xe4eeff,0xffd9b9,1.92))
   const water=waterView(renderer,scene,camera)
   const disc=new T.Vector3()
   function sky(pitch:number) {

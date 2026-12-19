@@ -57,11 +57,11 @@ with sync_playwright() as pw:
         page.wait_for_selector('#guide[aria-pressed=false]', timeout=360000)
         elapsed=time.monotonic()-start
         pose=page.locator('#world').get_attribute('data-pose')
-        assert pose.startswith('-52.000,17.000,7.200,'),pose
+        assert pose.startswith('-57.000,17.000,7.200,'),pose
         frames=page.evaluate('drawStats.frames')
         print('elapsed',elapsed,'frames',len(frames),'average FPS',len(frames)/elapsed,
               'max triangles',max(f['triangles'] for f in frames),'final pose',pose,flush=True)
-        assert 180<elapsed<240
+        assert 40<elapsed<60
     else:
         for i,(name,_,_) in enumerate(json.loads((ROOT/'src/town.json').read_text())['stops']):
             if i:

@@ -1,0 +1,10 @@
+Footstep recording credits for Mohenjo-daro
+Hard surface by Erdie, https://freesound.org/people/Erdie/sounds/41579/
+Water by AGFX, https://freesound.org/people/AGFX/packs/1253/
+Both licensed CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Sand by worthahep88, https://freesound.org/people/worthahep88/sounds/319224/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Source excerpts and attribution via Luanti's minetest_game default sound collection
+https://github.com/luanti-org/minetest_game/tree/9e895af6e9feb98332fa1a778001442f5669bc20/mods/default
+default_{sand,hard,water}_footstep.{1,2,3}.ogg
+Trimmed, filtered, resampled, normalized, faded and mixed with surface layers.

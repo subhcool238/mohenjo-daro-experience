@@ -15,8 +15,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.unit_settings.system = 'METRIC'
 bpy.context.preferences.filepaths.save_version = 0
 # Shared matte materials. The viewer adds the procedural surface maps.
-colors = dict(Brick='cc987a', Ochre='d3ac89', Clay='bf856d', Light='dfba94',
-              Coping='e0bc97', Base='af7961', Earth='e8c6a2', Paving='d3a17d',
+colors = dict(Brick='cfaa87', Ochre='d5b792', Clay='c18f74', Light='dfc69f',
+              Coping='e0bc97', Base='ae8466', Earth='dec29c', Paving='cda883',
               Beam='70442e', Door='905a39', Deep='55382b', Channel='835039',
               Distant='bc9679', Ridge='b19b86')
 colors.update(craft.palette)
@@ -64,10 +64,17 @@ def block(x,z,X,Z,h=None,far=False):
             length = .24+.14*math.sin(i*4.1)
             box(x-length,i-.08,x+.1,i+.08,h-.46,h-.29,'Beam',False)
     if min(X-x,Z-z)>4:
-        for edge in (x,X-.29):
-            box(edge,z,edge+.29,Z,h+.12,h+.47,'Brick',False)
-        box(x+.29,z,X-.29,z+.32,h+.12,h+.51,'Ochre',False)
-        box(x+.29,Z-.32,X-.29,Z,h+.12,h+.41,'Ochre',False)
+        if zone=='Lane':
+            # The visible edge already has hand-laid courses in masonry.lane.
+            if x==142:
+                masonry.crown(x+.15,z,Z-z,h,True)
+        elif zone=='Main street':
+            if X==60.25:
+                masonry.crown(X-.13,z,Z-z,h+.12,True)
+            elif z==41.75 or Z==32.25:
+                masonry.crown(x,z+.13 if z==41.75 else Z-.13,X-x,h+.12)
+            elif Z==-11:
+                masonry.crown(x,Z-.14,X-x,h+.12)
     if rng.random()<.64 and min(X-x,Z-z)>4:
         wall(x+1.1,z+1,X-1,Z-1.8,rng.uniform(1,2.35),h+.12,'Ochre')
 
@@ -127,14 +134,8 @@ for side in (-1,1):
 wall(69.75,-18,70,-1.55,3.5)
 zone='Covered drain'
 for start,end,d in [(70,123,.88),(123,142,1.9)]:
-    box(start,d,end,d+.6,0,.038,'Channel',False)
-    for i in range(start,end):
-        if i in (98,117,125):
-            for edge in (d,d+.5):
-                box(i,edge,i+1,edge+.1,.038,.12,'Base')
-        else:
-            for j in (0,.5):
-                box(i+j,d,i+j+.482,d+.6,.038,.09,'BronzeClay' if i%3 else 'PaleUnit')
+    masonry.channel(start,d,end-start)
+    solids.append([start,d,end,d+.6,0,.125])
 box(122.95,1.48,123.55,1.9,0,.09,'Paving')
 
 zone='Street well'
@@ -146,13 +147,9 @@ def ring(r,R,y,Y,count,mat):
             for h in (y,Y) for angle,rad in [(a,r),(b,r),(b,R),(a,R)]])
 
 ring(.01,1.55,0,.10,24,'Paving')
-ring(.695,1.025,.10,.94,24,'Joint')
-ring(.65,1.08,.94,1.065,24,'Joint')
-ring(.001,.68,.10,.12,24,'Deep')
-solids.append([wx-1.04,wz-1.04,wx+1.04,wz+1.04,0,1.08])
-for x in [wx-.94,wx+.94]:
-    box(x-.08,wz-.09,x+.08,wz+.09,1.08,2.52,'Beam',False)
-box(wx-1.3,wz-.10,wx+1.3,wz+.10,2.45,2.64,'Beam',False)
+ring(.737,1.0,.10,.918,24,'Shadow')
+ring(.001,.75,.10,.12,24,'Deep')
+solids.append([wx-1.04,wz-1.04,wx+1.04,wz+1.04,0,1.02])
 
 zone='Courtyard'
 box(70,-18,94,-1.56,0,.08,'Paving')
@@ -174,8 +171,8 @@ for a,b in [(70.5,71.9),(74.1,75),(91,93.5)]:
     wall(a,-7.6,b,-7.2,3.25)
 wall(78,-7.7,78.44,-4,2.9)
 wall(78,-4.4,82,-4,2.9)
-box(82.5,-5.8,86.4,-2.06,.08,.19,'Light')
-box(82.5,-5.8,82.7,-2.06,.19,.26,'Channel')
+box(82.7,-5.8,86.4,-2.06,.08,.19,'Light')
+box(82.5,-5.8,82.7,-2.06,.08,.106,'Channel')
 box(82.5,-1.55,82.7,.88,0,.036,'Channel')
 for x in [82.23,82.72]:
     box(x,-1.55,x+.25,.88,0,.07,'Paving')
@@ -207,8 +204,9 @@ for a,b in [(14,26),(26,40),(40,51),(51,63),(63,77)]:
 for a,b in [(14,25),(25,32),(32,42)]:
     block(69.75,a,84,b)
 block(60.25,-20,69.75,-11)
-box(60.6,-11,61.25,32.9,0,.08,'Base')
-box(14,32.4,60.6,32.95,0,.08,'Base')
+masonry.channel(60.6,-11,44,True)
+masonry.channel(14,32.4,46.6)
+solids.extend([[60.6,-11,61.2,33,0,.125],[14,32.4,60.6,33,0,.125]])
 
 zone='Citadel'
 H=7.2
@@ -270,10 +268,11 @@ zone='Great Hall'
 for i in range(9):
     for j in range(3):
         x,z=-88+i*5.7,20+j*9.55
-        wall(x,z,x+4.4,z+7.9,1.55,H,'Brick' if j!=1 else 'Clay')
-        if not j:
-            for offset in [.52,3.55]:
-                box(x+offset,z+.62,x+offset+.31,z+.95,H+1.67,H+3.75,'Beam',False)
+        # Staggered setbacks expose several rebuilds and eroded faces.
+        top=H+1.05+.24*math.sin(2*i+j*7)+.08*(i%3)
+        box(x,z,x+4.4,z+7.9,H,top-.31,'Base')
+        box(x+.072,z+.085,x+4.33,z+7.82,top-.31,top,'Brick' if j!=1 else 'Clay')
+        masonry.foundation(x,z,top,i,j)
 zone='Surroundings'
 for i in range(-9,12):
     for j in range(-6,7):
@@ -306,7 +305,7 @@ sample.data.materials.clear()
 sample.data.materials.append(mats['Rust'])
 sample.data.uv_layers.remove(sample.data.uv_layers.active)
 sample.modifiers.new('Reduce for street view','DECIMATE').ratio=.24
-sample.location = (133.32,-2.17,.125)
+sample.location = (133.32,-2.17,.209)
 sample.rotation_euler.z = .38
 metadata(sample,'brick')
 bpy.context.collection.objects.link(sample)
@@ -341,12 +340,12 @@ for (section,material),blocks in groups.items():
 
 # The two level surfaces are part of the editable scene. The browser
 # replaces their matte preview materials with the water shader.
-waters = {'bath':(-32,6.12,0), 'well':(wx,.57,wz)}
+waters = {'bath':(-32,6.12,0), 'well':(wx,.225,wz)}
 for place,(x,y,z) in waters.items():
     if place=='bath':
         points=[(-3.5,-6),(-3.5,6),(3.5,6),(3.5,-6)]
     else:
-        points=[(.68*math.cos(a*math.tau/48),-.68*math.sin(a*math.tau/48)) for a in range(48)]
+        points=[(.75*math.cos(a*math.tau/48),-.75*math.sin(a*math.tau/48)) for a in range(48)]
     mesh=bpy.data.meshes.new('Water_'+place)
     mesh.from_pydata([(x+a,-z-b,y) for a,b in points],[],[tuple(range(len(points)))])
     obj=bpy.data.objects.new(mesh.name,mesh)
@@ -365,7 +364,6 @@ route=[[138,0],[130,0],[120,0],[89,0],[89,-10],[83,-10],[84.5,-5],[84.5,-10],
        [73,-10],[73,0],[65,0],[65,37],[16,37],[0,37],[-10,37],[-10,17],
        [-32,17],[-32,7.6],[-27,7.6],[-27,-7.6],[-37,-7.6],[-37,7.6],
        [-32,7.6],[-32,17],[-52,17]]
-stops=[['Lower town lane',0,-90],['Courtyard house',4,-96],['Main street',10,180],
-       ['Citadel steps',12,-90],['Great Bath',17,0],['Great Hall',24,-132]]
+stops=[['Street well', 0, -90], ['Lane drain', 1, -112], ['Courtyard house', 4, -90], ['Craft table', 5, 27], ['Great Bath', 17, 0], ['Great Hall', 24, -132]]
 (root/'src/town.json').write_text(json.dumps(dict(solids=solids,plan=plan,route=route,stops=stops,views=catalogue.views,water=waters,sun=[daylight.SUN.x,daylight.SUN.z,-daylight.SUN.y]),separators=(',',':'))+'\n')
 print(len(solids),'solids',sum(math.dist(a,b) for a,b in zip(route,route[1:])),'m')

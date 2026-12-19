@@ -8,9 +8,9 @@ Explore a three-zone architectural study inspired by the Mature Harappan city. T
 
 ## Explore
 
-- Move with WASD or the arrow keys. Drag to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
-- Press Space or select **Guided walk** to follow the route from the nearest segment. Manual input pauses the walk. At the last stop **Walk again** restarts it.
-- Use M for the site map or the six points on the timeline to travel to a stop. Choose **View from above** on the map to see the raised western neighbourhood, then drag to turn. Press H for the visitor guide. Escape closes dialogs.
+- Move with WASD or the arrow keys. Move the mouse to look. Hold Shift to move the cursor without turning. Swipe to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
+- Click or tap **Guided walk** for six seven-second visits. Space and Enter cannot start it. Select any named stop to start there and **Look closer** for its object. Manual input pauses the walk. At the last stop **Walk again** restarts it.
+- Use M for the site map or the six named shortcuts to travel to a stop. Choose **View from above** on the map to see the raised western neighbourhood, then drag to turn. Press H for the visitor guide. Escape closes dialogs.
 - Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, drag to change angle and return with Escape or **Return to walk**. The walk pauses during inspection. Scroll through the card to compare excavated evidence with interpretation. Expand **More sources** to see all references. Links open in a separate tab.
 - Select the speaker or press V for reconstructed sound. The walk starts silent. Headphones help with direction. Try walking past the well, stepping under the roof beside the washing area and descending into the Great Bath.
 - Visit the separate baked brick study from the guide. Drag to orbit and scroll or pinch to zoom. Study notes include measurements and references. Select the site name to return to the lane.
@@ -27,7 +27,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-6/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 python3 scripts/profile.py` for a timed traversal with sound and WebGL counters. Run `python3 scripts/profile.py` for a short six-stop comparison or `python3 scripts/handheld.py` for a high-density touch and rotation test. These three commands run against the same production server as `npm test`. For hot reload use `npm run dev`. With that server running on port 5173, `python3 scripts/audio.py` checks stereo direction, distance, footsteps and mute at 44.1 and 48 kHz. Set `DEV_URL` if using another port. The viewer needs WebGL 2.
+In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/revision/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 python3 scripts/profile.py` for a timed traversal with sound and WebGL counters. Run `python3 scripts/profile.py` for a short six-stop comparison or `python3 scripts/handheld.py` for a high-density touch and rotation test. These three commands run against the same production server as `npm test`. For hot reload use `npm run dev`. With that server running on port 5173, `python3 scripts/audio.py` checks stereo direction, distance, footsteps and mute at 44.1 and 48 kHz. Set `DEV_URL` if using another port. The viewer needs WebGL 2.
 
 ## Generate or edit
 
@@ -51,7 +51,7 @@ Production builds create `dist/models/town.pack` using lossless gzip. The render
 
 ## Sound workflow
 
-[Sound](src/sound.ts) creates one Web Audio context on request. [Timbres](src/timbres.ts) generates short mono buffers and an impulse response on the device. [Acoustics](src/acoustics.ts) selects floor and shelter from the walking position. Keep bounds and emitter positions aligned with Blender when editing a room or moving an object. Footsteps respond to distance travelled after collision checks. Jumps between stops and close-ups stay free of extra footsteps.
+[Sound](src/sound.ts) creates one Web Audio context on request. [Timbres](src/timbres.ts) mixes field recordings, procedural ambience and an impulse response on the device. [Acoustics](src/acoustics.ts) selects floor and shelter from the walking position. Keep bounds and emitter positions aligned with Blender when editing a room or moving an object. Footsteps respond to distance travelled after collision checks. Jumps between stops and close-ups stay free of extra footsteps.
 
 ## Lighting workflow
 
@@ -66,3 +66,7 @@ Run `python3 scripts/site.py` after the build to package dist/ and test the extr
 ## Historical review • Phase 1
 
 Read [source access and review status](SOURCES.md) before using the [claim registry](src/history/registry.json). From Node 24 run `npm run test:history`. The [card data function](src/history/cards.ts) returns reviewed content and pending claim IDs for the ten objects and separate foundation entry. The existing brick viewer uses the reviewed statements and references in Study notes. See the [desktop](reports/desktop-notes.png) and [mobile](reports/mobile-notes.png) captures. The [walk panels](src/exhibit.ts) group reviewed citations by URL and retain their individual locators.
+
+## Short visit edition
+
+After building, run `node scripts/offline.cjs ../shared/Mohenjo-daro-42s.html` for a self-contained walk on a modern WebGL 2 browser with DecompressionStream. The separate Reel and brick study are available in the HTTP build. References open online. Earlier phase reports, MP4 and ZIP show their original versions. [New captures](reports/revision/) show the current walk.

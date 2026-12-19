@@ -1,4 +1,4 @@
-import {acoustics, stride} from './acoustics'
+import {acoustics, stride, proximity} from './acoustics'
 import {timbres} from './timbres'
 import type {Position} from './walk'
 
@@ -33,6 +33,12 @@ export function soundscape(ctx:BaseAudioContext) {
     s.start()
   }
   play(clips.wind,gain(outdoors,.58),true)
+  // Independent left and right rustles keep the air from collapsing to mono.
+  for(const side of [-1,1]) {
+    const pan=new StereoPannerNode(ctx,{pan:.74*side})
+    pan.connect(outdoors)
+    play(clips.reeds,gain(pan,.31),true,side<0?.82:1.05)
+  }
   const listener=ctx.listener
   const sources:Array<(p:Pose)=>void>=[]
   function point(b:AudioBuffer,x:number,y:number,z:number,volume:number,
@@ -42,13 +48,15 @@ export function soundscape(ctx:BaseAudioContext) {
     const level=gain(distant?outdoors:scene,0)
     pan.connect(level)
     let next=0, audible=false
-    if(!interval) play(b,pan,true)
+    if(!interval) play(b,pan,true,.93+Math.random()*.14)
     sources.push(p=>{
       const d=Math.hypot(x-p.x,z-p.z,y-p.y)
       const near=d<range
+      // Smooth local falloff in addition to directional distance attenuation.
+      if(!distant) slow(level.gain,volume*proximity(d,range),.105)
       if(near!==audible) {
         audible=near
-        slow(level.gain,near?volume:0,.16)
+        if(distant) slow(level.gain,near?volume:0,.16)
         if(near) next=ctx.currentTime+(distant?Math.random()*6:.37)
       }
       if(interval && near && ctx.currentTime>=next) {
@@ -60,14 +68,22 @@ export function soundscape(ctx:BaseAudioContext) {
   point(clips.bird,37,18,-84,.18,260,10,true)
   point(clips.bird,93,12,84,.11,260,17,true)
   point(clips.cattle,-7,4,107,.085,260,27,true)
-  for(const x of [125,117,98,82]) point(clips.stream,x,.16,x>123?2.17:1.19,.51,8)
-  point(clips.bucket,130,1.51,-1.65,.44,8.8,9)
+  for(const x of [125,117,98,82]) point(clips.stream,x,.16,x>123?2.17:1.19,.78,5.6)
+  point(clips.stream,130,.23,-1.65,.62,5.4)
+  point(clips.bucket,131.2,.4,-1.4,.26,6,13)
+  point(clips.stream,60.86,.12,14,.58,6)
+  point(clips.stream,-35.35,5.6,4.9,.72,8)
   point(clips.pot,79.95,.46,-8.73,.31,3.7,12)
   point(clips.quern,80.92,.33,-8.48,.54,3.9,8)
   point(clips.cart,84.1,.86,-12.25,.14,3.2,11)
-  for(const z of [-4,4]) point(clips.lap,-32,6.16,z,.71,17)
+  for(const z of [-4,4]) point(clips.lap,-32,6.16,z,.72,12)
 
-  const feet=gain(scene,.34)
+  const feet=[-.13,.13].map(pan=>{
+    const step=new StereoPannerNode(ctx,{pan})
+    step.connect(scene)
+    return gain(step,.58)
+  })
+  let foot=0
   let distance=0, lastRoom=''
   function update(p:Pose,travel:number) {
     // Camera forward is (sin yaw, 0, -cos yaw) in the exported web axes.
@@ -93,7 +109,10 @@ export function soundscape(ctx:BaseAudioContext) {
     for(const source of sources) source(p)
     if(travel>0) {
       const {step,remainder}=stride(distance+travel,floor)
-      if(step) play(clips[floor],feet,false,.92+Math.random()*.15)
+      if(step) {
+        play(clips[floor][foot%3],feet[foot%2],false,.94+Math.random()*.11)
+        foot++
+      }
       distance=remainder
     }
   }

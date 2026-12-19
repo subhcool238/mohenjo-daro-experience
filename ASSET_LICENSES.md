@@ -35,3 +35,7 @@ The losslessly packed town contains the same project GLB with no new external as
 ## Phase 7
 
 The portrait Reel and player use the project's exported town, shaders, procedural audio and existing licensed fonts. The MP4 was rendered frame by frame in Chromium, with the soundtrack generated through OfflineAudioContext and encoded using FFmpeg. No external footage, samples, music or third-party imagery were added. The site ZIP contains the original font and Three.js notices in licenses/.
+
+## Short visit edition
+
+The [step recordings and credits](public/licenses/footsteps.txt) cover hard surfaces by Erdie and water by AGFX under CC BY 3.0 and sand by worthahep88 under CC0. With FFmpeg and NumPy run `python3 scripts/footfalls.py PATH_TO_MODS_DEFAULT_SOUNDS` on the credited revision to regenerate src/footfalls.json. The Web Audio mix adds synthesized sole and grit layers, outdoor rustle and local water. The offline HTML includes the licence texts. The reference photographs guided the modelling and are excluded from the distribution.

@@ -91,3 +91,9 @@ The cards use reviewed observations from the registry. Attributed estimates and 
 ## Phase 6 · Card review
 
 The 11 cards display 30 reviewed observations and five attributed interpretations. The two unresolved card claims about wells per house and an absence of grain remain withheld. The other open registry items concern the exact doorway construction and ancient sounds. Both are treated as reconstructions. All 38 distinct outbound card URLs returned HTTP 200 on a follow-up GET with redirects enabled. This checks link availability only. The original observations, attribution and limits are preserved in the registry.
+
+## Short visit edition
+
+The visitor supplied the HR Area public well, DK-I bathing platform, Wheeler street drain photograph, Great Hall overview and site photographs. These informed radial brickwork, exposed channel cheeks and partial transverse covers, uneven platform edges and staggered losses. Erosion at the excavated site accumulated over time. The amount shown in the occupied town is an artistic choice. The well mouth is open with the pail set aside and an illustrative water level approximately 0.8 m below the lip.
+
+The modern farm cart is an analogy for rails and paired shafts only. The model retains the disc wheels and projecting hubs discussed in the registry. The supplied Scientific American crop informed the grouped discs, yellow beads and three drops. Neither this arrangement nor the depicted materials are attributed to a particular Mohenjo-daro find. The soundscape is interpretive.
