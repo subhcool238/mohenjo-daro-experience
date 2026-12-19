@@ -48,7 +48,7 @@ const fragmentShader = /* glsl */ `
     vec3 n = normalize(vec3(slope.x,1.,slope.y));
     float view = clamp(dot(n,eye),0.,1.);
     vec3 reflected = reflect(-eye,n);
-    vec2 uv = projected.xy/projected.w*.5+.5+slope*.42;
+    vec2 uv = projected.xy/projected.w*.5+.5+slope*.27;
     vec4 image = texture2D(reflection,clamp(uv,.001,.999));
     vec3 sky = mix(vec3(.97,.83,.62),vec3(.30,.56,.76),smoothstep(.02,.86,reflected.y));
     vec3 mirror = image.rgb + sky*(1.-image.a);
@@ -162,13 +162,14 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
       const nearby=here.lengthSq()<(well?25:324)
       mesh.visible=(nearby || (aerial && !well)) && eye.position.y>y && frustum.intersectsObject(mesh)
       if(!well) {
-        const wet=mesh.visible && !study && !reduced.matches &&
+        const wet=!aerial && !study && !reduced.matches &&
           Math.abs(here.x)<3.5 && Math.abs(here.y)<6 && eye.position.y-1.6<y
         const moved=here.distanceTo(lastStep)
-        if(wet && (!wading || moved>.52)) {
+        if(wet && (!wading || moved>.68)) {
           if(!wading || moved<2) wave[pulse++%wave.length].set(here.x,here.y,seconds.value)
           lastStep.copy(here)
         }
+        if(wading && !nearby) for(const w of wave) w.z=-100
         wading=wet
       }
       if(!mesh.visible) continue

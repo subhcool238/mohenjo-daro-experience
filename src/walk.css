@@ -197,6 +197,5 @@ body.reading #sound { margin-right:0 }
 #enter:disabled { color:var(--paper); background:#34190644; cursor:wait }
 #enter:enabled:hover { background:var(--gold) }
 #welcome small { display:block; line-height:1.7; color:#f6e3ca }
-#aim { position:fixed; z-index:3; pointer-events:none; left:50%; top:50%; transform:translate(-50%,-50%); width:4px; height:4px; border-radius:50%; background:white; box-shadow:0 0 3px #241408 }
 body:has(#welcome[open]) :is(header,main,.shade) { visibility:hidden }
 @media(max-height:480px) { #welcome img {display:none} #welcome h2 {font-size:46px} #welcome .era {margin:0} #enter {margin:12px auto} }

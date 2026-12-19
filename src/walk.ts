@@ -97,3 +97,21 @@ export function passage(i:number,seconds:number) {
   return {x:start.x+(x-start.x)*t,z:start.z+(z-start.z)*t,
     yaw:(heading+(end-heading)*pan)*Math.PI/180,pitch:tilt+(finish-tilt)*pan}
 }
+
+// Follow a continuous slope across the Bath treads without changing collisions.
+export function walkingFloor(p:Position) {
+  const z=Math.abs(p.z)
+  if(Math.abs(p.x+32)>1.65 || z>6) return p.y
+  return Math.max(4.8,7.2-(6-z)*.175/.26)
+}
+
+export function jumpLift(p:Position,t:number) {
+  let lift=Math.max(0,t*(2.65-4.905*t))
+  if(!lift) return 0
+  const nearby=cells.get(Math.floor(p.x)+','+Math.floor(p.z)) ?? []
+  for(const [l,a,r,b,base] of nearby) {
+    if(base>p.y+step && p.x>=l-radius && p.x<=r+radius && p.z>=a-radius && p.z<=b+radius)
+      lift=Math.min(lift,Math.max(0,base-p.y-1.79))
+  }
+  return lift
+}

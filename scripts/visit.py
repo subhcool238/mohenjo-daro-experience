@@ -230,6 +230,14 @@ def check(browser, mobile):
             capture(VIEWS[i])
             if i == 4:
                 check_water(page, width, height)
+            # Re-enter the walk over the landmark, then click again while locked.
+            page.mouse.click(width/2,height/2)
+            page.wait_for_function("document.pointerLockElement===document.querySelector('#world')")
+            page.mouse.click(width/2,height/2)
+            expect(page.locator('#study')).to_be_hidden()
+            expect(page.locator('#overlook')).to_be_hidden()
+            page.evaluate("document.exitPointerLock()")
+            page.wait_for_function("!document.pointerLockElement")
         page.locator('#track button').first.click()
         check_stop(0)
         page.keyboard.press('Space')

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {move,position,place,route,legs,total,speed,eyeHeight} from '../src/walk.ts'
+import {walkingFloor,jumpLift,move,position,place,route,legs,total,speed,eyeHeight} from '../src/walk.ts'
 
 import world from '../src/town.json' with { type: 'json' }
 
@@ -124,8 +124,8 @@ test('sound follows roof spans, stair flights, paving and the pool waterline',()
 test('step spacing depends on distance and surface',()=>{
   assert.equal(stride(0,'earth').step,false)
   assert.equal(stride(.45,'earth').step,false)
-  assert.equal(stride(.45,'stone').step,true)
-  assert.ok(Math.abs(stride(.82,'earth').remainder-.085)<1e-6)
+  assert.equal(stride(.75,'stone').step,true)
+  assert.ok(Math.abs(stride(1.12,'earth').remainder-.06)<1e-6)
 })
 
 import {proximity} from '../src/acoustics.ts'
@@ -145,5 +145,24 @@ test('the six short visits have clear, walkable paths without a long transfer',(
       move(p,target.x-p.x,target.z-p.z)
       check(p,target.x,target.z)
     }
+  }
+})
+
+test('jump rises, peaks and lands without changing the ground position',()=>{
+  const p=position()
+  assert.equal(jumpLift(p,0),0)
+  assert.ok(jumpLift(p,.27)>.35)
+  assert.equal(jumpLift(p,.55),0)
+  assert.deepEqual(p,position())
+})
+test('Bath eye path has no sudden risers in either direction',()=>{
+  for(const sign of [-1,1]) {
+    let y=7.2
+    for(let i=0;i<=400;i++) {
+      const next=walkingFloor({x:-32,z:sign*(6-i/100),y:4.8})
+      assert.ok(Math.abs(next-y)<.01)
+      y=next
+    }
+    assert.equal(y,4.8)
   }
 })

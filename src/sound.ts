@@ -83,7 +83,7 @@ export function soundscape(ctx:BaseAudioContext) {
     step.connect(scene)
     return gain(step,.58)
   })
-  let foot=0
+  let foot=0,lastImpact=-Infinity
   let distance=0, lastRoom=''
   function update(p:Pose,travel:number) {
     // Camera forward is (sin yaw, 0, -cos yaw) in the exported web axes.
@@ -109,8 +109,9 @@ export function soundscape(ctx:BaseAudioContext) {
     for(const source of sources) source(p)
     if(travel>0) {
       const {step,remainder}=stride(distance+travel,floor)
-      if(step) {
-        play(clips[floor][foot%3],feet[foot%2],false,.94+Math.random()*.11)
+      if(step && ctx.currentTime-lastImpact>=.30) {
+        lastImpact=ctx.currentTime
+        play(clips[floor][foot%3],feet[foot%2],false,.98+Math.random()*.05)
         foot++
       }
       distance=remainder

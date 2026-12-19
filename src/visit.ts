@@ -4,7 +4,8 @@ import {movingQuality} from './quality'
 import {exhibit} from './exhibit'
 import {createView} from './render'
 import {plan} from './plan'
-import {eyeHeight, move, position, stops, passage, duration, secondsPerStop} from './walk'
+import {acoustics} from './acoustics'
+import {walkingFloor, jumpLift, eyeHeight, move, position, stops, passage, duration, secondsPerStop} from './walk'
 
 const el=(id:string)=>document.getElementById(id)!
 const canvas=el('world') as HTMLCanvasElement
@@ -29,7 +30,7 @@ let guided=false, dirty=true, ready=false
 let stickX=0,stickY=0,lookId=-1,stickId=-1
 const keys=new Set<string>()
 const subjects=Object.keys(world.views) as (keyof typeof world.views)[]
-let entered=false,edge=0
+let entered=false,edge=0,airTime=-1,lift=0
 const locked=()=>document.pointerLockElement===canvas
 function release() {
   if(locked()) document.exitPointerLock()
@@ -41,7 +42,6 @@ function capture() {
 }
 document.onpointerlockchange=()=>{
   edge=0
-  el('aim').hidden=!locked()
 }
 document.addEventListener('mousemove',e=>{
   if(!locked()||guided||study!==-1||aerial||!entered||open()) return
@@ -135,7 +135,7 @@ function arrive(i:number) {
   if(entered && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     canvas.animate([{opacity:.42},{opacity:1}],{duration:260})
 }
-function jump(i:number) {
+function teleport(i:number) {
   stop()
   clearInput(locked())
   elapsedTour=i*secondsPerStop
@@ -149,12 +149,12 @@ stops.forEach(([name],i)=>{
   tick.textContent=labels[i]
   tick.title=name
   tick.ariaLabel='Go to '+name
-  tick.onclick=()=>jump(i)
+  tick.onclick=()=>teleport(i)
   track.push(tick)
   el('track').append(tick)
   const entry=document.createElement('button')
   entry.innerHTML='<b>0'+(i+1)+'</b>'+name
-  entry.onclick=()=>jump(i)
+  entry.onclick=()=>teleport(i)
   el('destinations').append(entry)
 })
 function updateHud() {
@@ -178,7 +178,7 @@ guide.onclick=event=>{
   if(event.detail===0) return
   if(!ready) return
   if(guided) return stop()
-  if(exploring||elapsedTour>=duration) jump(0)
+  if(exploring||elapsedTour>=duration) teleport(0)
   clearInput()
   guided=true
   guide.ariaPressed='true'
@@ -199,6 +199,9 @@ function advance(dt:number) {
 
 function clearInput(keepLock=false) {
   if(!keepLock) release()
+  airTime=-1
+  lift=0
+  dirty=true
   keys.clear()
   stickX=stickY=0
   stickId=lookId=-1
@@ -220,7 +223,7 @@ window.addEventListener('keydown',e=>{
   if(!entered) return
   if(e.ctrlKey||e.metaKey||e.altKey||open()) return
   if(/^Digit[1-6]$/.test(e.code) && !aerial && study===-1) {
-    if(!e.repeat) jump(Number(e.code.slice(-1))-1)
+    if(!e.repeat) teleport(Number(e.code.slice(-1))-1)
     return
   }
   if(e.code==='KeyV') {
@@ -242,7 +245,23 @@ window.addEventListener('keydown',e=>{
     if(e.code==='ArrowRight') inspect(study+1)
     return
   }
-  if(e.code==='KeyO' && !e.repeat) {inspect(0);return}
+  if(e.code==='KeyO' && !e.repeat) {
+    const id=pick?.(innerWidth/2,innerHeight/2)
+    inspect(Math.max(0,subjects.findIndex(s=>s===id)))
+    return
+  }
+  if(e.code==='Space' && (locked() || document.activeElement===canvas || document.activeElement===document.body)) {
+    e.preventDefault()
+    if(!guided && !e.repeat && airTime<0) {
+      airTime=0
+      dirty=true
+    }
+    return
+  }
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight') {
+    keys.add(e.code)
+    return
+  }
   if(e.code==='KeyM'||e.code==='KeyH') {
     e.preventDefault()
     if(!e.repeat) el(e.code==='KeyM'?'map':'help').click()
@@ -297,17 +316,10 @@ canvas.onpointermove=e=>{
   lastX=e.clientX; lastY=e.clientY
   dirty=true
 }
-canvas.onclick=e=>{
-  if(!locked()) return
-  const id=pick?.(innerWidth/2,innerHeight/2)
-  if(id) inspect(subjects.findIndex(s=>s===id))
-}
 canvas.onpointerup=e=>{
-  if(lookId!==e.pointerId || drag || aerial || study!==-1) return
-  const id=pick?.(e.clientX,e.clientY)
-  const i=subjects.findIndex(s=>s===id)
-  if(i>=0) inspect(i)
-  else if(e.pointerType==='mouse') capture()
+  if(lookId!==e.pointerId || drag || aerial || study!==-1 || e.button!==0) return
+  canvas.focus()
+  if(e.pointerType==='mouse') capture()
 }
 canvas.onlostpointercapture=e=>{if(e.pointerId===lookId) lookId=-1}
 const stick=el('stick')
@@ -337,7 +349,10 @@ function navigate(dt:number) {
   pitch=clamp(pitch+(key('KeyI')-key('KeyK'))*dt*1.3,-1.35,1.25)
   const f=key('KeyW','ArrowUp')-key('KeyS','ArrowDown')-stickY
   const r=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')+stickX
-  const step=dt*2.05/Math.max(1,Math.hypot(f,r))
+  const surface=acoustics(p).floor
+  const pace=surface==='water'?1.05:surface==='stone'?1.28:2.05
+  const fast=key('ShiftLeft','ShiftRight')
+  const step=dt*pace*(fast?1.6:1)/Math.max(1,Math.hypot(f,r))
   const sin=Math.sin(yaw),cos=Math.cos(yaw)
   move(p,(sin*f+cos*r)*step,(-cos*f+sin*r)*step)
   if(f||r) { exploring=true; elapsedTour=0 }
@@ -386,9 +401,9 @@ async function start() {
       yaw+=dt*edge*1.8
       dirty=true
     }
-    const oldX=p.x,oldZ=p.z
+    const oldX=p.x,oldZ=p.z, airborne=airTime>=0
     const wasMoving=moving
-    moving=!!(guided||keys.size||stickX||stickY)
+    moving=!!(airborne||guided||keys.size||stickX||stickY)
     if(wasMoving&&!moving) dirty=true
     const scale=quality(wasMoving?elapsed:0,moving)
     if(aerial) {
@@ -402,7 +417,7 @@ async function start() {
     } else if(study!==-1) {
       if(dirty||view.animate(now)) closeup()
       dirty=false
-    } else if(!open() && (dirty||view.animate(now)||guided||keys.size||stickX||stickY||height!==p.y)) {
+    } else if(!open() && (dirty||view.animate(now)||moving||height!==walkingFloor(p))) {
       if(guided) {
         // Preserve metre-per-second timing across slow frames. Limit turn and
         // collision integration to small intervals, and pause on tab changes.
@@ -414,14 +429,21 @@ async function start() {
         }
       }
       else if(keys.size||stickX||stickY) navigate(dt)
-      height+=(p.y-height)*(1-Math.exp(-dt*15))
-      if(Math.abs(p.y-height)<.001) height=p.y
+      const floor=walkingFloor(p)
+      height+=(floor-height)*(1-Math.exp(-dt*12))
+      if(Math.abs(floor-height)<.001) height=floor
+      if(airborne) {
+        airTime+=dt
+        lift=jumpLift(p,airTime)
+        if(!lift && airTime>0) airTime=-1
+      }
+      canvas.dataset.lift=lift.toFixed(3)
       listener={...p,yaw}
-      view.draw(p.x,height+eyeHeight,p.z,yaw,pitch,false,scale)
+      view.draw(p.x,height+eyeHeight+lift,p.z,yaw,pitch,false,scale)
       updateHud()
       dirty=false
     }
-    listen(listener,cut?0:Math.hypot(p.x-oldX,p.z-oldZ))
+    listen(listener,cut||airborne?0:Math.hypot(p.x-oldX,p.z-oldZ))
     cut=false
     requestAnimationFrame(frame)
   }

@@ -18,7 +18,7 @@ export function acoustics({x,y,z}:Position) {
 
 // Use travelled distance so pushing against masonry stays silent.
 export function stride(distance:number, floor:string) {
-  const length=floor==='stone'?.39:floor==='water'?.52:.735
+  const length=floor==='stone'?.72:floor==='water'?.68:1.06
   return {step:distance>=length, remainder:distance%length}
 }
 

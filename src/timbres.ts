@@ -93,10 +93,13 @@ export function timbres(ctx:BaseAudioContext) {
         low+=(.29+hardness*.56)*(raw-low)
         out[j]=low*Math.min(1,(out.length-j)/360)
       }
-      if(kind!=='water') {
+      if(kind==='sand') {
+        // Keep the recorded scuff, soften its leading edge and tail.
+        for(let j=0;j<out.length;j++)
+          out[j]*=.43*Math.min(1,j/(rate*.008),(out.length-j)/(rate*.1))
+      } else if(kind!=='water') {
         air(b,.007,.14,.56,190,.04)
         air(b,.068+i*.009,.16,.28,340+hardness*450,.12)
-        if(kind==='sand') for(let j=0;j<22;j++) air(b,.06+random()*.18,.022,.063,2600)
       }
       return b
     })
