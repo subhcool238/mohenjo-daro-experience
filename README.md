@@ -2,7 +2,7 @@
 
 Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-[Cards, sound and neighbourhoods](reports/phase-5.md) · [Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-5/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+[Performance and access](reports/phase-6.md) · [Cards, sound and neighbourhoods](reports/phase-5.md) · [Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-5/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
 
 ![Street well with its evidence, interpretation and source](reports/phase-5/detail-well.jpg)
 
@@ -27,7 +27,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-5/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 npm run test:walk` to add a full timed traversal. For hot reload use `npm run dev`. With that server running on port 5173, `python3 scripts/audio.py` checks stereo direction, distance, footsteps and mute at 44.1 and 48 kHz. Set `DEV_URL` if using another port. The viewer needs WebGL 2.
+In a second terminal run `npm test` from the same directory. This runs historical, model and movement tests plus headless Chromium with software WebGL against the production build. It refreshes the screenshots in reports/ and reports/phase-6/. Review changes before committing. Set `VIEWER_URL` for another origin. Use `TIME_WALK=1 python3 scripts/profile.py` for a timed traversal with sound and WebGL counters. Run `python3 scripts/profile.py` for a short six-stop comparison or `python3 scripts/handheld.py` for a high-density touch and rotation test. These three commands run against the same production server as `npm test`. For hot reload use `npm run dev`. With that server running on port 5173, `python3 scripts/audio.py` checks stereo direction, distance, footsteps and mute at 44.1 and 48 kHz. Set `DEV_URL` if using another port. The viewer needs WebGL 2.
 
 ## Generate or edit
 
@@ -42,6 +42,12 @@ The committed models are ready to use. Preserve manual edits before regeneration
 ## Browser architecture
 
 Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and baked lighting. [water.ts](src/water.ts) animates the two exported water meshes and reuses a small planar reflection target. The operating system’s reduced-motion setting freezes the ripples. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
+
+## Rendering budget
+
+Production builds create `dist/models/town.pack` using lossless gzip. The renderer fetches this or the original GLB, according to the availability of browser decompression. Development uses the GLB directly. Keep both files in the production output. The browser suite verifies decoded byte identity for both paths.
+
+[Visibility](src/visibility.ts) filters linked masonry against the camera and copies the corresponding visibility samples in the same order. Near objects keep their full Blender detail. [Quality](src/quality.ts) responds to measured frame intervals and restores the resting resolution after movement. [Picking](src/picking.ts) resolves small objects on the mat. Recheck [walking access](scripts/access.test.mjs) after moving any exhibit.
 
 ## Sound workflow
 

@@ -27,3 +27,7 @@ The modular town, overhead plan, collision bounds, provisional surface textures,
 - The owner’s supplied site photographs, the illustrated map and the [Britannica article](https://www.britannica.com/place/Mohenjo-daro) informed the design. No photograph, map artwork or published illustration was imported or redistributed. [quarters.py](scripts/quarters.py), the revised brick surfaces and the overhead camera are project work. All report images show the project running in Chromium.
 - All audio is generated locally with the Web Audio API using [timbres.ts](src/timbres.ts) and [sound.ts](src/sound.ts). This includes the reverb impulse response, wind, birds, cattle, trickles, lapping, rope and bucket, cart, stone grinding, clay contact and four footstep sounds. No third-party samples, music, voices, paid services, audio libraries or external sound licences are used.
 - [Sound walk](reports/phase-5/sound-walk.mp3) is an original review recording from the browser mix, captured via MediaRecorder and encoded with FFmpeg. The audio in this sample has 9 dB of added gain. It is excluded from the production build.
+
+## Phase 6
+
+The losslessly packed town contains the same project GLB with no new external assets. Node's built-in gzip and the browser's native decompressor perform the conversion. The new captures in reports/phase-6/ show the production build. No additional runtime dependencies or licences were introduced.

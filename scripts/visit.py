@@ -1,4 +1,5 @@
 """Verify the production walk in Chromium and capture the spatial review set."""
+import gzip
 import io
 import json
 import os
@@ -10,7 +11,7 @@ from PIL import Image, ImageStat, ImageChops
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/phase-5'
+OUT = ROOT / 'reports/phase-6'
 OUT.mkdir(parents=True, exist_ok=True)
 URL = os.getenv('VIEWER_URL', 'http://127.0.0.1:4173/')
 WORLD = json.loads((ROOT / 'src/town.json').read_text())
@@ -46,13 +47,26 @@ def check(browser, mobile):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
-    with page.expect_response('**/models/town.glb') as response:
+    # The mobile suite also exercises the original GLB fallback.
+    if mobile:
+        page.add_init_script("Object.defineProperty(window, 'DecompressionStream', {value:undefined})")
+    asset = 'town.glb' if mobile else 'town.pack'
+    with page.expect_response('**/models/'+asset) as response:
         page.goto(URL)
     assert response.value.ok
-    assert response.value.body() == (ROOT / 'public/models/town.glb').read_bytes()
+    data = response.value.body()
+    assert (data if mobile else gzip.decompress(data)) == (ROOT / 'public/models/town.glb').read_bytes()
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
     page.evaluate('document.fonts.ready')
-    assert {'lower.png','upper.png','course-normal.jpg','rough-normal.jpg'} <= received
+    assert {'lower.png','upper.png','course-normal.jpg','rough-normal.jpg',
+            'course.jpg','soil.jpg','grain.jpg','fired.jpg'} <= received
+    assert len(received & {'town.pack','town.glb'}) == 1
+    files = page.evaluate('''[performance.getEntriesByType("navigation")[0],
+                              ...performance.getEntriesByType("resource")]
+                              .map(r=>[r.name, r.encodedBodySize])''')
+    total = sum(n for url,n in files)
+    assert len(data) < total < 30_000_000, files
+    print(width,asset,'initial bytes on HTTP',total,flush=True)
     canvas = page.locator('#world')
     guide = page.locator('#guide')
     atlas = page.locator('#atlas')
@@ -71,12 +85,12 @@ def check(browser, mobile):
         }""")
 
     def capture(name):
-        data = page.screenshot(path=OUT / (name + '.png'), animations='disabled')
+        data = page.screenshot(path=OUT / (name + '.jpg'), quality=94, animations='disabled')
         im = Image.open(io.BytesIO(data)).convert('RGB')
         center = im.crop((width//5, height//3, width*4//5, height*2//3))
         stats = ImageStat.Stat(center)
         assert stats.stddev[0] > 7, name
-        if name.endswith('bath'):
+        if name in ('bath','mobile-pool'):
             # Moving sky reflections and green-blue water contrast with brick.
             water = im.crop((int(.35*width),int(.5*height),int(.65*width),int(.70*height)))
             count = sum(b > r+5 and g > r+5 for r,g,b in water.get_flattened_data())
@@ -150,6 +164,7 @@ def check(browser, mobile):
     expect(canvas).to_have_attribute('data-subject','foundation')
     page.keyboard.press('Escape')
     expect(page.locator('#study')).to_be_hidden()
+    assert page.locator('#world').evaluate('(canvas)=>canvas.width===innerWidth')
     check_stop(0)
     button.click()
     expect(button).to_have_attribute('aria-pressed','false')
@@ -173,7 +188,7 @@ def check(browser, mobile):
         page.locator('#map').tap()
         page.locator('#destinations button').nth(4).tap()
         check_stop(4)
-        capture('mobile-bath')
+        capture('mobile-pool')
         check_water(page, width, height)
         guide.tap()
         expect(guide).to_have_attribute('aria-pressed', 'true')
@@ -263,11 +278,12 @@ def timed_walk(browser):
     page.close()
 
 
-with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                 args=['--enable-unsafe-swiftshader'])
-    check(browser, False)
-    check(browser, True)
-    if os.getenv('TIME_WALK') == '1':
-        timed_walk(browser)
-    browser.close()
+if __name__ == '__main__':
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
+                                     args=['--enable-unsafe-swiftshader'])
+        check(browser, False)
+        check(browser, True)
+        if os.getenv('TIME_WALK') == '1':
+            timed_walk(browser)
+        browser.close()

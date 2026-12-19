@@ -87,3 +87,7 @@ The owner supplied excavation photographs and an illustrated map. The photograph
 The sounds are an interpretation of an imagined morning. The choice of animals, working rhythms, footsteps and acoustic character cannot be recovered from the site. The cart sound evokes traffic outside the house. The stone-like stair tread is a sound design decision. The visible stairs are brick.
 
 The cards use reviewed observations from the registry. Attributed estimates and hypotheses appear under “What we guess”, above the design choices. In particular, the well count is an estimate. Ritual bathing and the storage of grain remain open questions. The foundation is separate from the ten objects. The study does not invent or translate Indus signs.
+
+## Phase 6 · Card review
+
+The 11 cards display 30 reviewed observations and five attributed interpretations. The two unresolved card claims about wells per house and an absence of grain remain withheld. The other open registry items concern the exact doorway construction and ancient sounds. Both are treated as reconstructions. All 38 distinct outbound card URLs returned HTTP 200 on a follow-up GET with redirects enabled. This checks link availability only. The original observations, attribution and limits are preserved in the registry.
