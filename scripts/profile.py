@@ -42,6 +42,7 @@ with sync_playwright() as pw:
     page.add_init_script(PROBE)
     page.goto(URL)
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
+    page.locator('#enter').press('Enter')
     page.wait_for_function('drawStats.frames.length>0')
     gpu=page.evaluate("""() => {
         const gl=document.querySelector('#world').getContext('webgl2')
@@ -61,7 +62,7 @@ with sync_playwright() as pw:
         frames=page.evaluate('drawStats.frames')
         print('elapsed',elapsed,'frames',len(frames),'average FPS',len(frames)/elapsed,
               'max triangles',max(f['triangles'] for f in frames),'final pose',pose,flush=True)
-        assert 40<elapsed<60
+        assert 22<elapsed<45
     else:
         for i,(name,_,_) in enumerate(json.loads((ROOT/'src/town.json').read_text())['stops']):
             if i:

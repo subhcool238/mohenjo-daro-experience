@@ -19,6 +19,7 @@ with sync_playwright() as pw:
     page.on('response',lambda r: errors.append(r.url) if r.status>=400 else None)
     page.goto(URL)
     page.wait_for_selector('#world[data-ready=true]',timeout=60000)
+    page.locator('#enter').press('Enter')
     page.evaluate('document.fonts.ready')
     geometry = """() => {
       const c = document.querySelector('#world')
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
     assert initial[0]*initial[1] < 822000 and all(initial[2:]),initial
     assert page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('town.pack'))")
     page.locator('#guide').tap()
-    page.wait_for_function("Number(document.querySelector('#world').dataset.pose.split(',')[0]) < 135.5")
+    page.wait_for_function("Number(document.querySelector('#world').dataset.pose.split(',')[0]) < 132.9")
     moving = page.evaluate(geometry)
     page.locator('#guide').tap()
     page.wait_for_function("w=>document.querySelector('#world').width===w",arg=initial[0])

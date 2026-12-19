@@ -8,6 +8,15 @@
   <link rel="stylesheet" href="./src/walk.css">
 </head>
 <body>
+  <dialog id="welcome" aria-labelledby="intro">
+    <img src="./mark.svg" width="54" alt="">
+    <div class="era">Indus Valley &nbsp; / &nbsp; c. 2500 BCE</div>
+    <h2 id="intro">Mohenjo-daro</h2>
+    <p>Six places in a reconstructed city. The colours, sounds and missing architecture are imagined.</p>
+    <button id="enter" disabled aria-live="polite">Loading the city…</button>
+    <small>Choose a stop or press 1–6 to jump there.<br>Move the mouse to turn · Esc for menus · Swipe on touch</small>
+  </dialog>
+  <div id="aim" hidden></div>
   <canvas id="world" tabindex="0" aria-label="First-person walk. Move with WASD or arrow keys. Move mouse to look around. Press H for controls."></canvas>
   <div class="shade"></div>
   <header>
@@ -24,13 +33,12 @@
     </nav>
   </header>
   <main>
-    <div id="load" role="status">Loading the lower town…<small>This reconstruction imagines the colours, daily life and sounds of a morning around 2500 BCE.</small></div>
     <div id="stick" aria-label="Drag to walk"><i></i></div>
     <div class="hud">
       <div aria-live="polite"><div class="tag"><span id="zone">Stop 01 / 06</span><button id="closer">Look closer ↗</button></div><h1>Street well</h1></div>
       <div class="hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move
-        <i></i><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Move mouse to look</div>
-      <button id="guide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9Z"/></svg><span>Guided walk</span><time>0:42</time></button>
+        <i></i>Esc for menus</div>
+      <button id="guide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9Z"/></svg><span>Guided walk</span><time>0:24</time></button>
     </div>
     <div id="track" aria-label="Jump to a stop"></div>
   </main>
@@ -53,6 +61,7 @@
   </section>
   <div id="overlook" hidden>
     <div class="tag">Reconstructed layout</div>
+    <span>Move mouse or swipe to rotate 360°</span>
     <button id="land">Return to walk</button>
   </div>
   <dialog id="atlas" aria-labelledby="maptitle">
@@ -72,11 +81,11 @@
     <p>We chose the water levels in the well and Great Bath. You can wade across the pool using either staircase. “Great Hall” is a working name for the nearby foundation. Its use remains uncertain.</p>
     <dl>
       <dt>Move</dt><dd>WASD, arrow keys or the touch stick</dd>
-      <dt>Look</dt><dd>Move your mouse, swipe or use I J K L. Hold Shift to point without turning.</dd>
+      <dt>Look</dt><dd>Move your mouse to turn freely. Esc releases the pointer. Click the scene to resume. Swipe on touch or use I J K L.</dd>
       <dt>Guided walk</dt><dd>Click or tap Guided walk to start. Click Pause to stop. Choose a named stop to jump there. Look closer opens its object card.</dd>
-      <dt>Inspect</dt><dd>Tap an object or press O. Use the arrows to browse, drag to turn and Esc to return.</dd>
+      <dt>Inspect</dt><dd>Tap an object or press O. Use the arrows to browse, move the mouse or swipe to rotate 360°, and press Esc to return. J and L also rotate the view.</dd>
       <dt>Sound</dt><dd>Use the speaker or V to turn on wind, wildlife, footsteps and nearby activity. Headphones help with direction.</dd>
-      <dt>Site map</dt><dd>M to open · Esc to close</dd>
+      <dt>Site map</dt><dd>1–6 to jump · M to open · Esc to close</dd>
     </dl>
     <a href="./brick.html">Explore the baked brick study →</a><p><a href="./reel.html">Watch the 24-second tour →</a></p>
   </dialog>

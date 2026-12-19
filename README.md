@@ -8,10 +8,10 @@ Explore a three-zone architectural study inspired by the Mature Harappan city. T
 
 ## Explore
 
-- Move with WASD or the arrow keys. Move the mouse to look. Hold Shift to move the cursor without turning. Swipe to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
-- Click or tap **Guided walk** for six seven-second visits. Space and Enter cannot start it. Select any named stop to start there and **Look closer** for its object. Manual input pauses the walk. At the last stop **Walk again** restarts it.
-- Use M for the site map or the six named shortcuts to travel to a stop. Choose **View from above** on the map to see the raised western neighbourhood, then drag to turn. Press H for the visitor guide. Escape closes dialogs.
-- Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, drag to change angle and return with Escape or **Return to walk**. The walk pauses during inspection. Scroll through the card to compare excavated evidence with interpretation. Expand **More sources** to see all references. Links open in a separate tab.
+- Select **Enter experience** after loading. Move with WASD or the arrow keys. Move the mouse to turn freely. Escape releases the pointer for menus. Click empty space in the scene to resume. Swipe to look around or turn with J and L and tilt with I and K. On touchscreens drag the circular stick to move and swipe the view to look.
+- Click or tap **Guided walk** for six four-second visits. Space and Enter cannot start it. Select any named stop to start there and **Look closer** for its object. Manual input pauses the walk. At the last stop **Walk again** restarts it.
+- Use M for the site map or keys 1–6 to travel to a stop. Choose **View from above** on the map to see the raised western neighbourhood, then move the mouse sideways, swipe or hold J or L to circle the city. Drag vertically to tilt. Press H for the visitor guide. Escape closes dialogs.
+- Select the magnifying glass, press O or tap a model to inspect it. Move between the ten objects and the foundation with the left and right arrows, rotate 360° with the same controls as the aerial view and return with Escape or **Return to walk**. The walk pauses during inspection. Scroll through the card to compare excavated evidence with interpretation. Expand **More sources** to see all references. Links open in a separate tab.
 - Select the speaker or press V for reconstructed sound. The walk starts silent. Headphones help with direction. Try walking past the well, stepping under the roof beside the washing area and descending into the Great Bath.
 - Visit the separate baked brick study from the guide. Drag to orbit and scroll or pinch to zoom. Study notes include measurements and references. Select the site name to return to the lane.
 

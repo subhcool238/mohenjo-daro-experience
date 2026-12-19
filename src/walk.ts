@@ -84,13 +84,15 @@ export const passages=[
   [-27.28,7.6,-32,-.32,-.38],
   [-57,17,-154,-.10,-.14],
 ]
-export const secondsPerStop=7
+export const secondsPerStop=4
 export const duration=secondsPerStop*stops.length
 export function passage(i:number,seconds:number) {
   const [,at,heading]=stops[i]
   const start=position(at)
   const [x,z,end,tilt,finish]=passages[i]
-  const t=Math.min(1,Math.max(0,seconds/secondsPerStop))
+  // Begin close to the exhibit. Preserve the view down the Bath axis.
+  const offset=[.62,.57,.52,.48,0,.25][i]
+  const t=offset+(1-offset)*Math.min(1,Math.max(0,seconds/secondsPerStop))
   const pan=t*t*(3-2*t)
   return {x:start.x+(x-start.x)*t,z:start.z+(z-start.z)*t,
     yaw:(heading+(end-heading)*pan)*Math.PI/180,pitch:tilt+(finish-tilt)*pan}

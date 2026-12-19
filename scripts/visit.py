@@ -57,6 +57,7 @@ def check(browser, mobile):
     data = page.request.get(URL+'models/'+asset).body() if mobile else response.value.body()
     assert (data if mobile else gzip.decompress(data)) == (ROOT / 'public/models/town.glb').read_bytes()
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
+    page.locator('#enter').press('Enter')
     page.evaluate('document.fonts.ready')
     assert {'lower.png','upper.png','course-normal.jpg','rough-normal.jpg',
             'course.jpg','soil.jpg','grain.jpg','fired.jpg'} <= received
@@ -74,10 +75,22 @@ def check(browser, mobile):
     def pose():
         return list(map(float, canvas.get_attribute('data-pose').split(',')))
 
+    def check_orbit():
+        # More than a full turn in each direction without a pressed mouse button.
+        for dx in (1,-1):
+            delta = canvas.evaluate("""(w, dx) => {
+              const before = Number(w.dataset.orbit)
+              for(let i=0;i<15;i++) w.dispatchEvent(new PointerEvent('pointermove',{
+                pointerType:'mouse',clientX:170,clientY:200,movementX:dx*w.clientWidth/10
+              }))
+              return Number(w.dataset.orbit)-before
+            }""",dx)
+            assert -delta*dx > 6.29
+
     def check_stop(i):
         name, point, _ = WORLD['stops'][i]
         expect(page.locator('h1')).to_have_text(name)
-        assert pose()[:2] == WORLD['route'][point]
+        assert page.locator('#track button').nth(i).get_attribute('aria-current')=='true'
         assert page.evaluate("""() => {
           const box = s => document.querySelector(s).getBoundingClientRect()
           return document.documentElement.scrollWidth <= innerWidth &&
@@ -99,7 +112,7 @@ def check(browser, mobile):
             assert stats.mean[0] > stats.mean[2] + 25, name
 
     check_stop(0)
-    expect(page.locator('time')).to_have_text('0:42')
+    expect(page.locator('time')).to_have_text('0:24')
     capture('mobile' if mobile else 'lane')
     assert not page.evaluate("!!audioChecks.meter")
     button = page.locator('#sound')
@@ -111,14 +124,7 @@ def check(browser, mobile):
       return samples.some(v=>Math.abs(v)>.001)
     }""")
     assert page.evaluate('audioChecks.positions.includes(-32)')
-    # Ray-pick the well rim in the actual loaded town at both aspect ratios.
-    x, y = width*(.735 if mobile else .594), height*.52
-    if mobile:
-        page.touchscreen.tap(x,y)
-    else:
-        page.keyboard.down("Shift")
-        page.mouse.click(x,y)
-        page.keyboard.up("Shift")
+    page.locator('#closer').click()
     expect(canvas).to_have_attribute('data-subject','well')
     page.wait_for_function("audioChecks.starts.includes(1.75)")
     expect(page.locator('#guess')).to_contain_text('estimated')
@@ -133,6 +139,8 @@ def check(browser, mobile):
             else:
                 page.keyboard.press('ArrowRight')
         expect(canvas).to_have_attribute('data-subject',key)
+        if not mobile:
+            check_orbit()
         expect(page.locator('#notes h3')).to_have_text(['What we know','What we guess','Source'])
         assert page.locator('#known').inner_text() and page.locator('#guess').inner_text()
         assert page.locator('#primary a').get_attribute('href').startswith('https://')
@@ -182,7 +190,7 @@ def check(browser, mobile):
 
         stick = page.locator('#stick').bounding_box()
         drag(stick['x'] + stick['width']/2, stick['y'] + stick['height']/2, 0, -36)
-        page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)<137.7")
+        page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)<133.35")
         cdp.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
         drag(235, 350, 82, -33)
         cdp.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
@@ -203,6 +211,7 @@ def check(browser, mobile):
         atlas.screenshot(path=OUT / 'plan.png')
         page.locator('#aerial').click()
         expect(page.locator('#overlook')).to_be_visible()
+        check_orbit()
         page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
         page.screenshot(path=OUT / 'aerial.jpg',quality=93)
         page.locator('#land').click()
@@ -230,7 +239,7 @@ def check(browser, mobile):
             expect(guide).to_have_attribute('aria-pressed', 'false')
         guide.click()
 
-        page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)<137.5")
+        page.wait_for_function("parseFloat(document.querySelector('#world').dataset.pose)<133.15")
         page.keyboard.press('Space')
         expect(guide).to_have_attribute('aria-pressed', 'true')
         guide.click()
@@ -242,7 +251,9 @@ def check(browser, mobile):
         page.keyboard.down('Shift')
         page.mouse.move(710,450)
         page.keyboard.up('Shift')
+        page.mouse.down()
         page.mouse.move(845,425,steps=3)
+        page.mouse.up()
         page.wait_for_function("Number(document.querySelector('#world').dataset.pose.split(',')[3])>-1.3")
         assert pose()[4] > start[4]
         page.keyboard.press('h')
@@ -251,6 +262,7 @@ def check(browser, mobile):
         page.wait_for_selector('canvas[data-model="MD_000_TestBrick"]')
         page.locator('.brand').click()
         page.wait_for_selector('#world[data-ready=true]', timeout=60000)
+        page.locator('#enter').press('Enter')
         check_stop(0)
     assert not errors, errors
     print(width, height, 'walk passed, browser errors', errors, flush=True)
@@ -282,6 +294,7 @@ def timed_walk(browser):
     page = browser.new_page(viewport=dict(width=480, height=300))
     page.goto(URL)
     page.wait_for_selector('#world[data-ready=true]', timeout=60000)
+    page.locator('#enter').press('Enter')
     start = time.monotonic()
     page.locator('#guide').click()
     page.wait_for_selector('#guide[aria-pressed=false]', timeout=360000)

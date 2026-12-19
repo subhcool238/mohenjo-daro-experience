@@ -22,7 +22,7 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D reflection;
   uniform vec2 centre;
   uniform float seconds;
-  uniform vec3 stepWave;
+  uniform vec3 stepWave[4];
   uniform bool well;
 
   void main() {
@@ -33,15 +33,17 @@ const fragmentShader = /* glsl */ `
     float a = sin(dot(q,vec2(3.1,6.6)) + .93*t + .73*sin(q.x*4.-t*.7));
     float b = sin(dot(q,vec2(-7.2,11.7)) - 1.27*t + .64*cos(q.y*3.+t*.83));
     float c = sin(dot(q,vec2(13.,-25.)) + 1.61*t + b*1.3);
-    vec2 slope = vec2(a*.009-b*.006, a*.014+b*.011+c*.006);
+    vec2 slope = vec2(a*.005-b*.003, a*.008+b*.005+c*.003);
     if (!well) {
-      // One short-lived outward pulse at the nearest point on the water.
-      vec2 offset = p-stepWave.xy;
-      float radius = length(offset);
-      float age = t-stepWave.z;
-      float delta = radius-age*1.18;
-      slope += .038 * offset/max(.02,radius) * sin(18.*delta)
-             * exp(-5.*delta*delta) * (1.-smoothstep(.1,3.2,age));
+      for(int i=0;i<4;i++) {
+        vec2 offset=p-stepWave[i].xy;
+        float radius=length(offset);
+        float age=t-stepWave[i].z;
+        float delta=radius-age*1.05;
+        float envelope=smoothstep(0.,.12,age)*(1.-smoothstep(.28,1.5,age));
+        slope+=.021*offset/max(.04,radius)*sin(15.*delta)
+             * exp(-9.*delta*delta)*envelope/(1.+radius);
+      }
     }
     vec3 n = normalize(vec3(slope.x,1.,slope.y));
     float view = clamp(dot(n,eye),0.,1.);
@@ -103,7 +105,8 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
   const copy=new T.PerspectiveCamera()
   const reflectedView=new T.Matrix4()
   const seconds={value:0}
-  const wave=new T.Vector3(0,0,-100)
+  const wave=Array.from({length:4},()=>new T.Vector3(0,0,-100))
+  let pulse=0,wading=false
   const surfaces=new Map<Basin,T.Mesh>()
   const frustum=new T.Frustum()
   const pv=new T.Matrix4()
@@ -143,9 +146,11 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
   })
   if(surfaces.size!==2) throw Error('Missing water geometry')
 
-  function update(study:boolean,aerial:boolean,scale:number,filmTime?:number) {
+  function update(study:boolean,aerial:boolean,_scale:number,filmTime?:number) {
     const now=performance.now()
-    seconds.value=filmTime??(reduced.matches?0:now*.001)
+    // Bound phase change after a slow frame or a backgrounded tab.
+    if(filmTime!==undefined) seconds.value=filmTime
+    else if(!reduced.matches) seconds.value+=Math.min(.06,(now-lastDraw)*.001)
     lastDraw=now
     eye.updateMatrixWorld()
     frustum.setFromProjectionMatrix(pv.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
@@ -156,26 +161,22 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
       const well=key==='well'
       const nearby=here.lengthSq()<(well?25:324)
       mesh.visible=(nearby || (aerial && !well)) && eye.position.y>y && frustum.intersectsObject(mesh)
-      if(!mesh.visible) continue
-      active=!aerial
-      if(!well && !study && !reduced.matches) {
+      if(!well) {
+        const wet=mesh.visible && !study && !reduced.matches &&
+          Math.abs(here.x)<3.5 && Math.abs(here.y)<6 && eye.position.y-1.6<y
         const moved=here.distanceTo(lastStep)
-        if(moved>.83) {
-          if(moved<2 && Math.abs(here.x)<5.3 && Math.abs(here.y)<7.9) {
-            wave.set(T.MathUtils.clamp(here.x,-3.47,3.47),T.MathUtils.clamp(here.y,-5.97,5.97),seconds.value)
-          }
+        if(wet && (!wading || moved>.52)) {
+          if(!wading || moved<2) wave[pulse++%wave.length].set(here.x,here.y,seconds.value)
           lastStep.copy(here)
         }
+        wading=wet
       }
-      const width=scale<.8?size/2:size
-      if(target.width!==width) {
-        target.setSize(width,width)
-        previousBasin=undefined
-      }
+      if(!mesh.visible) continue
+      active=!aerial
       // The same projected image remains valid while the eye is still.
       if(previousBasin!==key || previousProjection!==eye.projectionMatrix.elements[0] ||
-         previous.distanceToSquared(eye.position)>(well?.0025:.0144) ||
-         rotation.angleTo(eye.quaternion)>.045) {
+         !previous.equals(eye.position) ||
+         !rotation.equals(eye.quaternion)) {
         mirrorCamera(eye,copy,y)
         copy.layers.set(well?2:1)
         reflectedView.multiplyMatrices(copy.projectionMatrix,copy.matrixWorldInverse)
@@ -189,5 +190,5 @@ export function waterView(renderer:T.WebGLRenderer, scene:T.Scene, eye:T.Perspec
       }
     }
   }
-  return {update, animate:(now:number)=>active && !reduced.matches && now-lastDraw>=(handheld?66:48)}
+  return {update, animate:(_now:number)=>active && !reduced.matches}
 }

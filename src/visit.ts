@@ -8,6 +8,10 @@ import {eyeHeight, move, position, stops, passage, duration, secondsPerStop} fro
 
 const el=(id:string)=>document.getElementById(id)!
 const canvas=el('world') as HTMLCanvasElement
+const welcome=el('welcome') as HTMLDialogElement
+const enter=el('enter') as HTMLButtonElement
+welcome.oncancel=e=>e.preventDefault()
+welcome.showModal()
 const guide=el('guide') as HTMLButtonElement
 const atlas=el('atlas') as HTMLDialogElement
 const info=el('info') as HTMLDialogElement
@@ -25,6 +29,33 @@ let guided=false, dirty=true, ready=false
 let stickX=0,stickY=0,lookId=-1,stickId=-1
 const keys=new Set<string>()
 const subjects=Object.keys(world.views) as (keyof typeof world.views)[]
+let entered=false,edge=0
+const locked=()=>document.pointerLockElement===canvas
+function release() {
+  if(locked()) document.exitPointerLock()
+  edge=0
+}
+function capture() {
+  if(!canvas.requestPointerLock) return
+  try { canvas.requestPointerLock()?.catch(()=>{}) } catch { /* Edge turning still works. */ }
+}
+document.onpointerlockchange=()=>{
+  edge=0
+  el('aim').hidden=!locked()
+}
+document.addEventListener('mousemove',e=>{
+  if(!locked()||guided||study!==-1||aerial||!entered||open()) return
+  yaw+=e.movementX*.003
+  pitch=clamp(pitch-e.movementY*.0024,-1.35,1.25)
+  dirty=true
+})
+enter.onclick=e=>{
+  if(!ready) return location.reload()
+  entered=true
+  welcome.close()
+  canvas.focus()
+  if((e as PointerEvent).pointerType==='mouse' && matchMedia('(pointer:fine)').matches) capture()
+}
 let resize=()=>{}
 let aerial=false
 let study=-1, angle=0, tilt=0
@@ -34,6 +65,7 @@ function inspect(i:number) {
   clearInput()
   study=(i+subjects.length)%subjects.length
   angle=tilt=0
+  canvas.dataset.orbit='0'
   const id=subjects[study]
   canvas.dataset.subject=id
   hideWalk()
@@ -54,6 +86,7 @@ function leave() {
   document.body.classList.remove('reading')
   el('overlook').hidden=true
   resize()
+  delete canvas.dataset.orbit
   delete canvas.dataset.subject
   el('study').hidden=true
   document.querySelector('main')!.hidden=false
@@ -66,6 +99,7 @@ el('aerial').onclick=()=>{
   atlas.close()
   hideWalk()
   angle=tilt=0
+  canvas.dataset.orbit='0'
   aerial=true
   dirty=true
   el('overlook').hidden=false
@@ -78,7 +112,7 @@ el('back').onclick=leave
 const open=()=>atlas.open||info.open
 const track:HTMLButtonElement[]=[]
 el('plan').innerHTML=plan()
-el('distance').textContent='Six short visits · 42 seconds · Select a place to go straight there.'
+el('distance').textContent='Six short visits · 24 seconds · Select a place to go straight there.'
 el('closer').onclick=()=>inspect(subjects.indexOf(exhibits[current]))
 function stop() {
   guided=false
@@ -92,15 +126,18 @@ function arrive(i:number) {
   exploring=false
   cut=true
   p=position(stops[i][1])
+  const start=passage(i,0)
+  move(p,start.x-p.x,start.z-p.z)
   height=p.y
-  ;({yaw,pitch}=passage(i,0))
+  yaw=start.yaw
+  pitch=start.pitch
   dirty=true
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if(entered && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     canvas.animate([{opacity:.42},{opacity:1}],{duration:260})
 }
 function jump(i:number) {
   stop()
-  clearInput()
+  clearInput(locked())
   elapsedTour=i*secondsPerStop
   arrive(i)
   if(atlas.open) atlas.close()
@@ -160,7 +197,8 @@ function advance(dt:number) {
   if(elapsedTour>=duration) stop()
 }
 
-function clearInput() {
+function clearInput(keepLock=false) {
+  if(!keepLock) release()
   keys.clear()
   stickX=stickY=0
   stickId=lookId=-1
@@ -179,9 +217,19 @@ expand.onclick=()=>document.fullscreenElement?document.exitFullscreen():document
 document.onfullscreenchange=()=>{expand.ariaLabel=document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'}
 const key=(...codes:string[])=>Number(codes.some(code=>keys.has(code)))
 window.addEventListener('keydown',e=>{
+  if(!entered) return
   if(e.ctrlKey||e.metaKey||e.altKey||open()) return
+  if(/^Digit[1-6]$/.test(e.code) && !aerial && study===-1) {
+    if(!e.repeat) jump(Number(e.code.slice(-1))-1)
+    return
+  }
   if(e.code==='KeyV') {
     if(!e.repeat) speaker.click()
+    return
+  }
+  if((aerial||study!==-1) && (/^Key[JL]$/.test(e.code) || (aerial && /^Arrow(Left|Right)$/.test(e.code)))) {
+    e.preventDefault()
+    keys.add(e.code)
     return
   }
   if(aerial) {
@@ -205,10 +253,19 @@ window.addEventListener('keydown',e=>{
   }
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
+function orbit(dx:number,dy=0) {
+  angle+=dx
+  tilt=clamp(tilt+dy,aerial?-.48:-.20,aerial?.55:.20)
+  canvas.dataset.orbit=String(angle)
+  dirty=true
+}
 let lastX=0,lastY=0,startX=0,startY=0,drag=false
+canvas.onpointerleave=()=>{edge=0}
 canvas.onpointerdown=e=>{
+  if(locked()) return
   if(lookId!==-1) return
   stop()
+  edge=0
   lookId=e.pointerId
   startX=lastX=e.clientX; startY=lastY=e.clientY; drag=false
   canvas.setPointerCapture(lookId)
@@ -216,18 +273,23 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
   const scale=2.6/Math.max(480,Math.min(innerWidth,innerHeight))
+  if(locked()) return
   if(e.pointerId!==lookId) {
-    // Shift frees the cursor for pointing at exhibits or moving back to centre.
-    if(e.pointerType!=='mouse'||e.buttons||e.shiftKey||guided||aerial||study!==-1||open()||!ready) return
-    yaw+=e.movementX*scale
-    pitch=clamp(pitch-e.movementY*scale*.7,-1.35,1.25)
-    dirty=true
+    // At the screen edge keep turning even if the browser denies pointer lock.
+    edge=0
+    if(e.pointerType!=='mouse'||e.shiftKey||guided||!entered||open()) return
+    const width=canvas.clientWidth
+    if(aerial||study!==-1) {
+      // Keep the top and bottom clear for moving to and from controls.
+      if(e.clientY<80 || e.clientY>canvas.clientHeight-90) return
+      orbit(-e.movementX*Math.PI*2/width)
+    }
+    edge=e.clientX<12?-1:e.clientX>width-12?1:0
     return
   }
   drag ||= Math.hypot(e.clientX-startX,e.clientY-startY)>5
   if(study!==-1||aerial) {
-    angle=clamp(angle-(e.clientX-lastX)*scale,-.46,.46)
-    tilt=clamp(tilt+(e.clientY-lastY)*scale,-.20,.20)
+    orbit(-(e.clientX-lastX)*Math.PI*2/canvas.clientWidth,(e.clientY-lastY)*scale)
   } else if(drag) {
     yaw+=(e.clientX-lastX)*scale
     pitch=clamp(pitch-(e.clientY-lastY)*scale,-1.35,1.25)
@@ -235,11 +297,17 @@ canvas.onpointermove=e=>{
   lastX=e.clientX; lastY=e.clientY
   dirty=true
 }
+canvas.onclick=e=>{
+  if(!locked()) return
+  const id=pick?.(innerWidth/2,innerHeight/2)
+  if(id) inspect(subjects.findIndex(s=>s===id))
+}
 canvas.onpointerup=e=>{
   if(lookId!==e.pointerId || drag || aerial || study!==-1) return
   const id=pick?.(e.clientX,e.clientY)
   const i=subjects.findIndex(s=>s===id)
   if(i>=0) inspect(i)
+  else if(e.pointerType==='mouse') capture()
 }
 canvas.onlostpointercapture=e=>{if(e.pointerId===lookId) lookId=-1}
 const stick=el('stick')
@@ -276,15 +344,26 @@ function navigate(dt:number) {
 }
 async function start() {
   const view=await createView(canvas)
+  arrive(0)
   resize=view.resize
   pick=view.pick
   function closeup() {
-    const [[x,y,z],[a,b,c]]=world.views[subjects[study]]
+    const id=subjects[study]
+    const [[x,y,z],[a,b,c]]=world.views[id]
     const handheld=canvas.clientWidth<canvas.clientHeight
     const compact=['seal','weights','ornaments','cart','brick','pottery'].includes(subjects[study])
-    const r=Math.hypot(x-a,y-b,z-c)*(handheld&&compact?1.24:1)
+    const r=id==='bathing'?2.55:Math.hypot(x-a,y-b,z-c)*(handheld&&compact?1.24:1)
     const heading=Math.atan2(a-x,z-c)+angle
-    const pitch=clamp(Math.atan2(b-y,Math.hypot(a-x,c-z))+tilt,-1.55,1.55)
+    // Keep the orbit inside the bathing room and the Bath colonnade.
+    // The drain has only 51 cm of clearance toward the lane wall.
+    let elevation=Math.atan2(y-b,Math.hypot(a-x,c-z))-tilt
+    if(id==='bathing'||id==='bath') elevation=1.27-tilt*.7
+    if(id==='drain'||id==='brick') {
+      const towardWall=r*Math.cos(heading)
+      if(towardWall>.43) elevation=Math.max(elevation,Math.acos(.43/towardWall))
+    }
+    if(id==='pottery') elevation=Math.max(elevation,.96)
+    const pitch=-clamp(elevation,.16,1.55)
     const plane=r*Math.cos(pitch)
     const eyeX=a-plane*Math.sin(heading), eyeY=b-r*Math.sin(pitch), eyeZ=c+plane*Math.cos(heading)
     // Listen from the inspected location at its local floor level.
@@ -299,6 +378,14 @@ async function start() {
     const elapsed=now-last
     const dt=clamp(elapsed/1000,0,.35)
     last=now
+    if(aerial||study!==-1) {
+      const turn=key('KeyL','ArrowRight')-key('KeyJ','ArrowLeft')+edge
+      if(turn) orbit(-turn*Math.min(dt,.1)*2)
+    }
+    if(edge && entered && !guided && !open() && !aerial && study===-1) {
+      yaw+=dt*edge*1.8
+      dirty=true
+    }
     const oldX=p.x,oldZ=p.z
     const wasMoving=moving
     moving=!!(guided||keys.size||stickX||stickY)
@@ -339,12 +426,16 @@ async function start() {
     requestAnimationFrame(frame)
   }
   frame(last)
-  el('load').remove()
+  enter.textContent='Enter experience'
+  enter.disabled=false
+  enter.focus()
   canvas.dataset.ready='true'
   ready=true
   speaker.disabled=false
 }
 start().catch(err=>{
-  el('load').textContent='The walk could not load. Check WebGL 2 support and reload.'
+  enter.textContent='Retry loading'
+  enter.disabled=false
+  welcome.querySelector('small')!.textContent='The city could not load. Check WebGL 2 support.'
   console.error(err)
 })

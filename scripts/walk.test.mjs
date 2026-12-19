@@ -136,12 +136,12 @@ test('local sound fades continuously to silence at the edge of its radius',()=>{
 
 import {duration, passage, stops, secondsPerStop} from '../src/walk.ts'
 test('the six short visits have clear, walkable paths without a long transfer',()=>{
-  assert.equal(duration,42)
+  assert.equal(duration,24)
   for(const [i,[name,start]] of stops.entries()) {
     const p=position(start)
     for(let frame=0;frame<=secondsPerStop*60;frame++) {
       const target=passage(i,frame/60)
-      assert.ok(Math.hypot(target.x-p.x,target.z-p.z)<.02,name)
+      if(frame) assert.ok(Math.hypot(target.x-p.x,target.z-p.z)<.02,name)
       move(p,target.x-p.x,target.z-p.z)
       check(p,target.x,target.z)
     }
