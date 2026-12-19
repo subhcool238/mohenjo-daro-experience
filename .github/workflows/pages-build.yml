@@ -1,0 +1,33 @@
+name: Prepare static site
+"on":
+  workflow_dispatch:
+    inputs:
+      free_runner:
+        description: Confirm free standard-runner minutes are available
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: inputs.free_runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node --test scripts/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mohenjo-daro-experience
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
