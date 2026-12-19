@@ -5,7 +5,7 @@ import {exhibit} from './exhibit'
 import {createView} from './render'
 import {plan} from './plan'
 import {acoustics} from './acoustics'
-import {walkingFloor, jumpLift, eyeHeight, move, position, stops, passage, duration, secondsPerStop} from './walk'
+import {walkingFloor, motion, launch, travel, roof, landing, eyeHeight, move, position, stops, passage, duration, secondsPerStop} from './walk'
 
 const el=(id:string)=>document.getElementById(id)!
 const canvas=el('world') as HTMLCanvasElement
@@ -30,7 +30,7 @@ let guided=false, dirty=true, ready=false
 let stickX=0,stickY=0,lookId=-1,stickId=-1
 const keys=new Set<string>()
 const subjects=Object.keys(world.views) as (keyof typeof world.views)[]
-let entered=false,edge=0,airTime=-1,lift=0
+let entered=false,edge=0,body=motion()
 const locked=()=>document.pointerLockElement===canvas
 function release() {
   if(locked()) document.exitPointerLock()
@@ -57,7 +57,34 @@ enter.onclick=e=>{
   if((e as PointerEvent).pointerType==='mouse' && matchMedia('(pointer:fine)').matches) capture()
 }
 let resize=()=>{}
-let aerial=false
+let aerial=false,choosing=false
+let surfaceAt:((x:number,y:number)=>{x:number,z:number}|undefined)|undefined
+function relocate(target:typeof p) {
+  stop()
+  clearInput(locked())
+  p=target
+  height=p.y
+  body=motion()
+  cut=exploring=dirty=true
+  elapsedTour=0
+  pitch=-.35
+  canvas.focus()
+  updateHud()
+}
+function rooftop() {
+  const target=roof(p)
+  if(!target) return
+  yaw=Math.atan2(p.x-target.x,target.z-p.z)
+  if(atlas.open) atlas.close()
+  relocate(target)
+}
+el('roof').onclick=rooftop
+el('choose').onclick=()=>{
+  choosing=!choosing
+  edge=0
+  el('choose').textContent=choosing?'Tap a roof or street':'Choose landing'
+}
+el('leap').onclick=()=>{stop();launch(body);canvas.focus()}
 let study=-1, angle=0, tilt=0
 let pick:((x:number,y:number)=>string|undefined)|undefined
 function inspect(i:number) {
@@ -100,6 +127,8 @@ el('aerial').onclick=()=>{
   hideWalk()
   angle=tilt=0
   canvas.dataset.orbit='0'
+  choosing=false
+  el('choose').textContent='Choose landing'
   aerial=true
   dirty=true
   el('overlook').hidden=false
@@ -122,6 +151,7 @@ function stop() {
   dirty=true
 }
 function arrive(i:number) {
+  body=motion()
   current=i
   exploring=false
   cut=true
@@ -199,8 +229,6 @@ function advance(dt:number) {
 
 function clearInput(keepLock=false) {
   if(!keepLock) release()
-  airTime=-1
-  lift=0
   dirty=true
   keys.clear()
   stickX=stickY=0
@@ -250,12 +278,10 @@ window.addEventListener('keydown',e=>{
     inspect(Math.max(0,subjects.findIndex(s=>s===id)))
     return
   }
+  if(e.code==='KeyR' && !e.repeat) {rooftop();return}
   if(e.code==='Space' && (locked() || document.activeElement===canvas || document.activeElement===document.body)) {
     e.preventDefault()
-    if(!guided && !e.repeat && airTime<0) {
-      airTime=0
-      dirty=true
-    }
+    if(!guided && !e.repeat) launch(body)
     return
   }
   if(e.code==='ShiftLeft'||e.code==='ShiftRight') {
@@ -296,6 +322,7 @@ canvas.onpointermove=e=>{
   if(e.pointerId!==lookId) {
     // At the screen edge keep turning even if the browser denies pointer lock.
     edge=0
+    if(aerial && choosing) return
     if(e.pointerType!=='mouse'||e.shiftKey||guided||!entered||open()) return
     const width=canvas.clientWidth
     if(aerial||study!==-1) {
@@ -317,7 +344,16 @@ canvas.onpointermove=e=>{
   dirty=true
 }
 canvas.onpointerup=e=>{
-  if(lookId!==e.pointerId || drag || aerial || study!==-1 || e.button!==0) return
+  if(lookId!==e.pointerId || drag || study!==-1 || e.button!==0) return
+  if(aerial) {
+    if(!choosing) return
+    const point=surfaceAt?.(e.clientX,e.clientY)
+    if(!point) return
+    const target=landing(point.x,point.z)
+    if(!target) return
+    leave()
+    relocate(target)
+  }
   canvas.focus()
   if(e.pointerType==='mouse') capture()
 }
@@ -352,9 +388,9 @@ function navigate(dt:number) {
   const surface=acoustics(p).floor
   const pace=surface==='water'?1.05:surface==='stone'?1.28:2.05
   const fast=key('ShiftLeft','ShiftRight')
-  const step=dt*pace*(fast?1.6:1)/Math.max(1,Math.hypot(f,r))
+  const step=pace*(fast?1.6:1)/Math.max(1,Math.hypot(f,r))
   const sin=Math.sin(yaw),cos=Math.cos(yaw)
-  move(p,(sin*f+cos*r)*step,(-cos*f+sin*r)*step)
+  travel(p,body,(sin*f+cos*r)*step,(-cos*f+sin*r)*step,dt)
   if(f||r) { exploring=true; elapsedTour=0 }
 }
 async function start() {
@@ -362,6 +398,7 @@ async function start() {
   arrive(0)
   resize=view.resize
   pick=view.pick
+  surfaceAt=view.surfaceAt
   function closeup() {
     const id=subjects[study]
     const [[x,y,z],[a,b,c]]=world.views[id]
@@ -401,7 +438,7 @@ async function start() {
       yaw+=dt*edge*1.8
       dirty=true
     }
-    const oldX=p.x,oldZ=p.z, airborne=airTime>=0
+    const oldX=p.x,oldZ=p.z, airborne=!body.grounded
     const wasMoving=moving
     moving=!!(airborne||guided||keys.size||stickX||stickY)
     if(wasMoving&&!moving) dirty=true
@@ -428,22 +465,18 @@ async function start() {
           remaining-=step
         }
       }
-      else if(keys.size||stickX||stickY) navigate(dt)
-      const floor=walkingFloor(p)
+      else if(airborne||keys.size||stickX||stickY) navigate(dt)
+      const floor=body.grounded?walkingFloor(p):p.y
       height+=(floor-height)*(1-Math.exp(-dt*12))
       if(Math.abs(floor-height)<.001) height=floor
-      if(airborne) {
-        airTime+=dt
-        lift=jumpLift(p,airTime)
-        if(!lift && airTime>0) airTime=-1
-      }
-      canvas.dataset.lift=lift.toFixed(3)
+      if(!body.grounded) height=p.y
+      canvas.dataset.airborne=String(!body.grounded)
       listener={...p,yaw}
-      view.draw(p.x,height+eyeHeight+lift,p.z,yaw,pitch,false,scale)
+      view.draw(p.x,height+eyeHeight,p.z,yaw,pitch,false,scale)
       updateHud()
       dirty=false
     }
-    listen(listener,cut||airborne?0:Math.hypot(p.x-oldX,p.z-oldZ))
+    listen(listener,cut||airborne||!body.grounded?0:Math.hypot(p.x-oldX,p.z-oldZ))
     cut=false
     requestAnimationFrame(frame)
   }

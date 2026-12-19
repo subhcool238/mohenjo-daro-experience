@@ -1,3 +1,4 @@
+import outer from './outer.json' with {type:'json'}
 import world from './town.json' with { type: 'json' }
 
 export const { route, solids } = world
@@ -15,7 +16,8 @@ export const position = (i=0):Position => ({
 const cells = new Map<string, number[][]>()
 // Test the continuous ground plane directly instead of indexing 327,600 cells.
 const [ground,...obstacles]=solids
-for (const b of obstacles) {
+const terrain=[...obstacles,...outer]
+for (const b of terrain) {
   for (let i=Math.floor(b[0]-radius); i<=b[2]+radius; i++)
     for (let j=Math.floor(b[1]-radius); j<=b[3]+radius; j++) {
       const key = i+','+j
@@ -105,13 +107,81 @@ export function walkingFloor(p:Position) {
   return Math.max(4.8,7.2-(6-z)*.175/.26)
 }
 
-export function jumpLift(p:Position,t:number) {
-  let lift=Math.max(0,t*(2.65-4.905*t))
-  if(!lift) return 0
-  const nearby=cells.get(Math.floor(p.x)+','+Math.floor(p.z)) ?? []
-  for(const [l,a,r,b,base] of nearby) {
-    if(base>p.y+step && p.x>=l-radius && p.x<=r+radius && p.z>=a-radius && p.z<=b+radius)
-      lift=Math.min(lift,Math.max(0,base-p.y-1.79))
+// Manual movement uses a vertical cylinder and gravity. The authored camera
+// route above retains its guarded steps so cuts never walk over a precipice.
+const body=1.79
+function contacts(x:number,z:number) {
+  return (cells.get(Math.floor(x)+','+Math.floor(z))??[]).filter(([l,t,r,b])=>{
+    const dx=Math.max(l-x,0,x-r), dz=Math.max(t-z,0,z-b)
+    return dx*dx+dz*dz<radius*radius
+  })
+}
+export const motion=()=>({vy:0,grounded:true})
+export type Motion=ReturnType<typeof motion>
+export function launch(m:Motion) {
+  if(!m.grounded) return
+  m.grounded=false
+  m.vy=4.55
+}
+function slide(p:Position,m:Motion,x:number,z:number) {
+  if(x<ground[0]||x>ground[2]||z<ground[1]||z>ground[3]) return
+  const near=contacts(x,z)
+  let y=p.y
+  if(m.grounded) {
+    let support=0,centre=0
+    for(const [a,b,c,d,,top] of near) {
+      if(top>p.y+step) continue
+      support=Math.max(support,top)
+      if(x>=a&&x<=c&&z>=b&&z<=d) centre=Math.max(centre,top)
+    }
+    // Use the foot centre on stairs, keep the rim underfoot until clear of a drop.
+    const floor=centre>=p.y-step?centre:support
+    if(floor>=p.y-step) y=floor
   }
-  return lift
+  if(near.some(([,,,,base,top])=>base<y+body && top>y+(m.grounded?step:0))) return
+  p.x=x; p.z=z; p.y=y
+}
+export function travel(p:Position,m:Motion,vx:number,vz:number,dt:number) {
+  const count=Math.ceil(dt*120)
+  if(!count) return
+  const h=dt/count
+  for(let i=0;i<count;i++) {
+    if(vx) slide(p,m,p.x+vx*h,p.z)
+    if(vz) slide(p,m,p.x,p.z+vz*h)
+    const near=contacts(p.x,p.z)
+    let floor=0, ceiling=Infinity
+    for(const [,,,,base,top] of near) {
+      if(top<=p.y) floor=Math.max(floor,top)
+      if(base>=p.y+body) ceiling=Math.min(ceiling,base-body)
+    }
+    m.vy-=9.81*h
+    p.y=Math.min(ceiling,p.y+m.vy*h)
+    if(p.y>=ceiling) m.vy=0
+    m.grounded=p.y<=floor
+    if(m.grounded) {p.y=floor;m.vy=0}
+  }
+}
+
+// Find the highest clear landing at a point, including stacked upper rooms.
+export function landing(x:number,z:number) {
+  if(x<ground[0]||x>ground[2]||z<ground[1]||z>ground[3]) return
+  const near=contacts(x,z)
+  let y=0
+  for(const [a,b,c,d,,top] of near)
+    if(x>=a&&x<=c&&z>=b&&z<=d) y=Math.max(y,top)
+  if(!near.some(box=>box[5]>y)) return {x,y,z}
+}
+export function roof(p:Position) {
+  let best:Position|undefined, score=Infinity
+  for(const [a,b,c,d,base,top] of terrain) {
+    const onMound=a>=-96 && c<=0 && b>=-30 && d<=65
+    if(c-a<2||d-b<2||top-base<.25||top<(onMound?9.7:2.6)||c-a>35||d-b>35) continue
+    const x=Math.min(c-.65,Math.max(a+.65,p.x))
+    const z=Math.min(d-.65,Math.max(b+.65,p.z))
+    const dist=Math.hypot(x-p.x,z-p.z)
+    if(dist>=score) continue
+    const hit=landing(x,z)
+    if(hit && hit.y>=top) {best=hit;score=dist}
+  }
+  return best
 }

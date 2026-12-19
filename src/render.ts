@@ -263,7 +263,13 @@ export async function createView(canvas:HTMLCanvasElement) {
     ray.far=14
     return subject(ray.intersectObject(model,true)[0])
   }
-  return {resize,pick,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false,scale=1,filmTime?:number) {
+  function surfaceAt(x:number,y:number) {
+    ray.setFromCamera(new T.Vector2(2*x/canvas.clientWidth-1,1-2*y/canvas.clientHeight),camera)
+    ray.far=camera.far
+    const hit=ray.intersectObject(model,true).find(h=>h.face && h.face.normal.y>.5)
+    return hit?.point
+  }
+  return {resize,pick,surfaceAt,animate:water.animate,draw(x:number,y:number,z:number,yaw:number,pitch:number,study=false,scale=1,filmTime?:number) {
     if(quality!==scale) resolution(scale)
     const aerial=y>35
     haze.density=aerial?.0037:.012

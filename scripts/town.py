@@ -29,6 +29,7 @@ for name, code in colors.items():
 
 groups = defaultdict(list)
 solids = []
+outer = []
 plan = []
 zone = 'Lane'
 # Winding in right-handed web space. Convert to Blender Z-up on mesh creation.
@@ -37,6 +38,8 @@ faces = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
 
 def box(x,z,X,Z,b,t,mat='Brick',solid=True,draw=True):
     assert X > x and Z > z and t > b, (x,z,X,Z,b,t)
+    if not solid and (zone=="Surroundings" and mat!="Ridge" or zone=="Citadel" and mat in ("Ochre","Light","Clay","Brick","Coping")):
+        outer.append([round(i,4) for i in (x,z,X,Z,b,t)])
     if solid:
         solids.append([round(i,4) for i in (x,z,X,Z,b,t)])
     if draw and solid and t-b > .35 and b < 8 and mat not in ('Deep','Channel'):
@@ -285,6 +288,12 @@ for i in range(64):
     a=math.tau*i/64
     x,z=30+math.cos(a)*238,math.sin(a)*215
     box(x-16,z-16,x+16,z+16,0,rng.uniform(8,21),'Ridge',False)
+
+# Walkable surfaces previously used only as skyline geometry.
+(root/'src/outer.json').write_text(json.dumps(outer,separators=(',',':'))+'\n')
+if '--collision-only' in sys.argv:
+    print(len(outer),'outer surfaces')
+    sys.exit(0)
 
 registry = json.loads((root/'src/history/registry.json').read_text())
 def metadata(obj, part):

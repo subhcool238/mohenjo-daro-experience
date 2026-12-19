@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {walkingFloor,jumpLift,move,position,place,route,legs,total,speed,eyeHeight} from '../src/walk.ts'
+import {walkingFloor,travel,motion,launch,roof,landing,move,position,place,route,legs,total,speed,eyeHeight} from '../src/walk.ts'
 
 import world from '../src/town.json' with { type: 'json' }
 
@@ -148,13 +148,46 @@ test('the six short visits have clear, walkable paths without a long transfer',(
   }
 })
 
-test('jump rises, peaks and lands without changing the ground position',()=>{
-  const p=position()
-  assert.equal(jumpLift(p,0),0)
-  assert.ok(jumpLift(p,.27)>.35)
-  assert.equal(jumpLift(p,.55),0)
-  assert.deepEqual(p,position())
+test('manual jump clears the roof edge, then gravity lands on the lane',()=>{
+  const p=roof({x:133.486,y:0,z:0}), m=motion()
+  assert.equal(p.y,3.3)
+  launch(m)
+  travel(p,m,0,-2,.35)
+  assert.ok(p.y>4 && !m.grounded)
+  const vy=m.vy
+  launch(m)
+  assert.equal(m.vy,vy)
+  travel(p,m,0,-2,1.25)
+  assert.ok(m.grounded && p.y===0)
+  travel(p,m,0,3,3)
+  assert.ok(p.z<2.7)
 })
+
+test('manual ascent, roof jump and descent outside the courtyard',()=>{
+  const p={x:89,z:-15.4,y:.08},m=motion()
+  travel(p,m,-2,0,6.5)
+  check(p,76,-15.4,3.42)
+  launch(m)
+  travel(p,m,0,-3.28,2)
+  assert.ok(p.z< -18 && p.y===0 && m.grounded)
+})
+
+test('manual walk over the Bath edge, fall, then wade out on the stairs',()=>{
+  const p={x:-27,y:7.2,z:0},m=motion()
+  travel(p,m,-2,0,2.5)
+  check(p,-32,0,4.8)
+  travel(p,m,0,-1,7.6)
+  check(p,-32,-7.6,7.2)
+})
+
+test('outer settlement blocks support landings',()=>{
+  const p=landing(-151,-92)
+  assert.ok(p && p.y>2)
+  const y=p.y
+  travel(p,motion(),0,0,1)
+  assert.equal(p.y,y)
+})
+
 test('Bath eye path has no sudden risers in either direction',()=>{
   for(const sign of [-1,1]) {
     let y=7.2
@@ -165,4 +198,13 @@ test('Bath eye path has no sudden risers in either direction',()=>{
     }
     assert.equal(y,4.8)
   }
+})
+
+test('running jump across a street lands on the opposite roof',()=>{
+  const p=landing(-138.6,-92),m=motion()
+  assert.equal(p.y,3.5211)
+  launch(m)
+  travel(p,m,3.28,0,1.1)
+  assert.ok(m.grounded && p.x> -136)
+  assert.equal(p.y,3.6687)
 })
