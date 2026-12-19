@@ -2,7 +2,7 @@
 
 Explore a three-zone architectural study inspired by the Mature Harappan city. The route links a well and covered drain, a courtyard house and a raised precinct with the Great Bath and adjacent foundation. It combines evidence from different areas and phases. The historical [source review](SOURCES.md) explains what is known and what is reconstructed.
 
-[Performance and access](reports/phase-6.md) · [Cards, sound and neighbourhoods](reports/phase-5.md) · [Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-5/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
+[Film and static package](reports/phase-7.md) · [Performance and access](reports/phase-6.md) · [Cards, sound and neighbourhoods](reports/phase-5.md) · [Morning light and water](reports/phase-4.md) · [Object gallery](reports/phase-3.md) · [Overhead plan](reports/phase-5/plan.png) · [Earlier layout](reports/phase-2.md) · [Project brief](PROJECT_BRIEF.md) · [Development rules](AGENTS.md) · [Progress](PROGRESS.md)
 
 ![Street well with its evidence, interpretation and source](reports/phase-5/detail-well.jpg)
 
@@ -41,7 +41,7 @@ The committed models are ready to use. Preserve manual edits before regeneration
 
 ## Browser architecture
 
-Vite builds two relative entry points. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and baked lighting. [water.ts](src/water.ts) animates the two exported water meshes and reuses a small planar reflection target. The operating system’s reduced-motion setting freezes the ripples. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
+Vite builds three relative entry points. The [Reel](reel.html) renders the camera rails through the same Three.js viewer. The root walk uses [visit.ts](src/visit.ts) for input, guided travel and overlays, [walk.ts](src/walk.ts) for collision and ground height, [plan.ts](src/plan.ts) for the SVG map and [render.ts](src/render.ts) for GLTFLoader, the camera and baked lighting. [water.ts](src/water.ts) animates the two exported water meshes and reuses a small planar reflection target. The operating system’s reduced-motion setting freezes the ripples. The brick viewer uses [brick.html](brick.html) and [main.ts](src/main.ts). Both load their actual Blender exports. See [asset credits](ASSET_LICENSES.md).
 
 ## Rendering budget
 
@@ -59,7 +59,9 @@ Run `npm run surfaces`, `npm run town` and `npm run build` in the existing check
 
 ## Deployment boundary
 
-The build emits dist/ with relative paths. Serve its contents over HTTP, including models/, assets/ and licenses/. Keep dist/ generated. Git tracks the editable source, GLB, lockfile, scripts and validation screenshots. No hosting or automation has been enabled. Only after explicit deployment approval in a later phase should a free Pages workflow build and upload dist/ and verify the repository subpath.
+The build emits dist/ with relative paths. Serve its contents over HTTP, including models/, assets/ and licenses/. Keep dist/ generated. Git tracks the editable source, GLB, lockfile, scripts and validation screenshots. The [manual workflow](.github/workflows/pages-build.yml) builds and checks the site on a standard Linux runner and retains an artifact for one day. It has read-only repository permissions and requires confirmation of available free minutes. There is no push trigger, Pages deployment or live URL. Publication requires separate approval.
+
+Run `python3 scripts/site.py` after the build to package dist/ and test the extracted ZIP at /mohenjo-daro-experience/ locally. Select **Watch the 24-second tour** in the visitor guide or open reel.html. Use **Play with sound** to start and **Walk the city** to return. See [recording instructions](reports/phase-7.md).
 
 ## Historical review • Phase 1
 

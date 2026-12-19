@@ -31,3 +31,7 @@ The modular town, overhead plan, collision bounds, provisional surface textures,
 ## Phase 6
 
 The losslessly packed town contains the same project GLB with no new external assets. Node's built-in gzip and the browser's native decompressor perform the conversion. The new captures in reports/phase-6/ show the production build. No additional runtime dependencies or licences were introduced.
+
+## Phase 7
+
+The portrait Reel and player use the project's exported town, shaders, procedural audio and existing licensed fonts. The MP4 was rendered frame by frame in Chromium, with the soundtrack generated through OfflineAudioContext and encoded using FFmpeg. No external footage, samples, music or third-party imagery were added. The site ZIP contains the original font and Three.js notices in licenses/.
