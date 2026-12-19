@@ -118,3 +118,8 @@ The owner approved the spatial layout and asked for a rougher, more realistic ci
 - Added a 24-second portrait route with eight camera and subject rails in src/camera.ts. The new reel.html player uses the same GLB, baked sunlight, water shader and Web Audio graph as the walk. The visitor guide links to it. Playback starts from a visitor action. The film includes an opening reconstruction notice and labels the foundation name as proposed.
 - Reviewed the first renders and adjusted the courtyard and stair angles to show more of the architecture. Added fixed-step recording, offline audio rendering and MP4 encoding scripts. Kept the wall losses, brick variation, uneven roofs and original lighting.
 - Added a manual, read-only build workflow with no deployment step. The production build passed with a shared Three.js chunk warning at 575.85 kB. All 23 Node checks passed, including 576 camera positions, project-relative static paths and packed GLB identity. No hosted workflow run or publishing. Archive browser tests and film export are in progress.
+
+### Phase 7 · Film and release package review
+
+- Rendered 576 frames of the actual town. FFmpeg decoded the full 24-second 540 × 960 H.264 film with stereo AAC and measured a peak of −4.6 dB. Reviewed the eight shots in the [storyboard](reports/phase-7/storyboard.jpg). The MP4 is separate from the site.
+- The initial archive test rejected same-origin blob URLs created by the model loader. Restricted the exception to local blobs and retained the project path check for HTTP. Desktop and emulated touch tests then passed. A phone capture showed a title paused partway through a fade. Updated the live player to hold titles at full opacity while paused, including after resize. Recording still uses fades.

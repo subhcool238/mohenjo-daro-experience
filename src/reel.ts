@@ -14,7 +14,8 @@ async function init(){
   const view=await createView(source)
   await Promise.all([document.fonts.load('480 48px Newsreader'),document.fonts.load('700 16px DM')])
   let time=0
-  function frame(seconds:number) {
+  let handle=0,ctx:AudioContext|undefined,mix:ReturnType<typeof soundscape>|undefined
+  function frame(seconds:number,paused=false) {
     time=seconds
     const p=pose(time)
     view.draw(p.x,p.y,p.z,p.yaw,p.pitch,true,1,time)
@@ -34,7 +35,7 @@ async function init(){
     shade.addColorStop(1,'#21140a87')
     pen.fillStyle=shade
     pen.fillRect(0,565,540,395)
-    pen.globalAlpha=Math.min(1,p.t*9,(1-p.t)*9)
+    pen.globalAlpha=paused?1:Math.min(1,p.t*9,(1-p.t)*9)
     pen.fillStyle='#ffd399'
     pen.fillRect(40,721,42,3)
     pen.font='700 16px DM'
@@ -53,7 +54,7 @@ async function init(){
     view.resize()
     output.width=source.width
     output.height=source.height
-    frame(time)
+    frame(time,!recording&&!handle)
   }
   resize()
   window.onresize=resize
@@ -65,10 +66,10 @@ async function init(){
     },pose,lengthSeconds:length,soundscape})
     return
   }
-  let handle=0,ctx:AudioContext|undefined,mix:ReturnType<typeof soundscape>|undefined
   function stop(){
     cancelAnimationFrame(handle)
     handle=0
+    frame(time,true)
     mix?.fade(false)
     play.textContent=time>=length?'Replay':'Play with sound'
   }

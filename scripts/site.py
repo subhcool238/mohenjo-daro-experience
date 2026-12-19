@@ -24,13 +24,14 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=folder))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base=f'http://127.0.0.1:{server.server_port}/mohenjo-daro-experience/'
+    local_blob='blob:'+base.split('/mohenjo-daro-experience/')[0]+'/'
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader'])
     for touch in [False,True]:
         page=browser.new_page(viewport=dict(width=360,height=640) if touch else dict(width=920,height=580),
                               has_touch=touch,is_mobile=touch)
         page.set_default_timeout(90000)
         errors=[]
-        page.on('response',lambda r:errors.append(r.url) if r.status>=400 or not r.url.startswith(base) else None)
+        page.on('response',lambda r:errors.append(r.url) if r.status>=400 or not r.url.startswith((base,local_blob)) else None)
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
         page.goto(base)
